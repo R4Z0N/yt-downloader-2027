@@ -1,0 +1,2908 @@
+﻿# YT Downloader 2027 — YouTube and YouTube Music downloads (a friendly front end for yt-dlp)
+# Start: the installed "YT Downloader 2027" shortcut, or "YT Downloader 2027.bat" in this folder
+
+Add-Type -AssemblyName PresentationFramework, PresentationCore, WindowsBase, System.Windows.Forms, System.Drawing
+[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+
+$Root      = Split-Path -Parent $MyInvocation.MyCommand.Path
+# User data (settings, history, sign-in, yt-dlp/ffmpeg) lives apart from the program, so the program
+# folder can be read-only, e.g. in Program Files. A file named "portable" next to this script keeps
+# everything in the program folder instead (handy on a USB stick, and used while developing).
+$DataDir   = $(if (Test-Path (Join-Path $Root "portable")) { $Root } else { Join-Path $env:LOCALAPPDATA "YT Downloader 2027" })
+$Tools     = Join-Path $DataDir "tools"
+New-Item -ItemType Directory -Force $DataDir, $Tools | Out-Null
+if ($DataDir -ne $Root) {
+    # versions before 1.0 kept their data in the program folder: take it over once
+    foreach ($n in "settings.json", "downloaded-archive.txt", "downloaded-files.tsv", "cookies-youtube.txt") {
+        $old = Join-Path $Root $n; $new = Join-Path $DataDir $n
+        if ((Test-Path $old) -and -not (Test-Path $new)) { try { Move-Item -LiteralPath $old -Destination $new } catch { Copy-Item -LiteralPath $old -Destination $new -ErrorAction SilentlyContinue } }
+    }
+    foreach ($x in @(Get-ChildItem (Join-Path $Root "tools") -File -ErrorAction SilentlyContinue)) {
+        $new = Join-Path $Tools $x.Name
+        if (-not (Test-Path $new)) { try { Move-Item -LiteralPath $x.FullName -Destination $new } catch { Copy-Item -LiteralPath $x.FullName -Destination $new -ErrorAction SilentlyContinue } }
+    }
+}
+$YtDlp     = Join-Path $Tools "yt-dlp.exe"
+$FFmpeg    = Join-Path $Tools "ffmpeg.exe"
+$AccScript = Join-Path $Root "account-check.ps1"
+$Archive   = Join-Path $DataDir "downloaded-archive.txt"
+$FileMap   = Join-Path $DataDir "downloaded-files.tsv"
+$DupScript = Join-Path $Root "rename-dup.ps1"
+# App version comes from the VERSION file shipped next to the script; releases are looked up on GitHub
+$AppVersion = $(try { (Get-Content (Join-Path $Root "VERSION") -TotalCount 1).Trim() } catch { "0.0.0" })
+$RepoSlug   = "R4Z0N/yt-downloader-2027"
+$Settings  = Join-Path $DataDir "settings.json"
+
+# ---------- Translations ----------
+$L = @{
+en = @{
+    tagline = "YouTube & YouTube Music"
+    update = "Update"; update_tip = "Update yt-dlp. YouTube changes often — if something stops working, try this first."
+    h_link = "LINK"; url_hint = "Paste a YouTube or YouTube Music link (video, song, album, playlist, channel)…"; url_need = "Paste at least one link first (https://…)"
+    paste = "Paste"; clear = "Clear"; multi = "Several links? One per line."
+    h_what = "WHAT TO DOWNLOAD"; video = "Video"; audio = "Audio only"; format = "Format"; quality = "Quality"; best = "Best"
+    h_save = "SAVE TO"; change = "Change"; open_tip = "Open folder"; pick_folder = "Where should downloads be saved?"
+    h_account = "ACCOUNT"; check = "Check"; checking = "Checking…"; source = "Sign-in source"
+    guest = "Guest (no sign-in)"; file = "cookies.txt file…"
+    acc_guest = "Not signed in — guest"; acc_guest_sub = "Public videos work fine. Limit ≈ 300 videos/hour."
+    acc_signed = "Signed in"; acc_unknown = "Not checked yet"; acc_unknown_sub = "Click Check to see which account is used."
+    acc_warn = "Using an account raises the limit to ≈ 2000 videos/hour, but YouTube can ban the account itself. Use a secondary account."
+    acc_err = "Can't read sign-in"
+    err_locked = "{0} is running and keeps its cookies locked. Close it completely (also from the tray) and check again."
+    err_encrypted = "{0} encrypts its cookies on Windows, so they can't be read. Use Firefox or a cookies.txt file."
+    err_nobrowser = "{0} doesn't seem to be installed."
+    err_nofile = "The cookies file doesn't exist."
+    err_nodata = "The cookies file has no YouTube cookies."
+    err_expired = "These cookies have expired (YouTube rotates them). Export them again — ideally from a private window you close right after."
+    err_network = "Couldn't reach YouTube to check the account."
+    err_other = "Unexpected error: {0}"
+    hint_guest = "Recommended for everyday use. No account involved, nothing to ban but your IP's guest session."
+    hint_firefox = "Works best. Sign in to YouTube in Firefox first."
+    hint_chrome = "Chrome locks and encrypts its cookies on Windows — use the quick 3-step import above."
+    hint_edge = "Edge encrypts its cookies on Windows — use the quick 3-step import above."
+    hint_brave = "Brave locks and encrypts its cookies like Chrome — use the quick 3-step import above."
+    hint_file = "Safest way to use an account: open a private window, sign in, go to youtube.com/robots.txt, export with the 'Get cookies.txt LOCALLY' extension, then close the private window."
+    pick_cookies = "Select a cookies.txt file"
+    imp_title = "Import your sign-in from the browser"
+    imp_why = "Chrome, Edge and Brave lock and encrypt their cookies on Windows, so no program can read them directly. This 1-minute import always works."
+    imp_s1 = "Install the free 'Get cookies.txt LOCALLY' extension (recommended by yt-dlp; it never sends data anywhere)."
+    imp_s1_btn = "Open extension page"
+    imp_s2 = "Open YouTube, make sure you're signed in, click the extension icon (puzzle piece → Get cookies.txt LOCALLY) and press Export."
+    imp_s2_btn = "Open YouTube"
+    imp_s3 = "That's it — the app picks the file up from Downloads automatically, moves it to its own folder and shows your account."
+    imp_wait = "Waiting for the exported file…"; imp_done = "Imported ✓"; imp_manual = "Choose file manually"
+    pl_loading = "Loading list…"; pl_info = "{0} videos · {1} selected"; pl_all = "All"; pl_none = "None"
+    pl_many = "{0} playlists"; pl_fail = "Couldn't load this list"; pl_wait = "The list is still loading. Wait a moment, then choose what to download."; pl_none_sel = "Tick at least one video in the list."
+    h_name = "FILE NAME"; n_pattern = "Name"; n_auto = "Automatic"; n_at = "Artist - Title"; n_t = "Title"; n_ta = "Title - Artist"; n_ct = "Channel - Title"; n_custom = "Custom"
+    n_fields = "Add a field where the cursor is"; n_presets = "Ready-made patterns"; n_dat = "Date Title"; n_ti = "No. - Title"; o_sb = "SponsorBlock"; o_sb_d = "Cuts parts that viewers marked on sponsor.ajay.app. Ads: sponsors and self-promotion. Music only: also intros, outros and talking in music videos."; sb_off = "Off"; sb_ads = "Ads"; sb_music = "Music only"; notice_done = "Downloads finished"; app_new = "Version {0} is out"; n_folder_name = "Folder name"; fk_playlist = "{playlist} Playlist name"; fk_channel = "{channel} Channel"; fk_today = "{today} Download date"; n_dup = "If another file already has this name"; dup_num = "Add a number: Name (2)"; dup_id = "Add the ID: Name [ID]"; dup_skip = "Skip it"; n_pv_dup = "If that name is already taken"; dup_skipped = "not downloaded, skipped"; n_folder = "Each playlist in its own folder"
+    n_preview = "HOW IT WILL LOOK"; n_pv_list = "From a playlist"; n_pv_single = "Single video"; sample_pl = "My playlist"; sample_title = "Artist - Song Title"; sample_artist = "Artist"; sample_album = "Greatest Hits"
+    n_auto_d = "Automatic: audio is named Artist - Title, video by its title."; n_noid = "Two videos with the same name: the second one is skipped."; n_applies = "{index} appears only for playlists, together with the separator after it. Applies to new downloads; downloaded files keep their names."
+    tk_title = "{title} Title"; tk_artist = "{artist} Artist"; tk_channel = "{channel} Channel"; tk_album = "{album} Album"; tk_date = "{date} Date"; tk_index = "{index} Playlist no."; tk_id = "{id} YouTube ID"
+    download_sel = "Download {0} of {1}"; max_tip = "Maximize"; min_tip = "Minimize"; close_tip = "Close"; acc_tip = "Account and block protection"; h_files = "FILES IN THIS JOB"; files_done = "{0} of {1} done"; files_skip = "{0} skipped"; files_fail = "{0} failed"; f_have = "already have it"; lib = "Downloaded"; h_lib = "DOWNLOADED FILES"; lib_sum = "{0} files · {1}"; lib_refresh_tip = "Refresh"; search_lib = "Search by title, artist or folder…"; lib_empty = "Nothing found."; search_files = "Search in this job…"; q_applying = "Updating the queue…"; del_title = "Delete this file?"; del_text = "It goes to the Recycle Bin, so you can still restore it. It's also removed from the download history, so you can download it again later."; del_ok = "Delete"; cancel = "Cancel"; f_deleted = "deleted"; tab_dl = "Download"; tab_queue = "Queue"; tab_lib = "Downloaded"; tab_set = "Settings"; pl_hint_h = "Playlists"; pl_hint = "Paste a playlist, mix or album link and its songs show up here, so you can pick exactly which ones to download."; q_empty = "Paste a link and click Download. While something is downloading you can keep adding videos, songs or playlists: they wait in this queue."
+    h_queue = "QUEUE"; q_clear = "Clear finished"; resume = "Resume"; add_queue = "Add to queue"; add_queue_sel = "Add {0} of {1} to queue"
+    q_done_all = "All done ✓"; q_done_err = "Finished: {0} done, {1} with errors"; q_videos = "{0} videos"
+    h_protect = "PROTECTION FROM BLOCKS"
+    p_fast = "Fast"; p_balanced = "Balanced"; p_safe = "Safe"; p_stealth = "Stealth"
+    pd_fast = "No pauses. Fine for a few single videos."
+    pd_balanced = "Short pauses: 0.75 s between requests, 5–10 s between videos."
+    pd_safe = "Recommended by yt-dlp (-t sleep): 0.75 s between requests, 10–20 s between videos."
+    pd_stealth = "Very cautious: 2 s between requests, 20–45 s between videos, speed capped at 3 MB/s. For huge playlists."
+    est = "≈ {0} videos/hour at most · your limit ≈ {1}/hour"
+    est_fast = "No pacing · your limit ≈ {0}/hour — fine for a handful of videos"
+    h_opts = "OPTIONS"
+    o_pl = "Whole playlist"; o_pl_d = "Off: a link with &list= downloads only that one video."
+    o_arch = "Skip already downloaded"; o_arch_d = "Remembers what you've downloaded and never asks YouTube for it again."
+    o_thumb = "Cover and info"; o_thumb_d = "Thumbnail, title and channel are written into the file."
+    o_subs = "Subtitles"; o_subs_d = "Video only. Embeds English, Serbian, Croatian and Bosnian subtitles when available."
+    o_max = "Max per run"; o_max_d = "Stops after this many downloads. Split big jobs to stay under the radar."
+    unlimited = "All"
+    o_limit = "Speed (MB/s)"; o_limit_d = "A moderate speed looks more natural on big playlists."
+    nolimit = "Off"
+    download = "Download"; stop = "Stop"
+    show_log = "Show details  ▾"; hide_log = "Hide details  ▴"
+    starting = "Starting…"; connecting = "Connecting to YouTube…"; queued = "{0} links queued"
+    prep = "Getting tools ready…"; prep_sub = "First run only: yt-dlp and ffmpeg (about 120 MB)."
+    ready = "Ready ✓"; ready_sub = "Tools downloaded."; prep_fail = "Couldn't download the tools"; prep_fail_sub = "Check your internet connection and try again."
+    remaining = "{0} left"; skip = "Already downloaded — skipping"; pause = "Short pause {0:0} s — staying under the radar"
+    merging = "Merging video and audio…"; extracting = "Converting to audio…"; embedding = "Writing cover and info…"; reading = "Reading video info…"
+    done = "Done ✓"; done_sub = "Saved to: {0}"; maxed = "Reached the limit for this run ✓"; maxed_sub = "Click Download again later to continue where it stopped."
+    stopped = "Stopped"; stopped_sub = "Click Download again to resume where it stopped."
+    failed = "Finished with errors"; see_log = "See details below."
+    f_bot = "YouTube wants you to confirm you're not a bot. Wait a while, use Safe or Stealth protection, and/or sign in with a secondary account."
+    f_429 = "Too many requests (429). Wait an hour or two and switch to Stealth protection."
+    f_private = "This video is private or restricted — sign in with an account that can see it."
+    f_url = "This link isn't supported — check that it's correct."
+    f_sig = "YouTube changed something — click Update (top right) and try again."
+    upd_ok = "yt-dlp is up to date ✓"; upd_fail = "Update failed"; upd_run = "Updating yt-dlp…"; upd_sub = "Checking for a new version"
+    nonode = "Node.js 22+ not found — YouTube downloads may fail. Install it from nodejs.org."
+    h_fmt = @{ mp4 = "Plays everywhere — phone, TV, Windows. H.264 video (YouTube offers it up to 1080p)."
+               mkv = "Best possible quality (incl. 4K), any codec. Great for VLC and PCs."
+               webm = "VP9/AV1 + Opus. Excellent quality, smaller file; some devices can't play it."
+               mp3 = "Plays absolutely everywhere."
+               m4a = "AAC — YouTube's original audio without re-encoding, smaller than MP3."
+               opus = "YouTube's original audio, best quality per megabyte."
+               flac = "No further loss (but not better than the source). Large file."
+               wav = "Uncompressed, for editing. Huge file." }
+}
+sr = @{
+    tagline = "YouTube i YouTube Music"
+    update = "Ažuriraj"; update_tip = "Ažuriraj yt-dlp. YouTube često mijenja sistem — ako nešto prestane raditi, prvo ovo."
+    h_link = "LINK"; url_hint = "Zalijepi YouTube ili YouTube Music link (video, pjesma, album, plejlista, kanal)…"; url_need = "Prvo zalijepi bar jedan link (https://…)"
+    paste = "Zalijepi"; clear = "Očisti"; multi = "Više linkova? Jedan po redu."
+    h_what = "ŠTA PREUZIMAM"; video = "Video"; audio = "Samo audio"; format = "Format"; quality = "Kvalitet"; best = "Najbolji"
+    h_save = "SAČUVAJ U"; change = "Promijeni"; open_tip = "Otvori folder"; pick_folder = "Gdje da čuvam preuzete fajlove?"
+    h_account = "NALOG"; check = "Provjeri"; checking = "Provjeravam…"; source = "Izvor prijave"
+    guest = "Gost (bez prijave)"; file = "cookies.txt fajl…"
+    acc_guest = "Nisi prijavljen — gost"; acc_guest_sub = "Javni videi rade bez problema. Limit ≈ 300 videa/sat."
+    acc_signed = "Prijavljen"; acc_unknown = "Još nije provjereno"; acc_unknown_sub = "Klikni Provjeri da vidiš koji se nalog koristi."
+    acc_warn = "Sa nalogom je limit ≈ 2000 videa/sat, ali YouTube može banovati sam nalog. Koristi sporedni nalog."
+    acc_err = "Ne mogu pročitati prijavu"
+    err_locked = "{0} je otvoren i drži kolačiće zaključane. Zatvori ga potpuno (i iz trake pored sata) pa provjeri ponovo."
+    err_encrypted = "{0} na Windowsu šifruje kolačiće pa se ne mogu pročitati. Koristi Firefox ili cookies.txt fajl."
+    err_nobrowser = "{0} izgleda nije instaliran."
+    err_nofile = "Fajl sa kolačićima ne postoji."
+    err_nodata = "U fajlu nema YouTube kolačića."
+    err_expired = "Kolačići su istekli (YouTube ih rotira). Izvezi ih ponovo — najbolje iz privatnog prozora koji odmah zatvoriš."
+    err_network = "Ne mogu dobiti YouTube da provjerim nalog."
+    err_other = "Neočekivana greška: {0}"
+    hint_guest = "Preporučeno za svakodnevno. Bez naloga — nema šta da se banuje osim gost sesije tvoje IP adrese."
+    hint_firefox = "Radi najbolje. Prvo se prijavi na YouTube u Firefoxu."
+    hint_chrome = "Chrome na Windowsu zaključava i šifruje kolačiće — koristi brzi uvoz u 3 koraka iznad."
+    hint_edge = "Edge na Windowsu šifruje kolačiće — koristi brzi uvoz u 3 koraka iznad."
+    hint_brave = "Brave zaključava i šifruje kolačiće kao Chrome — koristi brzi uvoz u 3 koraka iznad."
+    hint_file = "Najsigurniji način za nalog: otvori privatni prozor, prijavi se, idi na youtube.com/robots.txt, izvezi ekstenzijom 'Get cookies.txt LOCALLY' i zatvori privatni prozor."
+    pick_cookies = "Izaberi cookies.txt fajl"
+    imp_title = "Uvezi prijavu iz browsera"
+    imp_why = "Chrome, Edge i Brave na Windowsu zaključavaju i šifruju kolačiće, pa ih nijedan program ne može direktno pročitati. Ovaj uvoz od 1 minute radi uvijek."
+    imp_s1 = "Instaliraj besplatnu ekstenziju 'Get cookies.txt LOCALLY' (preporuka yt-dlp-a; ne šalje podatke nigdje)."
+    imp_s1_btn = "Otvori stranicu ekstenzije"
+    imp_s2 = "Otvori YouTube, provjeri da si prijavljen, klikni ikonicu ekstenzije (slagalica → Get cookies.txt LOCALLY) i pritisni Export."
+    imp_s2_btn = "Otvori YouTube"
+    imp_s3 = "To je to — program sam pokupi fajl iz Downloads, prebaci ga u svoj folder i pokaže tvoj nalog."
+    imp_wait = "Čekam izvezeni fajl…"; imp_done = "Uvezeno ✓"; imp_manual = "Izaberi fajl ručno"
+    pl_loading = "Učitavam listu…"; pl_info = "{0} videa · {1} izabrano"; pl_all = "Sve"; pl_none = "Ništa"
+    pl_many = "{0} plejliste"; pl_fail = "Ne mogu učitati ovu listu"; pl_wait = "Lista se još učitava. Sačekaj trenutak, pa izaberi šta preuzimaš."; pl_none_sel = "Označi bar jedan video sa liste."
+    h_name = "NAZIV FAJLA"; n_pattern = "Naziv"; n_auto = "Automatski"; n_at = "Izvođač - Naslov"; n_t = "Naslov"; n_ta = "Naslov - Izvođač"; n_ct = "Kanal - Naslov"; n_custom = "Vlastiti"
+    n_fields = "Dodaj polje tamo gdje je kursor"; n_presets = "Gotovi šabloni"; n_dat = "Datum Naslov"; n_ti = "Broj - Naslov"; o_sb = "SponsorBlock"; o_sb_d = "Izbacuje dijelove koje su gledaoci označili na sponsor.ajay.app. Reklame: sponzori i samopromocija. Samo muzika: i uvodi, odjave i pričanje u muzičkim spotovima."; sb_off = "Isključeno"; sb_ads = "Reklame"; sb_music = "Samo muzika"; notice_done = "Preuzimanje završeno"; app_new = "Izašla je verzija {0}"; n_folder_name = "Naziv foldera"; fk_playlist = "{playlist} Naziv plejliste"; fk_channel = "{channel} Kanal"; fk_today = "{today} Datum preuzimanja"; n_dup = "Ako neki fajl već ima to ime"; dup_num = "Dodaj broj: Ime (2)"; dup_id = "Dodaj ID: Ime [ID]"; dup_skip = "Preskoči"; n_pv_dup = "Ako je to ime već zauzeto"; dup_skipped = "ne preuzima se, preskače se"; n_folder = "Svaka plejlista u svom folderu"
+    n_preview = "KAKO ĆE IZGLEDATI"; n_pv_list = "Iz plejliste"; n_pv_single = "Pojedinačni video"; sample_pl = "Moja plejlista"; sample_title = "Izvođač - Naziv pjesme"; sample_artist = "Izvođač"; sample_album = "Najveći hitovi"
+    n_auto_d = "Automatski: audio dobija naziv Izvođač - Naslov, video naslov videa."; n_noid = "Dva videa istog naziva: drugi se preskače."; n_applies = "{index} se pojavljuje samo kod plejlista, zajedno sa znakom iza njega. Važi za nova preuzimanja; već preuzeti fajlovi zadržavaju svoje ime."
+    tk_title = "{title} Naslov"; tk_artist = "{artist} Izvođač"; tk_channel = "{channel} Kanal"; tk_album = "{album} Album"; tk_date = "{date} Datum"; tk_index = "{index} Broj u plejlisti"; tk_id = "{id} YouTube ID"
+    download_sel = "Preuzmi {0} od {1}"; max_tip = "Maksimizuj"; min_tip = "Minimizuj"; close_tip = "Zatvori"; acc_tip = "Nalog i zaštita od blokade"; h_files = "FAJLOVI U OVOM POSLU"; files_done = "{0} od {1} gotovo"; files_skip = "{0} preskočeno"; files_fail = "{0} sa greškom"; f_have = "već postoji"; lib = "Preuzeto"; h_lib = "PREUZETI FAJLOVI"; lib_sum = "{0} fajlova · {1}"; lib_refresh_tip = "Osvježi"; search_lib = "Traži po nazivu, izvođaču ili folderu…"; lib_empty = "Ništa nije pronađeno."; search_files = "Traži u ovom poslu…"; q_applying = "Ažuriram red…"; del_title = "Obrisati ovaj fajl?"; del_text = "Ide u Korpu za otpatke, pa ga možeš vratiti. Briše se i iz istorije preuzimanja, pa ga kasnije možeš ponovo preuzeti."; del_ok = "Obriši"; cancel = "Otkaži"; f_deleted = "obrisano"; tab_dl = "Preuzimanje"; tab_queue = "Red"; tab_lib = "Preuzeto"; tab_set = "Podešavanja"; pl_hint_h = "Plejliste"; pl_hint = "Zalijepi link plejliste, miksa ili albuma i ovdje će se pojaviti sve pjesme, pa biraš tačno koje preuzimaš."; q_empty = "Zalijepi link i klikni Preuzmi. Dok traje preuzimanje, možeš dodavati nove videe, pjesme ili plejliste: čekaju ovdje u redu."
+    h_queue = "RED ZA PREUZIMANJE"; q_clear = "Očisti završene"; resume = "Nastavi"; add_queue = "Dodaj u red"; add_queue_sel = "Dodaj {0} od {1} u red"
+    q_done_all = "Sve završeno ✓"; q_done_err = "Završeno: {0} uspješno, {1} sa greškom"; q_videos = "{0} videa"
+    h_protect = "ZAŠTITA OD BLOKADE"
+    p_fast = "Brzo"; p_balanced = "Umjereno"; p_safe = "Sigurno"; p_stealth = "Neprimjetno"
+    pd_fast = "Bez pauza. U redu za par pojedinačnih videa."
+    pd_balanced = "Kratke pauze: 0.75 s između zahtjeva, 5–10 s između videa."
+    pd_safe = "Preporuka yt-dlp-a (-t sleep): 0.75 s između zahtjeva, 10–20 s između videa."
+    pd_stealth = "Vrlo oprezno: 2 s između zahtjeva, 20–45 s između videa, brzina do 3 MB/s. Za ogromne plejliste."
+    est = "≈ najviše {0} videa/sat · tvoj limit ≈ {1}/sat"
+    est_fast = "Bez usporavanja · tvoj limit ≈ {0}/sat — u redu za par videa"
+    h_opts = "OPCIJE"
+    o_pl = "Cijela plejlista"; o_pl_d = "Isključeno: iz linka sa &list= skida se samo taj jedan video."
+    o_arch = "Preskoči već preuzeto"; o_arch_d = "Pamti šta je skinuto i ne traži to ponovo od YouTube-a."
+    o_thumb = "Omot i podaci"; o_thumb_d = "Sličica, naslov i kanal upisani u sam fajl."
+    o_subs = "Titlovi"; o_subs_d = "Samo za video. Ugrađuje engleske, srpske, hrvatske i bosanske ako postoje."
+    o_max = "Najviše odjednom"; o_max_d = "Staje nakon ovoliko preuzimanja. Podijeli velike poslove da ostaneš ispod radara."
+    unlimited = "Sve"
+    o_limit = "Brzina (MB/s)"; o_limit_d = "Kod velikih plejlisti umjerena brzina izgleda prirodnije."
+    nolimit = "Bez"
+    download = "Preuzmi"; stop = "Zaustavi"
+    show_log = "Prikaži detalje  ▾"; hide_log = "Sakrij detalje  ▴"
+    starting = "Pokrećem…"; connecting = "Povezujem se sa YouTube-om…"; queued = "{0} linkova u redu"
+    prep = "Pripremam alate…"; prep_sub = "Samo prvi put: yt-dlp i ffmpeg (oko 120 MB)."
+    ready = "Spremno ✓"; ready_sub = "Alati su preuzeti."; prep_fail = "Preuzimanje alata nije uspjelo"; prep_fail_sub = "Provjeri internet vezu pa probaj ponovo."
+    remaining = "još {0}"; skip = "Već preuzeto — preskačem"; pause = "Kratka pauza {0:0} s — ostajem ispod radara"
+    merging = "Spajam video i zvuk…"; extracting = "Pretvaram u audio…"; embedding = "Upisujem omot i podatke…"; reading = "Čitam podatke o videu…"
+    done = "Gotovo ✓"; done_sub = "Sačuvano u: {0}"; maxed = "Dostignut limit za ovo pokretanje ✓"; maxed_sub = "Klikni Preuzmi kasnije da nastaviš gdje je stalo."
+    stopped = "Zaustavljeno"; stopped_sub = "Klikni Preuzmi ponovo da nastaviš gdje je stalo."
+    failed = "Završeno uz greške"; see_log = "Pogledaj detalje ispod."
+    f_bot = "YouTube traži potvrdu da nisi bot. Sačekaj malo, uključi Sigurno ili Neprimjetno i/ili se prijavi sporednim nalogom."
+    f_429 = "Previše zahtjeva (429). Sačekaj sat-dva i prebaci na Neprimjetno."
+    f_private = "Video je privatan ili ograničen — prijavi se nalogom koji ga može vidjeti."
+    f_url = "Link nije podržan — provjeri da je ispravan."
+    f_sig = "YouTube je nešto promijenio — klikni Ažuriraj (gore desno) pa probaj ponovo."
+    upd_ok = "yt-dlp je ažuran ✓"; upd_fail = "Ažuriranje nije uspjelo"; upd_run = "Ažuriram yt-dlp…"; upd_sub = "Provjeravam novu verziju"
+    nonode = "Node.js 22+ nije pronađen — YouTube preuzimanja mogu pasti. Instaliraj ga sa nodejs.org."
+    h_fmt = @{ mp4 = "Radi svuda — telefon, TV, Windows. H.264 video (YouTube ga nudi do 1080p)."
+               mkv = "Najbolji mogući kvalitet (i 4K), svi kodeci. Za VLC i računar."
+               webm = "VP9/AV1 + Opus. Odličan kvalitet, manji fajl; neki uređaji ga ne čitaju."
+               mp3 = "Radi apsolutno svuda."
+               m4a = "AAC — originalni YouTube zvuk bez ponovne konverzije, manji od MP3."
+               opus = "Originalni YouTube zvuk, najbolji kvalitet po megabajtu."
+               flac = "Bez dodatnog gubitka (ali ne bolje od izvora). Veliki fajl."
+               wav = "Nekompresovano, za montažu. Ogroman fajl." }
+}
+}
+$script:lang = "en"
+function T($key) {
+    $s = $L[$script:lang][$key]; if ($null -eq $s) { $s = $L.en[$key] }; if ($null -eq $s) { $s = $key }
+    if ($args.Count) { $s = $s -f $args }
+    return $s
+}
+
+# Protection profiles: seconds between requests, min/max seconds between videos, subtitle sleep, speed cap
+$Profiles = [ordered]@{
+    fast     = @{ req = 0;    min = 0;  max = 0;  subs = 0;  rate = "" }
+    balanced = @{ req = 0.75; min = 5;  max = 10; subs = 3;  rate = "" }
+    safe     = @{ req = 0.75; min = 10; max = 20; subs = 5;  rate = "" }
+    stealth  = @{ req = 2;    min = 20; max = 45; subs = 10; rate = "3M" }
+}
+
+# ---------- Background process runner (keeps the window responsive) ----------
+Add-Type -TypeDefinition @"
+using System;
+using System.Diagnostics;
+using System.Collections.Concurrent;
+public class PlItem : System.ComponentModel.INotifyPropertyChanged {
+    public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+    private bool _sel = true;
+    public bool Selected {
+        get { return _sel; }
+        set { if (_sel != value) { _sel = value; if (PropertyChanged != null) PropertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs("Selected")); } }
+    }
+    public string Num { get; set; }
+    public string Id { get; set; }
+    public string Path { get; set; }
+    public string Title { get; set; }
+    public string Channel { get; set; }
+    public string Duration { get; set; }
+    public string Playlist { get; set; }
+}
+public class QJob : System.ComponentModel.INotifyPropertyChanged {
+    public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+    private void N(string p) { if (PropertyChanged != null) PropertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(p)); }
+    private string _title, _detail, _state = "waiting";
+    public string Title  { get { return _title; }  set { _title = value; N("Title"); } }
+    public string Detail { get { return _detail; } set { _detail = value; N("Detail"); } }
+    public string State  { get { return _state; }  set { _state = value; N("State"); } }
+    public string Args { get; set; }
+    public string Folder { get; set; }
+    public string Format { get; set; }
+    public int Total { get; set; }
+    public bool Named { get; set; }
+    private bool _picked;
+    public bool Picked { get { return _picked; } set { _picked = value; N("Picked"); } }   // shown in the files list
+    public string[] Keep;   // only these video ids (null = all)
+    public System.Collections.Generic.List<string> Removed = new System.Collections.Generic.List<string>();
+    public System.Collections.ObjectModel.ObservableCollection<QFile> Files = new System.Collections.ObjectModel.ObservableCollection<QFile>();
+}
+// One file inside a job (shown in the per-file list)
+public class QFile : System.ComponentModel.INotifyPropertyChanged {
+    public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+    private void N(string p) { if (PropertyChanged != null) PropertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(p)); }
+    private string _title, _info, _state = "waiting"; private double _pct;
+    public string Title { get { return _title; } set { _title = value; N("Title"); } }
+    public string Info  { get { return _info; }  set { _info = value; N("Info"); } }
+    public string State { get { return _state; } set { _state = value; N("State"); } }
+    public double Pct   { get { return _pct; }   set { _pct = value; N("Pct"); } }
+    public string Num { get; set; }
+    public string Id { get; set; }
+    public string Path { get; set; }
+}
+// Keeps Windows awake while something downloads
+public static class Power {
+    [System.Runtime.InteropServices.DllImport("kernel32.dll")]
+    public static extern uint SetThreadExecutionState(uint flags);
+}
+public class ProcRunner {
+    public ConcurrentQueue<string> Lines = new ConcurrentQueue<string>();
+    public Process P;
+    public bool Running { get { return P != null && !P.HasExited; } }
+    public int ExitCode { get { return (P != null && P.HasExited) ? P.ExitCode : -1; } }
+    public void Start(string exe, string args) {
+        var psi = new ProcessStartInfo(exe, args);
+        psi.UseShellExecute = false; psi.CreateNoWindow = true;
+        psi.RedirectStandardOutput = true; psi.RedirectStandardError = true;
+        psi.StandardOutputEncoding = System.Text.Encoding.UTF8;
+        psi.StandardErrorEncoding = System.Text.Encoding.UTF8;
+        psi.EnvironmentVariables["PYTHONIOENCODING"] = "utf-8";
+        psi.EnvironmentVariables["PYTHONUTF8"] = "1";
+        P = new Process(); P.StartInfo = psi;
+        P.OutputDataReceived += (s, e) => { if (e.Data != null) Lines.Enqueue(e.Data); };
+        P.ErrorDataReceived  += (s, e) => { if (e.Data != null) Lines.Enqueue(e.Data); };
+        P.Start(); P.BeginOutputReadLine(); P.BeginErrorReadLine();
+    }
+    public void Kill() {
+        if (!Running) return;
+        try {
+            var k = new ProcessStartInfo("taskkill", "/T /F /PID " + P.Id);
+            k.CreateNoWindow = true; k.UseShellExecute = false;
+            Process.Start(k).WaitForExit();
+        } catch {}
+    }
+}
+"@
+
+# ---------- UI ----------
+[xml]$xaml = @'
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="YT Downloader 2027" Width="1280" Height="720" MinWidth="960" MinHeight="540"
+        WindowStartupLocation="Manual" Background="#0B0D24" Foreground="#E8EAED"
+        FontFamily="Segoe UI" FontSize="13" UseLayoutRounding="True" SnapsToDevicePixels="True">
+  <WindowChrome.WindowChrome>
+    <WindowChrome CaptionHeight="48" ResizeBorderThickness="6" GlassFrameThickness="0" CornerRadius="0" UseAeroCaptionButtons="False"/>
+  </WindowChrome.WindowChrome>
+
+  <Window.Resources>
+    <!-- Logo: rounded corner-bracket frame with a YouTube-style play tile -->
+    <LinearGradientBrush x:Key="LogoGrad" StartPoint="0,0" EndPoint="1,1">
+      <GradientStop Color="#085FE5" Offset="0"/>
+      <GradientStop Color="#00A8FF" Offset="1"/>
+    </LinearGradientBrush>
+    <DrawingImage x:Key="Logo">
+      <DrawingImage.Drawing>
+        <DrawingGroup>
+          <GeometryDrawing Brush="Transparent" Geometry="M0,0 H64 V64 H0 Z"/>
+          <GeometryDrawing Geometry="M4,15 V9 A5,5 0 0 1 9,4 H15 M49,4 H55 A5,5 0 0 1 60,9 V15 M60,49 V55 A5,5 0 0 1 55,60 H49 M15,60 H9 A5,5 0 0 1 4,55 V49">
+            <GeometryDrawing.Pen>
+              <Pen Thickness="4" StartLineCap="Round" EndLineCap="Round" Brush="{StaticResource LogoGrad}"/>
+            </GeometryDrawing.Pen>
+          </GeometryDrawing>
+          <GeometryDrawing Brush="#0A4CC0">
+            <GeometryDrawing.Geometry><RectangleGeometry Rect="14,23,36,25" RadiusX="7" RadiusY="7"/></GeometryDrawing.Geometry>
+          </GeometryDrawing>
+          <GeometryDrawing Brush="{StaticResource LogoGrad}">
+            <GeometryDrawing.Geometry><RectangleGeometry Rect="14,17,36,26" RadiusX="7" RadiusY="7"/></GeometryDrawing.Geometry>
+          </GeometryDrawing>
+          <GeometryDrawing Brush="White" Geometry="M28,23.5 L39,30 L28,36.5 Z">
+            <GeometryDrawing.Pen><Pen Brush="White" Thickness="2" LineJoin="Round"/></GeometryDrawing.Pen>
+          </GeometryDrawing>
+        </DrawingGroup>
+      </DrawingImage.Drawing>
+    </DrawingImage>
+
+    <Style x:Key="Card" TargetType="Border">
+      <Setter Property="Background" Value="#12152F"/>
+      <Setter Property="BorderBrush" Value="#1D2148"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="CornerRadius" Value="14"/>
+      <Setter Property="Padding" Value="18,14"/>
+      <Setter Property="Margin" Value="0,0,0,12"/>
+    </Style>
+    <Style x:Key="H" TargetType="TextBlock">
+      <Setter Property="FontSize" Value="11"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Foreground" Value="#8E94B8"/>
+      <Setter Property="Margin" Value="0,0,0,10"/>
+    </Style>
+    <Style x:Key="Sub" TargetType="TextBlock">
+      <Setter Property="FontSize" Value="12"/>
+      <Setter Property="Foreground" Value="#8E94B8"/>
+      <Setter Property="TextWrapping" Value="Wrap"/>
+    </Style>
+    <Style x:Key="Icon" TargetType="TextBlock">
+      <Setter Property="FontFamily" Value="Segoe MDL2 Assets"/>
+      <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+
+    <Style x:Key="Chip" TargetType="RadioButton">
+      <Setter Property="Foreground" Value="#C8CCE4"/>
+      <Setter Property="Margin" Value="0,0,6,6"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="RadioButton">
+            <Border x:Name="b" Background="#181C3A" BorderBrush="#262B55" BorderThickness="1" CornerRadius="16" Padding="13,6" MinWidth="50">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="b" Property="BorderBrush" Value="#3A4180"/>
+                <Setter Property="Foreground" Value="White"/>
+              </Trigger>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter TargetName="b" Property="Background" Value="#085FE5"/>
+                <Setter TargetName="b" Property="BorderBrush" Value="#085FE5"/>
+                <Setter Property="Foreground" Value="White"/>
+                <Setter Property="FontWeight" Value="SemiBold"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style x:Key="Segment" TargetType="RadioButton">
+      <Setter Property="Foreground" Value="#8E94B8"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="RadioButton">
+            <Border x:Name="b" Background="Transparent" CornerRadius="10" Padding="0,9">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter Property="Foreground" Value="#E8EAED"/></Trigger>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter TargetName="b" Property="Background" Value="#232858"/>
+                <Setter Property="Foreground" Value="White"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style x:Key="Lang" TargetType="RadioButton">
+      <Setter Property="Foreground" Value="#8E94B8"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="FontSize" Value="11"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+      <Setter Property="WindowChrome.IsHitTestVisibleInChrome" Value="True"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="RadioButton">
+            <Border x:Name="b" Background="Transparent" CornerRadius="6" Padding="9,4">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter Property="Foreground" Value="#E8EAED"/></Trigger>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter TargetName="b" Property="Background" Value="#232858"/>
+                <Setter Property="Foreground" Value="White"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="Tab" TargetType="RadioButton">
+      <Setter Property="Foreground" Value="#8E94B8"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="FontSize" Value="13"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Margin" Value="0,0,0,4"/>
+      <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+      <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="RadioButton">
+            <Border x:Name="b" Background="Transparent" BorderBrush="Transparent" BorderThickness="1" CornerRadius="10" Padding="14,10">
+              <ContentPresenter HorizontalAlignment="Stretch" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="b" Property="Background" Value="#181C3A"/>
+                <Setter Property="Foreground" Value="#E8EAED"/>
+              </Trigger>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter TargetName="b" Property="Background" Value="#085FE5"/>
+                <Setter TargetName="b" Property="BorderBrush" Value="#2F7BFF"/>
+                <Setter Property="Foreground" Value="White"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style x:Key="Switch" TargetType="CheckBox">
+      <Setter Property="Foreground" Value="#E8EAED"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Margin" Value="0,0,0,10"/>
+      <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="CheckBox">
+            <Grid Background="Transparent">
+              <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+              <ContentPresenter VerticalAlignment="Center"/>
+              <Border x:Name="track" Grid.Column="1" Width="42" Height="24" CornerRadius="12" Background="#262B55" Margin="16,0,0,0" VerticalAlignment="Center">
+                <Ellipse x:Name="knob" Width="18" Height="18" Fill="#8E94B8" HorizontalAlignment="Left" Margin="3,0"/>
+              </Border>
+            </Grid>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter TargetName="track" Property="Background" Value="#085FE5"/>
+                <Setter TargetName="knob" Property="Fill" Value="White"/>
+                <Setter TargetName="knob" Property="HorizontalAlignment" Value="Right"/>
+              </Trigger>
+              <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.4"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <!-- Slim dark scrollbars everywhere -->
+    <ControlTemplate x:Key="ThumbTpl" TargetType="Thumb">
+      <Border x:Name="t" CornerRadius="4" Background="#2E3466" Margin="2"/>
+      <ControlTemplate.Triggers>
+        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="t" Property="Background" Value="#4A5299"/></Trigger>
+        <Trigger Property="IsDragging" Value="True"><Setter TargetName="t" Property="Background" Value="#085FE5"/></Trigger>
+      </ControlTemplate.Triggers>
+    </ControlTemplate>
+    <Style TargetType="ScrollBar">
+      <Setter Property="Width" Value="10"/>
+      <Setter Property="MinWidth" Value="10"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ScrollBar">
+            <Border Background="Transparent"><Track x:Name="PART_Track" IsDirectionReversed="True">
+              <Track.Thumb><Thumb Template="{StaticResource ThumbTpl}"/></Track.Thumb>
+            </Track></Border>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+      <Style.Triggers>
+        <Trigger Property="Orientation" Value="Horizontal">
+          <Setter Property="Width" Value="Auto"/>
+          <Setter Property="MinWidth" Value="0"/>
+          <Setter Property="Height" Value="10"/>
+          <Setter Property="MinHeight" Value="10"/>
+          <Setter Property="Template">
+            <Setter.Value>
+              <ControlTemplate TargetType="ScrollBar">
+                <Border Background="Transparent"><Track x:Name="PART_Track">
+                  <Track.Thumb><Thumb Template="{StaticResource ThumbTpl}"/></Track.Thumb>
+                </Track></Border>
+              </ControlTemplate>
+            </Setter.Value>
+          </Setter>
+        </Trigger>
+      </Style.Triggers>
+    </Style>
+
+    <Style x:Key="Tick" TargetType="CheckBox">
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="CheckBox">
+            <Border x:Name="box" Width="18" Height="18" CornerRadius="5" BorderThickness="1.5" BorderBrush="#3A4180" Background="Transparent">
+              <Path x:Name="mark" Data="M3,8 L6.5,11.5 L12.5,4.5" Stroke="White" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Visibility="Collapsed"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter TargetName="box" Property="Background" Value="#085FE5"/>
+                <Setter TargetName="box" Property="BorderBrush" Value="#085FE5"/>
+                <Setter TargetName="mark" Property="Visibility" Value="Visible"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style x:Key="Primary" TargetType="Button">
+      <Setter Property="Foreground" Value="White"/>
+      <Setter Property="FontSize" Value="15"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Height" Value="52"/>
+      <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="b" Background="#085FE5" CornerRadius="12">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="#2272F0"/></Trigger>
+              <Trigger Property="IsPressed" Value="True"><Setter TargetName="b" Property="Background" Value="#0A4CC0"/></Trigger>
+              <Trigger Property="IsEnabled" Value="False"><Setter TargetName="b" Property="Opacity" Value="0.45"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style x:Key="Secondary" TargetType="Button">
+      <Setter Property="Foreground" Value="#E8EAED"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Padding" Value="14,8"/>
+      <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="b" Background="#181C3A" BorderBrush="#262B55" BorderThickness="1" CornerRadius="10" Padding="{TemplateBinding Padding}">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="#1F2449"/></Trigger>
+              <Trigger Property="IsPressed" Value="True"><Setter TargetName="b" Property="Background" Value="#151935"/></Trigger>
+              <Trigger Property="IsEnabled" Value="False"><Setter TargetName="b" Property="Opacity" Value="0.45"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style x:Key="Ghost" TargetType="Button">
+      <Setter Property="Foreground" Value="#8E94B8"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+      <Setter Property="WindowChrome.IsHitTestVisibleInChrome" Value="True"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="b" Background="Transparent" CornerRadius="8" Padding="{TemplateBinding Padding}">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="b" Property="Background" Value="#181C3A"/>
+                <Setter Property="Foreground" Value="#E8EAED"/>
+              </Trigger>
+              <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.45"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style x:Key="CloseBtn" TargetType="Button" BasedOn="{StaticResource Ghost}">
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="b" Background="Transparent" Padding="{TemplateBinding Padding}">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="b" Property="Background" Value="#E81123"/>
+                <Setter Property="Foreground" Value="White"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style x:Key="Input" TargetType="TextBox">
+      <Setter Property="Foreground" Value="#E8EAED"/>
+      <Setter Property="CaretBrush" Value="#E8EAED"/>
+      <Setter Property="SelectionBrush" Value="#085FE5"/>
+      <Setter Property="FontSize" Value="14"/>
+      <Setter Property="Padding" Value="12,10"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="TextBox">
+            <!-- no Padding here: the TextBox applies its own Padding inside the content host -->
+            <Border x:Name="b" Background="#0B0D24" BorderBrush="#262B55" BorderThickness="1" CornerRadius="10">
+              <ScrollViewer x:Name="PART_ContentHost" VerticalScrollBarVisibility="Auto"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="b" Property="BorderBrush" Value="#085FE5"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style x:Key="Bar" TargetType="ProgressBar">
+      <Setter Property="Height" Value="8"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ProgressBar">
+            <Grid>
+              <Border x:Name="PART_Track" CornerRadius="4" Background="#1D2148"/>
+              <Border x:Name="PART_Indicator" CornerRadius="4" Background="{TemplateBinding Foreground}" HorizontalAlignment="Left"/>
+            </Grid>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style x:Key="Link" TargetType="ToggleButton">
+      <Setter Property="Foreground" Value="#8E94B8"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ToggleButton">
+            <Border Background="Transparent" Padding="2,4"><ContentPresenter/></Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter Property="Foreground" Value="#E8EAED"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+  </Window.Resources>
+
+  <Grid x:Name="RootGrid">
+    <Grid.RowDefinitions><RowDefinition Height="48"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+
+    <!-- Title bar -->
+    <DockPanel Grid.Row="0" Grid.ColumnSpan="2" Margin="20,0,0,0" LastChildFill="False">
+      <Image DockPanel.Dock="Left" Source="{StaticResource Logo}" Width="28" Height="28" VerticalAlignment="Center"/>
+      <TextBlock DockPanel.Dock="Left" FontSize="15" VerticalAlignment="Center" Margin="11,0,0,1">
+        <Run Text="YT Downloader" FontWeight="Bold"/><Run Text=" 2027" Foreground="#00A8FF"/>
+      </TextBlock>
+      <TextBlock DockPanel.Dock="Left" Uid="tagline" Foreground="#5C6290" FontSize="12" VerticalAlignment="Center" Margin="9,1,0,0"/>
+      <TextBlock x:Name="LblVer" DockPanel.Dock="Left" Foreground="#444A78" FontSize="11" VerticalAlignment="Center" Margin="10,2,0,0"/>
+
+      <Button x:Name="BtnClose" DockPanel.Dock="Right" Style="{StaticResource CloseBtn}" Width="48" Height="48" Uid="close">
+        <TextBlock Style="{StaticResource Icon}" Text="&#xE8BB;" FontSize="10"/>
+      </Button>
+      <Button x:Name="BtnMax" DockPanel.Dock="Right" Style="{StaticResource Ghost}" Width="48" Height="48" Uid="max">
+        <TextBlock x:Name="MaxIcon" Style="{StaticResource Icon}" Text="&#xE922;" FontSize="10"/>
+      </Button>
+      <Button x:Name="BtnMin" DockPanel.Dock="Right" Style="{StaticResource Ghost}" Width="48" Height="48" Uid="min">
+        <TextBlock Style="{StaticResource Icon}" Text="&#xE921;" FontSize="10"/>
+      </Button>
+      <Border DockPanel.Dock="Right" Background="#12152F" CornerRadius="8" Padding="3" Margin="0,0,10,0" VerticalAlignment="Center">
+        <StackPanel Orientation="Horizontal">
+          <RadioButton x:Name="RbEn" Style="{StaticResource Lang}" GroupName="lang" Content="EN"/>
+          <RadioButton x:Name="RbSr" Style="{StaticResource Lang}" GroupName="lang" Content="SR"/>
+        </StackPanel>
+      </Border>
+      <Button x:Name="BtnAppUpd" DockPanel.Dock="Right" Style="{StaticResource Ghost}" Padding="10,6" Margin="0,0,8,0" VerticalAlignment="Center" Visibility="Collapsed">
+        <StackPanel Orientation="Horizontal">
+          <Ellipse Width="7" Height="7" Fill="#2FD27A" Margin="0,0,8,0" VerticalAlignment="Center"/>
+          <TextBlock x:Name="AppUpdText" FontSize="12" Foreground="#2FD27A"/>
+        </StackPanel>
+      </Button>
+      <Button x:Name="BtnUpdate" DockPanel.Dock="Right" Style="{StaticResource Ghost}" Padding="10,6" Margin="0,0,8,0" VerticalAlignment="Center" Uid="update">
+        <StackPanel Orientation="Horizontal">
+          <TextBlock Style="{StaticResource Icon}" Text="&#xE895;" FontSize="12" Margin="0,0,7,0"/>
+          <TextBlock Uid="update" FontSize="12"/>
+        </StackPanel>
+      </Button>
+      <Button x:Name="BtnAcc" DockPanel.Dock="Right" Style="{StaticResource Ghost}" Padding="0" Margin="0,0,10,0" VerticalAlignment="Center" Uid="acc">
+        <Border x:Name="AccPill" Background="#12152F" BorderBrush="#262B55" BorderThickness="1" CornerRadius="13" Padding="12,5">
+          <StackPanel Orientation="Horizontal">
+            <Ellipse x:Name="AccPillDot" Width="8" Height="8" Fill="#5C6290" Margin="0,0,8,0" VerticalAlignment="Center"/>
+            <TextBlock x:Name="AccPillText" FontSize="12" Foreground="#E8EAED" MaxWidth="180" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+            <TextBlock x:Name="AccPillProt" FontSize="12" Foreground="#8E94B8" Margin="8,0,0,0" VerticalAlignment="Center"/>
+            <TextBlock x:Name="AccPillArrow" Style="{StaticResource Icon}" Text="&#xE70D;" FontSize="9" Foreground="#00A8FF" Margin="10,1,0,0" VerticalAlignment="Center"/>
+          </StackPanel>
+        </Border>
+      </Button>
+    </DockPanel>
+
+    <!-- Navigation rail: wide screens have spare width, so pages keep all the height -->
+    <DockPanel Grid.Row="1" Width="214" Margin="14,4,0,16">
+      <!-- What the queue is doing, visible from every page; click opens the queue -->
+      <Border x:Name="QMini" DockPanel.Dock="Bottom" Background="#12152F" BorderBrush="#262B55" BorderThickness="1" CornerRadius="12" Padding="12,10" Cursor="Hand" Visibility="Collapsed">
+        <StackPanel>
+          <DockPanel Margin="0,0,0,2">
+            <TextBlock DockPanel.Dock="Right" Text="{Binding Text, ElementName=LblCount}" Foreground="#8E94B8" FontSize="11" Margin="8,0,0,0" VerticalAlignment="Center"/>
+            <TextBlock Text="{Binding Text, ElementName=LblTitle}" FontWeight="SemiBold" FontSize="12" TextTrimming="CharacterEllipsis"/>
+          </DockPanel>
+          <TextBlock Text="{Binding Text, ElementName=LblStatus}" Foreground="#8E94B8" FontSize="11" TextTrimming="CharacterEllipsis" Margin="0,0,0,8"/>
+          <ProgressBar Style="{StaticResource Bar}" Minimum="0" Maximum="100" Value="{Binding Value, ElementName=Prog, Mode=OneWay}" Foreground="{Binding Foreground, ElementName=Prog}"/>
+        </StackPanel>
+      </Border>
+      <StackPanel>
+        <RadioButton x:Name="TabDl" Style="{StaticResource Tab}" GroupName="tabs" IsChecked="True">
+          <DockPanel><TextBlock Style="{StaticResource Icon}" Text="&#xE896;" Margin="0,0,12,0" VerticalAlignment="Center"/><TextBlock Uid="tab_dl"/></DockPanel>
+        </RadioButton>
+        <RadioButton x:Name="TabQueue" Style="{StaticResource Tab}" GroupName="tabs">
+          <DockPanel>
+            <TextBlock Style="{StaticResource Icon}" Text="&#xE8FD;" Margin="0,0,12,0" VerticalAlignment="Center"/>
+            <Border x:Name="TabQueueBadge" DockPanel.Dock="Right" Background="#00A8FF" CornerRadius="9" MinWidth="20" Height="18" Padding="6,0" Visibility="Collapsed">
+              <TextBlock x:Name="TabQueueCount" FontSize="11" FontWeight="Bold" Foreground="#0B0D24" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <TextBlock Uid="tab_queue"/>
+          </DockPanel>
+        </RadioButton>
+        <RadioButton x:Name="TabLib" Style="{StaticResource Tab}" GroupName="tabs">
+          <DockPanel><TextBlock Style="{StaticResource Icon}" Text="&#xE8F1;" Margin="0,0,12,0" VerticalAlignment="Center"/><TextBlock Uid="tab_lib"/></DockPanel>
+        </RadioButton>
+        <RadioButton x:Name="TabSet" Style="{StaticResource Tab}" GroupName="tabs">
+          <DockPanel>
+            <TextBlock Style="{StaticResource Icon}" Text="&#xE713;" Margin="0,0,12,0" VerticalAlignment="Center"/>
+            <Ellipse x:Name="TabSetDot" DockPanel.Dock="Right" Width="8" Height="8" Fill="#F5B971" VerticalAlignment="Center" Visibility="Collapsed"/>
+            <TextBlock Uid="tab_set"/>
+          </DockPanel>
+        </RadioButton>
+      </StackPanel>
+    </DockPanel>
+
+    <!-- Page: Download -->
+    <ScrollViewer x:Name="MainScroll" Grid.Row="1" Grid.Column="1" VerticalScrollBarVisibility="Auto">
+      <Grid Margin="16,4,20,16">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+        <Border x:Name="NodeWarn" Grid.ColumnSpan="3" Background="#2A1E12" BorderBrush="#5C3B14" BorderThickness="1" CornerRadius="10" Padding="14,10" Margin="0,0,0,14" Visibility="Collapsed">
+          <TextBlock Uid="nonode" Foreground="#F5B971" TextWrapping="Wrap"/>
+        </Border>
+        <StackPanel x:Name="Col1" Grid.Row="1" Grid.Column="0">
+        <!-- Link -->
+        <Border Style="{StaticResource Card}">
+          <StackPanel>
+            <TextBlock Style="{StaticResource H}" Uid="h_link"/>
+            <Grid>
+              <TextBox x:Name="TxtUrls" Style="{StaticResource Input}" Height="76" AcceptsReturn="True" TextWrapping="Wrap"/>
+              <TextBlock x:Name="UrlHint" Uid="url_hint" IsHitTestVisible="False" Margin="15,11,0,0" Foreground="#5C6290" FontSize="14"/>
+            </Grid>
+            <DockPanel Margin="0,12,0,0">
+              <Button x:Name="BtnPaste" Style="{StaticResource Secondary}" DockPanel.Dock="Left">
+                <StackPanel Orientation="Horizontal">
+                  <TextBlock Style="{StaticResource Icon}" Text="&#xE77F;" Margin="0,0,8,0"/><TextBlock Uid="paste"/>
+                </StackPanel>
+              </Button>
+              <Button x:Name="BtnClear" Style="{StaticResource Ghost}" Padding="12,8" Margin="6,0,0,0" DockPanel.Dock="Left">
+                <TextBlock Uid="clear"/>
+              </Button>
+              <TextBlock Uid="multi" Foreground="#5C6290" FontSize="12" VerticalAlignment="Center" HorizontalAlignment="Right"/>
+            </DockPanel>
+          </StackPanel>
+        </Border>
+
+        <!-- Format -->
+        <Border Style="{StaticResource Card}">
+          <StackPanel>
+            <TextBlock Style="{StaticResource H}" Uid="h_what"/>
+            <Border Background="#0B0D24" CornerRadius="12" Padding="4" Margin="0,0,0,12">
+              <UniformGrid Columns="2">
+                <RadioButton x:Name="RbVideo" Style="{StaticResource Segment}" GroupName="mode">
+                  <StackPanel Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource Icon}" Text="&#xE714;" FontSize="15" Margin="0,0,10,0"/>
+                    <TextBlock Uid="video" FontSize="14" FontWeight="SemiBold"/>
+                  </StackPanel>
+                </RadioButton>
+                <RadioButton x:Name="RbAudio" Style="{StaticResource Segment}" GroupName="mode">
+                  <StackPanel Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource Icon}" Text="&#xE8D6;" FontSize="15" Margin="0,0,10,0"/>
+                    <TextBlock Uid="audio" FontSize="14" FontWeight="SemiBold"/>
+                  </StackPanel>
+                </RadioButton>
+              </UniformGrid>
+            </Border>
+            <!-- labels sit beside their chips to keep the card short -->
+            <Grid Grid.IsSharedSizeScope="True">
+              <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+              <Grid>
+                <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" SharedSizeGroup="fl"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                <TextBlock Uid="format" Foreground="#C8CCE4" Margin="0,9,18,0" VerticalAlignment="Top"/>
+                <StackPanel Grid.Column="1">
+                  <WrapPanel x:Name="PnlVFmt"/>
+                  <WrapPanel x:Name="PnlAFmt"/>
+                  <TextBlock x:Name="FmtHint" Style="{StaticResource Sub}" Margin="2,0,0,10"/>
+                </StackPanel>
+              </Grid>
+              <Grid x:Name="QualityBox" Grid.Row="1">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" SharedSizeGroup="fl"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                <TextBlock Uid="quality" Foreground="#C8CCE4" Margin="0,9,18,0" VerticalAlignment="Top"/>
+                <StackPanel Grid.Column="1">
+                  <WrapPanel x:Name="PnlVQ"/>
+                  <WrapPanel x:Name="PnlAQ"/>
+                </StackPanel>
+              </Grid>
+            </Grid>
+          </StackPanel>
+        </Border>
+
+        <!-- Action -->
+        <Grid Margin="0,0,0,12">
+          <Button x:Name="BtnGo" Style="{StaticResource Primary}">
+            <StackPanel Orientation="Horizontal">
+              <TextBlock Style="{StaticResource Icon}" Text="&#xE896;" FontSize="16" Margin="0,0,10,0"/>
+              <TextBlock x:Name="GoText" Uid="download"/>
+            </StackPanel>
+          </Button>
+        </Grid>
+
+        </StackPanel>
+        <StackPanel x:Name="Col2" Grid.Row="1" Grid.Column="2">
+        <!-- Playlist preview -->
+        <Border x:Name="PlCard" Style="{StaticResource Card}" Visibility="Collapsed">
+          <StackPanel>
+            <DockPanel Margin="0,0,0,10">
+              <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                <Button x:Name="BtnPlAll" Style="{StaticResource Ghost}" Padding="10,5"><TextBlock Uid="pl_all"/></Button>
+                <Button x:Name="BtnPlNone" Style="{StaticResource Ghost}" Padding="10,5"><TextBlock Uid="pl_none"/></Button>
+              </StackPanel>
+              <StackPanel>
+                <TextBlock x:Name="PlTitle" FontWeight="SemiBold" FontSize="14" TextTrimming="CharacterEllipsis"/>
+                <TextBlock x:Name="PlInfo" Style="{StaticResource Sub}" Margin="0,2,0,0"/>
+              </StackPanel>
+            </DockPanel>
+            <ListBox x:Name="PlList" Height="230" Background="Transparent" BorderThickness="0"
+                     ScrollViewer.HorizontalScrollBarVisibility="Disabled" VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling">
+              <ListBox.ItemContainerStyle>
+                <Style TargetType="ListBoxItem">
+                  <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+                  <Setter Property="Cursor" Value="Hand"/>
+                  <Setter Property="Template">
+                    <Setter.Value>
+                      <ControlTemplate TargetType="ListBoxItem">
+                        <Border x:Name="b" Background="Transparent" CornerRadius="8" Padding="8,6"><ContentPresenter/></Border>
+                        <ControlTemplate.Triggers>
+                          <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="#181C3A"/></Trigger>
+                        </ControlTemplate.Triggers>
+                      </ControlTemplate>
+                    </Setter.Value>
+                  </Setter>
+                </Style>
+              </ListBox.ItemContainerStyle>
+              <ListBox.ItemTemplate>
+                <DataTemplate>
+                  <DockPanel>
+                    <CheckBox DockPanel.Dock="Left" Style="{StaticResource Tick}" IsChecked="{Binding Selected, Mode=TwoWay}" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                    <TextBlock DockPanel.Dock="Left" Text="{Binding Num}" Foreground="#5C6290" Width="30" VerticalAlignment="Center" FontSize="12"/>
+                    <TextBlock DockPanel.Dock="Right" Text="{Binding Duration}" Foreground="#8E94B8" FontSize="12" VerticalAlignment="Center" Margin="10,0,4,0"/>
+                    <StackPanel x:Name="rowText">
+                      <TextBlock Text="{Binding Title}" TextTrimming="CharacterEllipsis" Foreground="#E8EAED"/>
+                      <TextBlock Text="{Binding Channel}" Foreground="#8E94B8" FontSize="11" TextTrimming="CharacterEllipsis"/>
+                    </StackPanel>
+                  </DockPanel>
+                  <DataTemplate.Triggers>
+                    <DataTrigger Binding="{Binding Selected}" Value="False"><Setter TargetName="rowText" Property="Opacity" Value="0.4"/></DataTrigger>
+                  </DataTemplate.Triggers>
+                </DataTemplate>
+              </ListBox.ItemTemplate>
+            </ListBox>
+          </StackPanel>
+        </Border>
+
+        <!-- Shown until a playlist is pasted -->
+        <Border x:Name="PlHint" Background="Transparent" BorderBrush="#262B55">
+          <Border.Style>
+            <Style TargetType="Border" BasedOn="{StaticResource Card}">
+              <Style.Triggers>
+                <DataTrigger Binding="{Binding Visibility, ElementName=PlCard}" Value="Visible"><Setter Property="Visibility" Value="Collapsed"/></DataTrigger>
+              </Style.Triggers>
+            </Style>
+          </Border.Style>
+          <DockPanel>
+            <Border DockPanel.Dock="Left" Width="40" Height="40" CornerRadius="12" Background="#14204A" Margin="0,0,14,0" VerticalAlignment="Top">
+              <TextBlock Style="{StaticResource Icon}" Text="&#xE90B;" FontSize="16" Foreground="#00A8FF" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <StackPanel>
+              <TextBlock Style="{StaticResource H}" Uid="pl_hint_h" Margin="0,2,0,4"/>
+              <TextBlock Uid="pl_hint" Style="{StaticResource Sub}" TextWrapping="Wrap"/>
+            </StackPanel>
+          </DockPanel>
+        </Border>
+        </StackPanel>
+      </Grid>
+    </ScrollViewer>
+
+    <!-- Page: Queue -->
+    <Grid x:Name="PageQueue" Grid.Row="1" Grid.Column="1" Visibility="Collapsed" Margin="16,4,20,16">
+        <Border x:Name="ProgCard" Style="{StaticResource Card}" Visibility="Collapsed" Margin="0">
+          <Grid>
+            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+            <Grid.ColumnDefinitions><ColumnDefinition Width="2*"/><ColumnDefinition Width="24"/><ColumnDefinition Width="3*"/></Grid.ColumnDefinitions>
+            <StackPanel Grid.ColumnSpan="3" Margin="0,0,0,14">
+            <DockPanel Margin="0,0,0,10">
+              <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                <Button x:Name="BtnStop" Style="{StaticResource Ghost}" Padding="10,5" Visibility="Collapsed">
+                  <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xE71A;" FontSize="11" Margin="0,0,6,0"/><TextBlock Uid="stop"/></StackPanel>
+                </Button>
+                <Button x:Name="BtnResume" Style="{StaticResource Ghost}" Padding="10,5" Visibility="Collapsed">
+                  <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xE768;" FontSize="11" Margin="0,0,6,0"/><TextBlock Uid="resume"/></StackPanel>
+                </Button>
+                <Button x:Name="BtnClearDone" Style="{StaticResource Ghost}" Padding="10,5"><TextBlock Uid="q_clear"/></Button>
+              </StackPanel>
+              <TextBlock Style="{StaticResource H}" Uid="h_queue" Margin="0" VerticalAlignment="Center"/>
+            </DockPanel>
+            <DockPanel Margin="0,0,0,4">
+              <TextBlock x:Name="LblCount" DockPanel.Dock="Right" Foreground="#8E94B8" FontSize="12" VerticalAlignment="Center"/>
+              <TextBlock x:Name="LblTitle" FontSize="14" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+            </DockPanel>
+            <TextBlock x:Name="LblStatus" Style="{StaticResource Sub}" Margin="0,0,0,10"/>
+            <ProgressBar x:Name="Prog" Style="{StaticResource Bar}" Foreground="#085FE5" Minimum="0" Maximum="100"/>
+            </StackPanel>
+            <DockPanel Grid.Row="1">
+            <TextBox x:Name="TxtLog" DockPanel.Dock="Bottom" Visibility="Collapsed" Margin="0,8,0,0" Height="160" IsReadOnly="True" TextWrapping="NoWrap"
+                     HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto"
+                     Background="#0B0D24" Foreground="#AAB0D0" BorderBrush="#262B55" FontFamily="Consolas" FontSize="11" Padding="8"/>
+            <ToggleButton x:Name="TglLog" DockPanel.Dock="Bottom" Style="{StaticResource Link}" Margin="0,8,0,0" HorizontalAlignment="Left">
+              <TextBlock x:Name="LogToggleText" FontSize="12"/>
+            </ToggleButton>
+            <ScrollViewer x:Name="QScroll" VerticalScrollBarVisibility="Auto">
+              <ItemsControl x:Name="QList">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate>
+                    <Border x:Name="row" CornerRadius="8" Padding="10,6" Margin="0,0,4,4" Background="#0F1230" BorderThickness="1" BorderBrush="Transparent" Cursor="Hand">
+                      <DockPanel>
+                        <Button x:Name="rm" DockPanel.Dock="Right" Style="{StaticResource Ghost}" Padding="7,5" Tag="{Binding}" VerticalAlignment="Center">
+                          <TextBlock Style="{StaticResource Icon}" Text="&#xE711;" FontSize="9"/>
+                        </Button>
+                        <TextBlock x:Name="ico" DockPanel.Dock="Left" Style="{StaticResource Icon}" Text="&#xE823;" Foreground="#8E94B8" FontSize="13" Margin="0,0,10,0"/>
+                        <StackPanel VerticalAlignment="Center">
+                          <TextBlock Text="{Binding Title}" TextTrimming="CharacterEllipsis" Foreground="#E8EAED"/>
+                          <TextBlock Text="{Binding Detail}" Foreground="#8E94B8" FontSize="11" TextTrimming="CharacterEllipsis"/>
+                        </StackPanel>
+                      </DockPanel>
+                    </Border>
+                    <DataTemplate.Triggers>
+                      <DataTrigger Binding="{Binding State}" Value="active">
+                        <Setter TargetName="ico" Property="Text" Value="&#xE896;"/>
+                        <Setter TargetName="ico" Property="Foreground" Value="#00A8FF"/>
+                        <Setter TargetName="row" Property="Background" Value="#14204A"/>
+                        <Setter TargetName="rm" Property="Visibility" Value="Hidden"/>
+                      </DataTrigger>
+                      <DataTrigger Binding="{Binding State}" Value="done">
+                        <Setter TargetName="ico" Property="Text" Value="&#xE73E;"/>
+                        <Setter TargetName="ico" Property="Foreground" Value="#2FBF71"/>
+                      </DataTrigger>
+                      <DataTrigger Binding="{Binding Picked}" Value="True">
+                        <Setter TargetName="row" Property="BorderBrush" Value="#085FE5"/>
+                        <Setter TargetName="row" Property="Background" Value="#16204D"/>
+                      </DataTrigger>
+                      <DataTrigger Binding="{Binding State}" Value="failed">
+                        <Setter TargetName="ico" Property="Text" Value="&#xE783;"/>
+                        <Setter TargetName="ico" Property="Foreground" Value="#F5B971"/>
+                      </DataTrigger>
+                      <DataTrigger Binding="{Binding State}" Value="stopped">
+                        <Setter TargetName="ico" Property="Text" Value="&#xE769;"/>
+                      </DataTrigger>
+                    </DataTemplate.Triggers>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </ScrollViewer>
+            </DockPanel>
+            <!-- Files of the current job, one row each -->
+            <DockPanel x:Name="FilesBox" Grid.Row="1" Grid.Column="2" Visibility="Collapsed">
+              <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+                <TextBlock x:Name="FilesSum" DockPanel.Dock="Right" Foreground="#8E94B8" FontSize="12" VerticalAlignment="Center"/>
+                <TextBlock Style="{StaticResource H}" Uid="h_files" Margin="0" VerticalAlignment="Center"/>
+              </DockPanel>
+              <Grid DockPanel.Dock="Top" Margin="0,0,0,8">
+                <TextBox x:Name="FSearch" Style="{StaticResource Input}" Padding="34,7,10,7" FontSize="13"/>
+                <TextBlock Style="{StaticResource Icon}" Text="&#xE721;" FontSize="12" Foreground="#5C6290" Margin="13,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False"/>
+                <TextBlock x:Name="FSearchHint" Uid="search_files" Foreground="#5C6290" FontSize="13" Margin="37,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False"/>
+              </Grid>
+              <ListBox x:Name="FList" Background="Transparent" BorderThickness="0"
+                       ScrollViewer.HorizontalScrollBarVisibility="Disabled" VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling">
+                <ListBox.ItemContainerStyle>
+                  <Style TargetType="ListBoxItem">
+                    <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+                    <Setter Property="Template">
+                      <Setter.Value>
+                        <ControlTemplate TargetType="ListBoxItem">
+                          <Border x:Name="sel" CornerRadius="8" BorderThickness="1" BorderBrush="Transparent" Margin="0,0,4,0"><ContentPresenter/></Border>
+                          <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="sel" Property="Background" Value="#151936"/></Trigger>
+                            <Trigger Property="IsSelected" Value="True">
+                              <Setter TargetName="sel" Property="Background" Value="#16204D"/>
+                              <Setter TargetName="sel" Property="BorderBrush" Value="#085FE5"/>
+                            </Trigger>
+                          </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                      </Setter.Value>
+                    </Setter>
+                  </Style>
+                </ListBox.ItemContainerStyle>
+                <ListBox.ItemTemplate>
+                  <DataTemplate>
+                    <Border x:Name="row" CornerRadius="8" Padding="10,6" Margin="0,0,4,3" Background="Transparent">
+                      <StackPanel>
+                        <DockPanel>
+                          <TextBlock x:Name="ico" DockPanel.Dock="Left" Style="{StaticResource Icon}" Text="&#xE823;" Foreground="#5C6290" FontSize="12" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                          <TextBlock DockPanel.Dock="Left" Text="{Binding Num}" Foreground="#5C6290" FontSize="11" Width="30" VerticalAlignment="Center"/>
+                          <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="6,0,0,0">
+                            <Button x:Name="fplay" Style="{StaticResource Ghost}" Padding="6,4" Tag="{Binding}" Visibility="Collapsed"><TextBlock Style="{StaticResource Icon}" Text="&#xE768;" FontSize="10"/></Button>
+                            <Button x:Name="fdir" Style="{StaticResource Ghost}" Padding="6,4" Tag="{Binding}" Visibility="Collapsed"><TextBlock Style="{StaticResource Icon}" Text="&#xED25;" FontSize="11"/></Button>
+                            <Button x:Name="fdel" Style="{StaticResource Ghost}" Padding="6,4" Tag="{Binding}" Visibility="Collapsed"><TextBlock Style="{StaticResource Icon}" Text="&#xE74D;" FontSize="11"/></Button>
+                            <Button x:Name="frm" Style="{StaticResource Ghost}" Padding="6,4" Tag="{Binding}"><TextBlock Style="{StaticResource Icon}" Text="&#xE711;" FontSize="9"/></Button>
+                          </StackPanel>
+                          <TextBlock x:Name="info" DockPanel.Dock="Right" Text="{Binding Info}" Foreground="#8E94B8" FontSize="11" Margin="10,0,0,0" VerticalAlignment="Center"/>
+                          <TextBlock x:Name="ttl" Text="{Binding Title}" Foreground="#8E94B8" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+                        </DockPanel>
+                        <ProgressBar x:Name="bar" Style="{StaticResource Bar}" Height="3" Margin="40,6,0,0" Minimum="0" Maximum="100" Value="{Binding Pct, Mode=OneWay}" Foreground="#00A8FF" Visibility="Collapsed"/>
+                      </StackPanel>
+                    </Border>
+                    <DataTemplate.Triggers>
+                      <DataTrigger Binding="{Binding State}" Value="active">
+                        <Setter TargetName="row" Property="Background" Value="#14204A"/>
+                        <Setter TargetName="ico" Property="Text" Value="&#xE896;"/>
+                        <Setter TargetName="ico" Property="Foreground" Value="#00A8FF"/>
+                        <Setter TargetName="ttl" Property="Foreground" Value="#E8EAED"/>
+                        <Setter TargetName="info" Property="Foreground" Value="#00A8FF"/>
+                        <Setter TargetName="bar" Property="Visibility" Value="Visible"/>
+                      </DataTrigger>
+                      <DataTrigger Binding="{Binding State}" Value="done">
+                        <Setter TargetName="ico" Property="Text" Value="&#xE73E;"/>
+                        <Setter TargetName="ico" Property="Foreground" Value="#2FBF71"/>
+                        <Setter TargetName="ttl" Property="Foreground" Value="#E8EAED"/>
+                        <Setter TargetName="frm" Property="Visibility" Value="Collapsed"/>
+                        <Setter TargetName="fplay" Property="Visibility" Value="Visible"/>
+                        <Setter TargetName="fdir" Property="Visibility" Value="Visible"/>
+                        <Setter TargetName="fdel" Property="Visibility" Value="Visible"/>
+                      </DataTrigger>
+                      <DataTrigger Binding="{Binding State}" Value="skipped">
+                        <Setter TargetName="ico" Property="Text" Value="&#xE72A;"/>
+                        <Setter TargetName="ico" Property="Foreground" Value="#8E94B8"/>
+                        <Setter TargetName="frm" Property="Visibility" Value="Collapsed"/>
+                      </DataTrigger>
+                      <DataTrigger Binding="{Binding State}" Value="deleted">
+                        <Setter TargetName="ico" Property="Text" Value="&#xE74D;"/>
+                        <Setter TargetName="ttl" Property="TextDecorations" Value="Strikethrough"/>
+                        <Setter TargetName="row" Property="Opacity" Value="0.5"/>
+                        <Setter TargetName="frm" Property="Visibility" Value="Collapsed"/>
+                      </DataTrigger>
+                      <DataTrigger Binding="{Binding State}" Value="failed">
+                        <Setter TargetName="ico" Property="Text" Value="&#xE783;"/>
+                        <Setter TargetName="ico" Property="Foreground" Value="#F5B971"/>
+                        <Setter TargetName="info" Property="Foreground" Value="#F5B971"/>
+                      </DataTrigger>
+                    </DataTemplate.Triggers>
+                  </DataTemplate>
+                </ListBox.ItemTemplate>
+              </ListBox>
+            </DockPanel>
+          </Grid>
+        </Border>
+        <!-- Empty queue: explains that links can be added while something downloads -->
+        <Border x:Name="QEmpty" Style="{StaticResource Card}" Background="Transparent" BorderBrush="#262B55" VerticalAlignment="Top">
+          <DockPanel>
+            <Border DockPanel.Dock="Left" Width="40" Height="40" CornerRadius="12" Background="#14204A" Margin="0,0,14,0" VerticalAlignment="Top">
+              <TextBlock Style="{StaticResource Icon}" Text="&#xE8FD;" FontSize="16" Foreground="#00A8FF" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <StackPanel>
+              <TextBlock Style="{StaticResource H}" Uid="h_queue" Margin="0,2,0,4"/>
+              <TextBlock Uid="q_empty" Style="{StaticResource Sub}" TextWrapping="Wrap"/>
+            </StackPanel>
+          </DockPanel>
+        </Border>
+    </Grid>
+
+    <!-- Page: Downloaded files -->
+    <Border x:Name="PageLib" Grid.Row="1" Grid.Column="1" Visibility="Collapsed" Style="{StaticResource Card}" Margin="16,4,20,16">
+        <DockPanel>
+          <DockPanel DockPanel.Dock="Top" Margin="0,0,0,12">
+            <Button x:Name="BtnLibRefresh" DockPanel.Dock="Right" Style="{StaticResource Ghost}" Padding="10,8" Margin="0,0,4,0" Uid="lib_refresh">
+              <TextBlock Style="{StaticResource Icon}" Text="&#xE72C;" FontSize="12"/>
+            </Button>
+            <StackPanel VerticalAlignment="Center">
+              <TextBlock Style="{StaticResource H}" Uid="h_lib" Margin="0,0,0,2"/>
+              <TextBlock x:Name="LibSum" Style="{StaticResource Sub}"/>
+            </StackPanel>
+          </DockPanel>
+          <Grid DockPanel.Dock="Top" Margin="0,0,0,10">
+            <TextBox x:Name="LibSearch" Style="{StaticResource Input}" Padding="34,8,10,8" FontSize="13"/>
+            <TextBlock Style="{StaticResource Icon}" Text="&#xE721;" FontSize="12" Foreground="#5C6290" Margin="13,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False"/>
+            <TextBlock x:Name="LibSearchHint" Uid="search_lib" Foreground="#5C6290" FontSize="13" Margin="37,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False"/>
+          </Grid>
+          <TextBlock x:Name="LibEmpty" DockPanel.Dock="Top" Uid="lib_empty" Style="{StaticResource Sub}" Margin="2,10,0,0" Visibility="Collapsed"/>
+          <ListBox x:Name="LibList" Background="Transparent" BorderThickness="0"
+                   ScrollViewer.HorizontalScrollBarVisibility="Disabled" VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling">
+            <ListBox.ItemContainerStyle>
+              <Style TargetType="ListBoxItem">
+                <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+                <Setter Property="Template">
+                  <Setter.Value>
+                    <ControlTemplate TargetType="ListBoxItem">
+                      <Border x:Name="b" Background="Transparent" CornerRadius="8" Padding="10,6" Margin="0,0,4,2" BorderThickness="1" BorderBrush="Transparent"><ContentPresenter/></Border>
+                      <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="#181C3A"/></Trigger>
+                        <Trigger Property="IsSelected" Value="True">
+                          <Setter TargetName="b" Property="Background" Value="#16204D"/>
+                          <Setter TargetName="b" Property="BorderBrush" Value="#085FE5"/>
+                        </Trigger>
+                      </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                  </Setter.Value>
+                </Setter>
+              </Style>
+            </ListBox.ItemContainerStyle>
+            <ListBox.ItemTemplate>
+              <DataTemplate>
+                <DockPanel x:Name="row">
+                  <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="8,0,0,0" VerticalAlignment="Center">
+                    <Button x:Name="lplay" Style="{StaticResource Ghost}" Padding="7,5" Tag="{Binding}"><TextBlock Style="{StaticResource Icon}" Text="&#xE768;" FontSize="10"/></Button>
+                    <Button x:Name="ldir" Style="{StaticResource Ghost}" Padding="7,5" Tag="{Binding}"><TextBlock Style="{StaticResource Icon}" Text="&#xED25;" FontSize="11"/></Button>
+                    <Button x:Name="ldel" Style="{StaticResource Ghost}" Padding="7,5" Tag="{Binding}"><TextBlock Style="{StaticResource Icon}" Text="&#xE74D;" FontSize="11"/></Button>
+                  </StackPanel>
+                  <TextBlock DockPanel.Dock="Left" x:Name="ico" Style="{StaticResource Icon}" Text="&#xE8D6;" Foreground="#00A8FF" FontSize="13" Margin="0,0,12,0" VerticalAlignment="Center"/>
+                  <StackPanel VerticalAlignment="Center">
+                    <TextBlock x:Name="ttl" Text="{Binding Title}" Foreground="#E8EAED" TextTrimming="CharacterEllipsis"/>
+                    <TextBlock Text="{Binding Info}" Foreground="#8E94B8" FontSize="11" TextTrimming="CharacterEllipsis"/>
+                  </StackPanel>
+                </DockPanel>
+                <DataTemplate.Triggers>
+                  <DataTrigger Binding="{Binding Num}" Value="video"><Setter TargetName="ico" Property="Text" Value="&#xE714;"/></DataTrigger>
+                  <DataTrigger Binding="{Binding State}" Value="deleted">
+                    <Setter TargetName="row" Property="Opacity" Value="0.4"/>
+                    <Setter TargetName="ttl" Property="TextDecorations" Value="Strikethrough"/>
+                    <Setter TargetName="lplay" Property="Visibility" Value="Collapsed"/>
+                    <Setter TargetName="ldir" Property="Visibility" Value="Collapsed"/>
+                    <Setter TargetName="ldel" Property="Visibility" Value="Collapsed"/>
+                  </DataTrigger>
+                </DataTemplate.Triggers>
+              </DataTemplate>
+            </ListBox.ItemTemplate>
+          </ListBox>
+        </DockPanel>
+    </Border>
+
+    <!-- Page: Settings -->
+    <ScrollViewer x:Name="PageSet" Grid.Row="1" Grid.Column="1" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
+      <Grid Margin="16,4,20,16">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+        <StackPanel>
+        <!-- Folder -->
+        <Border Style="{StaticResource Card}">
+          <DockPanel>
+            <Button x:Name="BtnOpen" Style="{StaticResource Ghost}" DockPanel.Dock="Right" Padding="10,8" Margin="6,0,0,0" Uid="open">
+              <TextBlock Style="{StaticResource Icon}" Text="&#xED25;" FontSize="15"/>
+            </Button>
+            <Button x:Name="BtnBrowse" Style="{StaticResource Secondary}" DockPanel.Dock="Right"><TextBlock Uid="change"/></Button>
+            <StackPanel VerticalAlignment="Center">
+              <TextBlock Style="{StaticResource H}" Uid="h_save" Margin="0,0,0,4"/>
+              <TextBlock x:Name="LblFolder" TextTrimming="CharacterEllipsis"/>
+            </StackPanel>
+          </DockPanel>
+        </Border>
+
+        <!-- Options -->
+        <Border Style="{StaticResource Card}">
+          <StackPanel>
+            <TextBlock Style="{StaticResource H}" Uid="h_opts"/>
+            <UniformGrid Columns="2">
+              <CheckBox x:Name="ChkPl" Style="{StaticResource Switch}" Margin="0,0,28,10"><TextBlock Uid="o_pl"/></CheckBox>
+              <CheckBox x:Name="ChkArch" Style="{StaticResource Switch}" Margin="0,0,0,10"><TextBlock Uid="o_arch"/></CheckBox>
+              <CheckBox x:Name="ChkThumb" Style="{StaticResource Switch}" Margin="0,0,28,10"><TextBlock Uid="o_thumb"/></CheckBox>
+              <CheckBox x:Name="ChkSubs" Style="{StaticResource Switch}" Margin="0,0,0,10"><TextBlock Uid="o_subs"/></CheckBox>
+            </UniformGrid>
+            <Grid Margin="0,4,0,-6">
+              <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+              <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+              <TextBlock x:Name="LblMax" Uid="o_max" Foreground="#C8CCE4" Margin="0,9,18,0" Cursor="Help" VerticalAlignment="Top" HorizontalAlignment="Left"/>
+              <WrapPanel x:Name="PnlMax" Grid.Column="1" Margin="0,0,0,6"/>
+              <TextBlock x:Name="LblLimit" Grid.Row="1" Uid="o_limit" Foreground="#C8CCE4" Margin="0,9,18,0" Cursor="Help" VerticalAlignment="Top" HorizontalAlignment="Left"/>
+              <WrapPanel x:Name="PnlLimit" Grid.Row="1" Grid.Column="1" Margin="0,0,0,6"/>
+              <TextBlock x:Name="LblSb" Grid.Row="2" Uid="o_sb" Foreground="#C8CCE4" Margin="0,9,18,0" Cursor="Help" VerticalAlignment="Top" HorizontalAlignment="Left"/>
+              <WrapPanel x:Name="PnlSb" Grid.Row="2" Grid.Column="1"/>
+            </Grid>
+          </StackPanel>
+        </Border>
+
+        <!-- File name: one pattern decides the whole name -->
+        <Border Style="{StaticResource Card}">
+          <StackPanel>
+            <TextBlock Style="{StaticResource H}" Uid="h_name"/>
+            <TextBox x:Name="TxtNameTpl" Style="{StaticResource Input}" Padding="12,8" FontSize="14"/>
+            <TextBlock Uid="n_fields" Foreground="#8E94B8" FontSize="11" Margin="2,10,0,4"/>
+            <WrapPanel x:Name="PnlTokens"/>
+            <TextBlock Uid="n_presets" Foreground="#8E94B8" FontSize="11" Margin="2,6,0,4"/>
+            <WrapPanel x:Name="PnlNamePresets"/>
+            <StackPanel x:Name="NameDupBox" Margin="0,6,0,0">
+              <TextBlock Uid="n_dup" Foreground="#8E94B8" FontSize="11" Margin="2,0,0,6"/>
+              <WrapPanel x:Name="PnlNameDup"/>
+            </StackPanel>
+            <UniformGrid Columns="2" Margin="0,10,0,0">
+              <CheckBox x:Name="ChkNameFolder" Style="{StaticResource Switch}" Margin="0,0,28,10"><TextBlock Uid="n_folder"/></CheckBox>
+            </UniformGrid>
+            <StackPanel x:Name="NameFolderBox" Margin="0,0,0,10">
+              <TextBlock Uid="n_folder_name" Foreground="#8E94B8" FontSize="11" Margin="2,0,0,4"/>
+              <TextBox x:Name="TxtFolderTpl" Style="{StaticResource Input}" Padding="12,8" FontSize="14"/>
+              <WrapPanel x:Name="PnlFolderTokens" Margin="0,6,0,0"/>
+            </StackPanel>
+            <Border Background="#0B0D24" BorderBrush="#262B55" BorderThickness="1" CornerRadius="10" Padding="14,11" Margin="0,4,0,0">
+              <StackPanel>
+                <TextBlock Uid="n_preview" Foreground="#8E94B8" FontSize="11" FontWeight="SemiBold" Margin="0,0,0,8"/>
+                <TextBlock Uid="n_pv_list" Foreground="#5C6290" FontSize="11"/>
+                <TextBlock x:Name="NamePvList" FontSize="13" TextWrapping="Wrap" Margin="0,1,0,8"/>
+                <TextBlock Uid="n_pv_single" Foreground="#5C6290" FontSize="11"/>
+                <TextBlock x:Name="NamePvSingle" FontSize="13" TextWrapping="Wrap" Margin="0,1,0,0"/>
+                <StackPanel x:Name="NamePvDupBox" Margin="0,8,0,0">
+                  <TextBlock Uid="n_pv_dup" Foreground="#5C6290" FontSize="11"/>
+                  <TextBlock x:Name="NamePvDup" FontSize="13" TextWrapping="Wrap" Margin="0,1,0,0"/>
+                </StackPanel>
+              </StackPanel>
+            </Border>
+            <TextBlock x:Name="NameNote" Style="{StaticResource Sub}" TextWrapping="Wrap" Margin="2,8,0,0"/>
+          </StackPanel>
+        </Border>
+
+        </StackPanel>
+        <Border Grid.Column="2" Style="{StaticResource Card}" VerticalAlignment="Top">
+          <StackPanel>
+            <DockPanel Margin="0,0,0,14">
+              <TextBlock Style="{StaticResource H}" Uid="h_account" Margin="0" VerticalAlignment="Center"/>
+            </DockPanel>
+            <Border Background="#0B0D24" CornerRadius="12" Padding="14,12" Margin="0,0,0,16">
+              <DockPanel>
+                <Button x:Name="BtnCheck" Style="{StaticResource Secondary}" DockPanel.Dock="Right" VerticalAlignment="Center">
+                  <TextBlock x:Name="BtnCheckText" Uid="check"/>
+                </Button>
+                <Grid DockPanel.Dock="Left" Width="40" Height="40" Margin="0,0,14,0" VerticalAlignment="Center">
+                  <Ellipse x:Name="AccAvatar" Fill="#232858"/>
+                  <TextBlock x:Name="AccInitial" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="16" FontWeight="SemiBold"/>
+                  <TextBlock x:Name="AccGuestIcon" Style="{StaticResource Icon}" Text="&#xE77B;" FontSize="16" HorizontalAlignment="Center" Foreground="#8E94B8"/>
+                </Grid>
+                <StackPanel VerticalAlignment="Center" Margin="0,0,10,0">
+                  <TextBlock x:Name="AccName" FontSize="14" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                  <TextBlock x:Name="AccSub" Style="{StaticResource Sub}" Margin="0,2,0,0"/>
+                </StackPanel>
+              </DockPanel>
+            </Border>
+            <Border x:Name="AccWarn" Background="#2A1E12" BorderBrush="#5C3B14" BorderThickness="1" CornerRadius="10" Padding="12,9" Margin="0,0,0,16" Visibility="Collapsed">
+              <TextBlock Uid="acc_warn" Foreground="#F5B971" FontSize="12" TextWrapping="Wrap"/>
+            </Border>
+
+            <!-- Guided import for Chromium browsers (their cookie store can't be read directly on Windows) -->
+            <Border x:Name="ImportBox" Background="#0E1A3A" BorderBrush="#1F3E8A" BorderThickness="1" CornerRadius="12" Padding="16,14" Margin="0,0,0,16" Visibility="Collapsed">
+              <StackPanel>
+                <ToggleButton x:Name="TglImp" Style="{StaticResource Link}" Foreground="#E8EAED">
+                  <DockPanel>
+                    <TextBlock x:Name="ImpArrow" DockPanel.Dock="Right" Text="▾" Foreground="#00A8FF" VerticalAlignment="Center"/>
+                    <TextBlock Style="{StaticResource Icon}" Text="&#xE8B5;" Foreground="#00A8FF" Margin="0,0,10,0"/>
+                    <TextBlock Uid="imp_title" FontWeight="SemiBold" FontSize="14"/>
+                  </DockPanel>
+                </ToggleButton>
+                <StackPanel x:Name="ImpSteps" Visibility="Collapsed">
+                <TextBlock Uid="imp_why" Style="{StaticResource Sub}" Margin="0,6,0,12"/>
+                <DockPanel Margin="0,0,0,10">
+                  <Border DockPanel.Dock="Left" Width="22" Height="22" CornerRadius="11" Background="#085FE5" Margin="0,0,10,0" VerticalAlignment="Top">
+                    <TextBlock Text="1" FontSize="11" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                  </Border>
+                  <StackPanel>
+                    <TextBlock Uid="imp_s1" TextWrapping="Wrap" Margin="0,2,0,6"/>
+                    <Button x:Name="BtnImpExt" Style="{StaticResource Secondary}" HorizontalAlignment="Left"><TextBlock Uid="imp_s1_btn"/></Button>
+                  </StackPanel>
+                </DockPanel>
+                <DockPanel Margin="0,0,0,10">
+                  <Border DockPanel.Dock="Left" Width="22" Height="22" CornerRadius="11" Background="#085FE5" Margin="0,0,10,0" VerticalAlignment="Top">
+                    <TextBlock Text="2" FontSize="11" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                  </Border>
+                  <StackPanel>
+                    <TextBlock Uid="imp_s2" TextWrapping="Wrap" Margin="0,2,0,6"/>
+                    <Button x:Name="BtnImpYt" Style="{StaticResource Secondary}" HorizontalAlignment="Left"><TextBlock Uid="imp_s2_btn"/></Button>
+                  </StackPanel>
+                </DockPanel>
+                <DockPanel>
+                  <Border DockPanel.Dock="Left" Width="22" Height="22" CornerRadius="11" Background="#085FE5" Margin="0,0,10,0" VerticalAlignment="Top">
+                    <TextBlock Text="3" FontSize="11" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                  </Border>
+                  <StackPanel>
+                    <TextBlock Uid="imp_s3" TextWrapping="Wrap" Margin="0,2,0,6"/>
+                    <StackPanel Orientation="Horizontal">
+                      <TextBlock x:Name="ImpStatus" Foreground="#00A8FF" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                      <Button x:Name="BtnImpManual" Style="{StaticResource Ghost}" Padding="10,6"><TextBlock Uid="imp_manual"/></Button>
+                    </StackPanel>
+                  </StackPanel>
+                </DockPanel>
+                </StackPanel>
+              </StackPanel>
+            </Border>
+
+            <TextBlock Uid="source" Foreground="#C8CCE4" Margin="0,0,0,8"/>
+            <WrapPanel x:Name="PnlCook"/>
+            <TextBlock x:Name="CookHint" Style="{StaticResource Sub}" Margin="2,0,0,14"/>
+
+            <TextBlock Style="{StaticResource H}" Uid="h_protect"/>
+            <WrapPanel x:Name="PnlProt"/>
+            <TextBlock x:Name="ProtDesc" Style="{StaticResource Sub}" Foreground="#C8CCE4" Margin="2,0,0,4"/>
+            <TextBlock x:Name="ProtEst" Style="{StaticResource Sub}" Margin="2,0,0,0"/>
+          </StackPanel>
+        </Border>
+      </Grid>
+    </ScrollViewer>
+
+    <!-- Dims the whole window while a dialog is open -->
+    <Border x:Name="DimShade" Grid.RowSpan="2" Grid.ColumnSpan="2" Background="#B0050614" Visibility="Collapsed" Panel.ZIndex="10"/>
+  </Grid>
+</Window>
+'@
+
+$win = [Windows.Markup.XamlReader]::Load((New-Object System.Xml.XmlNodeReader $xaml))
+$ui = @{}
+$xaml.SelectNodes("//*[@*[local-name()='Name']]") | ForEach-Object {
+    $n = ($_.Attributes | Where-Object { $_.LocalName -eq "Name" } | Select-Object -First 1).Value
+    $ui[$n] = $win.FindName($n)
+}
+$ChipStyle = $win.FindResource("Chip")
+$win.Icon = $win.FindResource("Logo")
+
+# 16:9 window that always fits inside the work area (taskbar excluded, DPI-aware)
+$wa = [Windows.SystemParameters]::WorkArea
+$w = [math]::Min(1280, $wa.Width * 0.9)
+$h = $w * 9 / 16
+if ($h -gt $wa.Height * 0.92) { $h = $wa.Height * 0.92; $w = $h * 16 / 9 }
+$win.MinWidth = [math]::Min($win.MinWidth, $w); $win.MinHeight = [math]::Min($win.MinHeight, $h)
+$win.MaxWidth = $wa.Width; $win.MaxHeight = $wa.Height   # never larger than the screen, even when resizing
+$win.Width = $w; $win.Height = $h
+$win.Left = $wa.Left + ($wa.Width - $w) / 2
+$win.Top  = $wa.Top + ($wa.Height - $h) / 2
+$bc = New-Object Windows.Media.BrushConverter
+$Accent = $bc.ConvertFrom("#085FE5"); $Red = $bc.ConvertFrom("#FF5A6A"); $Green = $bc.ConvertFrom("#2FBF71"); $Amber = $bc.ConvertFrom("#F5B971"); $Gray = $bc.ConvertFrom("#5C6290")
+
+# ---------- Settings ----------
+$cfg = @{
+    Lang = "en"; Folder = (Join-Path $env:USERPROFILE "Downloads\YT Downloader 2027")
+    Mode = "video"; VideoFmt = "mp4"; VideoQ = "1080"; AudioFmt = "mp3"; AudioQ = "0"
+    Cookies = ""; CookieFile = ""; Protection = "safe"; MaxDl = ""; Limit = ""
+    Playlist = $false; Subs = $false; Thumb = $true; Archive = $true
+    NameTpl = ""; NameFolder = $true; NameDup = "num"; FolderTpl = ""; Sb = ""
+}
+if (Test-Path $Settings) {
+    try { (Get-Content $Settings -Raw -Encoding UTF8 | ConvertFrom-Json).PSObject.Properties | ForEach-Object { $cfg[$_.Name] = $_.Value } } catch {}
+}
+$script:lang = $cfg.Lang
+$script:cookieFile = $cfg.CookieFile
+
+# ---------- Chips ----------
+# Item format: "value|label" where label is either literal text or "@key" for a translated label
+function Add-Chips($panel, $items, $selected, $onChange) {
+    foreach ($it in $items) {
+        $parts = $it -split "\|", 2
+        $rb = New-Object Windows.Controls.RadioButton
+        $rb.Style = $ChipStyle; $rb.Tag = $parts[0]; $rb.GroupName = $panel.Name
+        if ($parts[1].StartsWith("@")) { $rb.Uid = $parts[1].Substring(1) } else { $rb.Content = $parts[1] }
+        if ($parts[0] -eq [string]$selected) { $rb.IsChecked = $true }
+        if ($onChange) { $rb.Add_Checked($onChange) }
+        [void]$panel.Children.Add($rb)
+    }
+    if (-not ($panel.Children | Where-Object { $_.IsChecked })) { $panel.Children[0].IsChecked = $true }
+}
+function Get-Chip($panel) { [string](($panel.Children | Where-Object { $_.IsChecked } | Select-Object -First 1).Tag) }
+function Set-Chip($panel, $value) { $panel.Children | Where-Object { [string]$_.Tag -eq $value } | ForEach-Object { $_.IsChecked = $true } }
+
+# ---------- Translation of the whole window ----------
+function Apply-Lang {
+    $walk = {
+        param($el)
+        if ($el -is [Windows.UIElement] -and $el.Uid) {
+            $k = $el.Uid
+            if ($el -is [Windows.Controls.TextBlock]) { $el.Text = T $k }
+            elseif ($el -is [Windows.Controls.RadioButton]) { $el.Content = T $k }
+            elseif ($el -is [Windows.Controls.Button]) { $el.ToolTip = T ($k + "_tip") }
+        }
+        foreach ($c in [Windows.LogicalTreeHelper]::GetChildren($el)) { if ($c -is [Windows.DependencyObject]) { & $walk $c } }
+    }
+    & $walk $win
+    # Option descriptions live in hover tooltips to keep the card compact
+    $ui.ChkPl.ToolTip = T "o_pl_d"; $ui.ChkArch.ToolTip = T "o_arch_d"; $ui.ChkThumb.ToolTip = T "o_thumb_d"; $ui.ChkSubs.ToolTip = T "o_subs_d"
+    $ui.LblMax.ToolTip = T "o_max_d"; $ui.LblLimit.ToolTip = T "o_limit_d"; $ui.LblSb.ToolTip = T "o_sb_d"
+    $ui.LogToggleText.Text = $(if ($ui.TxtLog.Visibility -eq "Visible") { T "hide_log" } else { T "show_log" })
+    Update-Ui; Update-Protection; Update-CookieHint; Render-Account; Update-PlInfo
+}
+
+# ---------- Format / quality ----------
+function Update-Ui {
+    $v = [bool]$ui.RbVideo.IsChecked
+    $vis = { param($b) if ($b) { "Visible" } else { "Collapsed" } }
+    $ui.PnlVFmt.Visibility = & $vis $v; $ui.PnlVQ.Visibility = & $vis $v
+    $ui.PnlAFmt.Visibility = & $vis (-not $v); $ui.PnlAQ.Visibility = & $vis (-not $v)
+    if ($v) { $f = Get-Chip $ui.PnlVFmt; $ui.QualityBox.Visibility = "Visible" }
+    else    { $f = Get-Chip $ui.PnlAFmt; $ui.QualityBox.Visibility = & $vis ($f -in @("mp3", "m4a", "opus")) }
+    $ui.FmtHint.Text = (T "h_fmt")[$f]
+    $ui.ChkSubs.IsEnabled = $v
+    Update-NameUi
+}
+
+# ---------- File name ----------
+# The whole name is one pattern with {field} tokens; they become yt-dlp template fields when the arguments are built
+# {title} is the name exactly as YouTube shows it, which usually already reads "Artist - Song"
+$DefaultNameTpl = "{title}"
+$NamePresetOrder = "t", "ti", "at", "ct", "dat"
+$NamePresets = @{ t = "{title}"; ti = "{index} - {title}"; at = "{artist} - {title}"; ct = "{channel} - {title}"; dat = "{date} {title}" }
+$NameTokens = "title", "artist", "channel", "album", "date", "index", "id"
+# A token plus the separator right after it ("{index} - "), so an empty field takes its separator with it
+$NameTokenRx = '\{(\w+)\}([\s\-_.]*)'
+
+function Get-NamePattern { $c = $ui.TxtNameTpl.Text; if ($c -and $c.Trim()) { $c.Trim() } else { $DefaultNameTpl } }
+# Characters Windows doesn't allow in a file name are dropped, so the pattern can't create folders
+function Clear-NameText([string]$s) { ($s -replace '[\\/:*?"<>|]', '').Trim() }
+
+function Convert-NamePattern([string]$pattern, [bool]$audio, [bool]$inList) {
+    $s = (Clear-NameText $pattern).Replace("%", "%%")
+    $s = [regex]::Replace($s, $NameTokenRx, {
+        param($m)
+        $sep = $m.Groups[2].Value
+        switch ($m.Groups[1].Value.ToLower()) {
+            "index"   { if ($inList) { "%(playlist_index&{:02d}" + $sep + "|)s" } else { "" } }
+            "album"   { "%(album&{}" + $sep + "|)s" }
+            "title"   { "%(title)s" + $sep }
+            "artist"  { "%(artist,creator,uploader)s" + $sep }
+            "channel" { "%(channel,uploader)s" + $sep }
+            "date"    { "%(upload_date>%Y-%m-%d|)s" + $sep }
+            "id"      { "%(id)s" + $sep }
+            default   { $sep }
+        }
+    })
+    if (-not $s.Trim()) { $s = Convert-NamePattern $DefaultNameTpl $audio $inList }
+    $s.Trim()
+}
+
+# Playlist folder: every field has a fallback, because an empty folder name would point yt-dlp at the drive root
+$DefaultFolderTpl = "{playlist}"
+$FolderTokens = "playlist", "channel", "today"
+function Get-FolderPattern { $c = $ui.TxtFolderTpl.Text; if ($c -and (Clear-NameText $c)) { $c.Trim() } else { $DefaultFolderTpl } }
+function Convert-FolderPattern([string]$pattern) {
+    $s = (Clear-NameText $pattern).Replace("%", "%%")
+    $s = [regex]::Replace($s, '\{(\w+)\}', {
+        param($m)
+        switch ($m.Groups[1].Value.ToLower()) {
+            "playlist" { "%(playlist_title,playlist_id|Singles)s" }
+            "channel"  { "%(playlist_uploader,playlist_channel,channel,uploader|Unknown)s" }
+            "today"    { "%(epoch>%Y-%m-%d)s" }
+            default    { "" }
+        }
+    }).Trim()
+    if (-not ($s -replace '[\s.]', '')) { $s = "%(playlist_title,playlist_id|Singles)s" }
+    $s
+}
+function Get-FolderSample([string]$pattern) {
+    $v = @{ playlist = T "sample_pl"; channel = T "sample_artist"; today = (Get-Date -Format "yyyy-MM-dd") }
+    $s = [regex]::Replace((Clear-NameText $pattern), '\{(\w+)\}', { param($m) [string]$v[$m.Groups[1].Value.ToLower()] }).Trim()
+    if (-not ($s -replace '[\s.]', '')) { $s = T "sample_pl" }
+    $s
+}
+
+# The whole file name part of -o (the playlist folder is added separately)
+# Without {id} two videos can end up with the same name; unless the user chose to skip them, the file is saved
+# as "Name [id]" and rename-dup.ps1 then gives it its final name (adding a number or keeping the ID if taken)
+function Get-DupMode { if ((Get-NamePattern) -match '\{id\}') { return "" }; $d = Get-Chip $ui.PnlNameDup; if ($d -eq "skip") { "" } else { $d } }
+function Get-NameTemplate([bool]$audio, [bool]$inList) {
+    $n = Convert-NamePattern (Get-NamePattern) $audio $inList
+    if (Get-DupMode) { $n += " [%(id)s]" }
+    $n + ".%(ext)s"
+}
+
+function Get-NameSample([string]$pattern, [bool]$audio, [bool]$inList) {
+    $v = @{
+        title = $(if ($audio) { T "sample_title" } else { (T "sample_title") + " (Official Video)" }); artist = T "sample_artist"; channel = T "sample_artist"
+        album = T "sample_album"; date = "1991-05-12"; index = "01"; id = "a1B2c3D4e5F"
+    }
+    $s = [regex]::Replace((Clear-NameText $pattern), $NameTokenRx, {
+        param($m)
+        $k = $m.Groups[1].Value.ToLower()
+        if ($k -eq "index" -and -not $inList) { return "" }
+        if ($v.ContainsKey($k)) { $v[$k] + $m.Groups[2].Value } else { $m.Groups[2].Value }
+    })
+    if (-not $s.Trim()) { $s = Get-NameSample $DefaultNameTpl $audio $inList }
+    $s.Trim()
+}
+
+function Set-NamePreview($tb, [string]$folder, [string]$name, [string]$ext) {
+    $tb.Inlines.Clear()
+    $add = { param($text, $color) if ($text) { $r = New-Object Windows.Documents.Run $text; $r.Foreground = $bc.ConvertFrom($color); $tb.Inlines.Add($r) } }
+    & $add $folder "#5C6290"; & $add $name "#E8EAED"; & $add $ext "#00A8FF"
+}
+
+function Update-NameUi {
+    if (-not $ui.PnlAFmt.Children.Count) { return }
+    $audio = [bool]$ui.RbAudio.IsChecked
+    $ext = "." + $(if ($audio) { Get-Chip $ui.PnlAFmt } else { Get-Chip $ui.PnlVFmt })
+    $pat = Get-NamePattern
+    $folder = $(if ($ui.ChkNameFolder.IsChecked) { (Get-FolderSample (Get-FolderPattern)) + "\" } else { "" })
+    $ui.NameFolderBox.Visibility = $(if ($ui.ChkNameFolder.IsChecked) { "Visible" } else { "Collapsed" })
+    Set-NamePreview $ui.NamePvList $folder (Get-NameSample $pat $audio $true) $ext
+    $single = Get-NameSample $pat $audio $false
+    Set-NamePreview $ui.NamePvSingle "" $single $ext
+    $noId = $pat -notmatch '\{id\}'
+    $dup = Get-Chip $ui.PnlNameDup
+    $ui.NameDupBox.Visibility = $(if ($noId) { "Visible" } else { "Collapsed" })
+    $ui.NamePvDupBox.Visibility = $ui.NameDupBox.Visibility
+    switch ($dup) {
+        "id"    { Set-NamePreview $ui.NamePvDup "" ($single + " [a1B2c3D4e5F]") $ext }
+        "skip"  { Set-NamePreview $ui.NamePvDup "" "" ""; $r = New-Object Windows.Documents.Run (T "dup_skipped"); $r.Foreground = $bc.ConvertFrom("#8E94B8"); $ui.NamePvDup.Inlines.Add($r) }
+        default { Set-NamePreview $ui.NamePvDup "" ($single + " (2)") $ext }
+    }
+    $noId = $noId -and $dup -eq "skip"
+    $notes = @()
+    if ($noId) { $notes += T "n_noid" }
+    $notes += T "n_applies"
+    $ui.NameNote.Text = $notes -join " "
+    $ui.NameNote.Foreground = $bc.ConvertFrom($(if ($noId) { "#F5B971" } else { "#8E94B8" }))
+}
+
+# ---------- Protection ----------
+# One-line summary shown in the collapsed account header
+function Update-AccSummary {
+    $p = Get-Chip $ui.PnlProt
+    $ui.AccPillProt.Text = $(if ($p) { "·  " + (T ("p_" + $p)) } else { "" })
+}
+
+# One page at a time; the rail on the left switches between them
+function Set-Tab([string]$name) {
+    $pages = @{ Dl = $ui.MainScroll; Queue = $ui.PageQueue; Lib = $ui.PageLib; Set = $ui.PageSet }
+    foreach ($k in $pages.Keys) { $pages[$k].Visibility = $(if ($k -eq $name) { "Visible" } else { "Collapsed" }) }
+    if (-not $ui["Tab$name"].IsChecked) { $ui["Tab$name"].IsChecked = $true }
+    $open = $name -eq "Set"
+    $ui.AccPillArrow.Text = $(if ($open) { [string][char]0xE70E } else { [string][char]0xE70D })
+    $ui.AccPill.BorderBrush = $bc.ConvertFrom($(if ($open) { "#085FE5" } else { "#262B55" }))
+    if ($name -eq "Lib") { Update-LibraryList; [void]$ui.LibSearch.Focus() }
+    if ($name -eq "Dl") { Request-PlResize }
+}
+function Set-AccOpen([bool]$open) { Set-Tab $(if ($open) { "Set" } else { "Dl" }) }
+
+function Update-Protection {
+    Update-AccSummary
+    $p = Get-Chip $ui.PnlProt; $pr = $Profiles[$p]
+    $limit = $(if ($script:acc.State -eq "account") { 2000 } else { 300 })
+    $ui.ProtDesc.Text = T ("pd_" + $p)
+    if ($p -eq "fast") { $ui.ProtEst.Text = T "est_fast" $limit; $ui.ProtEst.Foreground = $Amber; return }
+    # rough estimate: average pause + ~4 page/player requests + ~5 s of actual download per video
+    $perVideo = (($pr.min + $pr.max) / 2) + (4 * $pr.req) + 5
+    $ui.ProtEst.Text = T "est" ([math]::Floor(3600 / $perVideo)) $limit
+    $ui.ProtEst.Foreground = $Green
+}
+
+# ---------- Account ----------
+$script:acc = @{ State = "unknown"; Name = ""; Handle = ""; Email = ""; Code = ""; Detail = "" }
+$script:accRunner = $null
+$accTimer = New-Object Windows.Threading.DispatcherTimer
+$accTimer.Interval = [TimeSpan]::FromMilliseconds(200)
+
+function Get-SourceLabel {
+    $c = Get-Chip $ui.PnlCook
+    if ($c -eq "file") { return "cookies.txt" }
+    return (Get-Culture).TextInfo.ToTitleCase($c)
+}
+
+function Update-CookieHint {
+    $c = Get-Chip $ui.PnlCook
+    $ui.CookHint.Text = T ("hint_" + $(if ($c) { $c } else { "guest" }))
+}
+
+function Render-Account {
+    $a = $script:acc
+    $ui.AccInitial.Text = ""; $ui.AccGuestIcon.Visibility = "Visible"; $ui.AccAvatar.Fill = $bc.ConvertFrom("#232858")
+    $ui.AccWarn.Visibility = "Collapsed"; $ui.AccName.Foreground = $bc.ConvertFrom("#E8EAED")
+    switch ($a.State) {
+        "account" {
+            $ui.AccName.Text = $a.Name
+            $ui.AccSub.Text = (@($a.Handle, $a.Email, ((T "acc_signed") + " · " + (Get-SourceLabel))) | Where-Object { $_ }) -join "  ·  "
+            $ui.AccInitial.Text = $a.Name.Substring(0, 1).ToUpper(); $ui.AccGuestIcon.Visibility = "Collapsed"; $ui.AccAvatar.Fill = $Accent
+            $ui.AccWarn.Visibility = "Visible"
+            $ui.AccPillDot.Fill = $Green; $ui.AccPillText.Text = $a.Name
+        }
+        "guest" {
+            $ui.AccName.Text = T "acc_guest"; $ui.AccSub.Text = T "acc_guest_sub"
+            $ui.AccPillDot.Fill = $Gray; $ui.AccPillText.Text = T "guest"
+        }
+        "error" {
+            $ui.AccName.Text = T "acc_err"; $ui.AccName.Foreground = $Amber
+            $ui.AccSub.Text = $(if ($a.Code -eq "other") { T "err_other" $a.Detail } else { T ("err_" + $a.Code) (Get-SourceLabel) })
+            $ui.AccPillDot.Fill = $Amber; $ui.AccPillText.Text = T "acc_err"
+        }
+        "checking" {
+            $ui.AccName.Text = T "checking"; $ui.AccSub.Text = Get-SourceLabel
+            $ui.AccPillDot.Fill = $Gray; $ui.AccPillText.Text = T "checking"
+        }
+        default {
+            $ui.AccName.Text = T "acc_unknown"; $ui.AccSub.Text = T "acc_unknown_sub"
+            $ui.AccPillDot.Fill = $Gray; $ui.AccPillText.Text = T "acc_unknown"
+        }
+    }
+    $ui.BtnCheck.IsEnabled = $a.State -ne "checking"
+    # Chromium browsers can't be read directly on Windows: offer the guided import
+    $c = Get-Chip $ui.PnlCook
+    if ($c -in @("chrome", "edge", "brave")) { $script:importBrowser = $c }
+    $showImport = ($c -in @("chrome", "edge", "brave")) -or ($a.State -eq "error" -and $a.Code -in @("locked", "encrypted"))
+    $ui.ImportBox.Visibility = $(if ($showImport) { "Visible" } else { "Collapsed" })
+    # a sign-in problem needs attention: mark the Settings tab so it isn't missed
+    $ui.TabSetDot.Visibility = $(if ($a.State -eq "error" -or $showImport) { "Visible" } else { "Collapsed" })
+    Update-Protection
+}
+
+function Start-AccountCheck {
+    $c = Get-Chip $ui.PnlCook
+    if (-not $c) { $script:acc = @{ State = "guest" }; Render-Account; return }
+    if (-not (Test-Path $YtDlp)) { return }
+    if ($script:accRunner -and $script:accRunner.Running) { $script:accRunner.Kill() }
+    $script:acc = @{ State = "checking" }; Render-Account
+    $a = "-NoProfile -ExecutionPolicy Bypass -File `"$AccScript`" -YtDlp `"$YtDlp`" "
+    $a += $(if ($c -eq "file") { "-CookieFile `"$($script:cookieFile)`"" } else { "-Browser $c" })
+    $script:accRunner = New-Object ProcRunner
+    $script:accRunner.Start("powershell.exe", $a)
+    $accTimer.Start()
+}
+
+$accTimer.Add_Tick({
+    if ($script:accRunner.Running) { return }
+    $accTimer.Stop()
+    $line = $null; $result = ""
+    while ($script:accRunner.Lines.TryDequeue([ref]$line)) { if ($line -match '^(ACCOUNT|GUEST|ERROR)') { $result = $line } }
+    $p = $result -split "\|"
+    switch ($p[0]) {
+        "ACCOUNT" { $script:acc = @{ State = "account"; Name = $p[1]; Handle = $p[2]; Email = $p[3] } }
+        "GUEST"   { $script:acc = @{ State = "guest" } }
+        "ERROR"   { $script:acc = @{ State = "error"; Code = $p[1]; Detail = ($p[2..($p.Count - 1)] -join " ") } }
+        default   { $script:acc = @{ State = "error"; Code = "other"; Detail = "no response" } }
+    }
+    Render-Account
+})
+
+# ---------- Build the chips ----------
+Add-Chips $ui.PnlVFmt  @("mp4|MP4", "mkv|MKV", "webm|WEBM") $cfg.VideoFmt { Update-Ui }
+Add-Chips $ui.PnlAFmt  @("mp3|MP3", "m4a|M4A", "opus|OPUS", "flac|FLAC", "wav|WAV") $cfg.AudioFmt { Update-Ui }
+Add-Chips $ui.PnlVQ    @("best|@best", "2160|4K", "1440|1440p", "1080|1080p", "720|720p", "480|480p", "360|360p") $cfg.VideoQ $null
+Add-Chips $ui.PnlAQ    @("0|@best", "320K|320k", "256K|256k", "192K|192k", "128K|128k") $cfg.AudioQ $null
+Add-Chips $ui.PnlProt  @("fast|@p_fast", "balanced|@p_balanced", "safe|@p_safe", "stealth|@p_stealth") $cfg.Protection { Update-Protection }
+Add-Chips $ui.PnlMax   @("|@unlimited", "25|25", "50|50", "100|100", "250|250") $cfg.MaxDl $null
+Add-Chips $ui.PnlLimit @("|@nolimit", "10M|10", "5M|5", "2M|2", "1M|1") $cfg.Limit $null
+Add-Chips $ui.PnlSb    @("|@sb_off", "ads|@sb_ads", "music|@sb_music") $cfg.Sb $null
+Add-Chips $ui.PnlNameDup @("num|@dup_num", "id|@dup_id", "skip|@dup_skip") $cfg.NameDup { Update-NameUi }
+# Field buttons insert at the caret; ready-made patterns replace the whole text
+function New-NameButton([string]$tag, [string]$uid, $onClick) {
+    $b = New-Object Windows.Controls.Button
+    $b.Style = $win.FindResource("Ghost"); $b.Padding = "10,4"; $b.Margin = "0,0,4,4"; $b.Tag = $tag
+    $tbk = New-Object Windows.Controls.TextBlock; $tbk.Uid = $uid; $tbk.FontSize = 12; $b.Content = $tbk
+    $b.Add_Click($onClick)
+    $b
+}
+foreach ($k in $NameTokens) {
+    [void]$ui.PnlTokens.Children.Add((New-NameButton "{$k}" "tk_$k" {
+        param($s, $e)
+        $box = $ui.TxtNameTpl; $pos = $box.CaretIndex
+        $box.Text = $box.Text.Insert($pos, [string]$s.Tag); $box.CaretIndex = $pos + ([string]$s.Tag).Length; [void]$box.Focus()
+    }))
+}
+foreach ($k in $FolderTokens) {
+    [void]$ui.PnlFolderTokens.Children.Add((New-NameButton "{$k}" "fk_$k" {
+        param($s, $e)
+        $box = $ui.TxtFolderTpl; $pos = $box.CaretIndex
+        $box.Text = $box.Text.Insert($pos, [string]$s.Tag); $box.CaretIndex = $pos + ([string]$s.Tag).Length; [void]$box.Focus()
+    }))
+}
+foreach ($k in $NamePresetOrder) {
+    [void]$ui.PnlNamePresets.Children.Add((New-NameButton $NamePresets[$k] "n_$k" {
+        param($s, $e)
+        $ui.TxtNameTpl.Text = [string]$s.Tag; $ui.TxtNameTpl.CaretIndex = $ui.TxtNameTpl.Text.Length; [void]$ui.TxtNameTpl.Focus()
+    }))
+}
+Add-Chips $ui.PnlCook  @("|@guest", "firefox|Firefox", "chrome|Chrome", "edge|Edge", "brave|Brave", "file|@file") $cfg.Cookies $null
+
+# Grey out browsers that aren't installed
+$BrowserDirs = @{
+    firefox = "$env:APPDATA\Mozilla\Firefox\Profiles"
+    chrome  = "$env:LOCALAPPDATA\Google\Chrome\User Data"
+    edge    = "$env:LOCALAPPDATA\Microsoft\Edge\User Data"
+    brave   = "$env:LOCALAPPDATA\BraveSoftware\Brave-Browser\User Data"
+}
+foreach ($rb in $ui.PnlCook.Children) {
+    $dir = $BrowserDirs[[string]$rb.Tag]
+    if ($dir -and -not (Test-Path $dir)) {
+        $rb.Opacity = 0.35; $rb.IsHitTestVisible = $false
+        [Windows.Controls.ToolTipService]::SetShowOnDisabled($rb, $true)
+        if ($rb.IsChecked) { Set-Chip $ui.PnlCook "" }
+    }
+}
+
+# ---------- Guided cookie import (Chromium browsers) ----------
+$BrowserExe = @{
+    chrome = @("$env:ProgramFiles\Google\Chrome\Application\chrome.exe", "${env:ProgramFiles(x86)}\Google\Chrome\Application\chrome.exe", "$env:LOCALAPPDATA\Google\Chrome\Application\chrome.exe")
+    edge   = @("${env:ProgramFiles(x86)}\Microsoft\Edge\Application\msedge.exe", "$env:ProgramFiles\Microsoft\Edge\Application\msedge.exe")
+    brave  = @("$env:ProgramFiles\BraveSoftware\Brave-Browser\Application\brave.exe", "$env:LOCALAPPDATA\BraveSoftware\Brave-Browser\Application\brave.exe")
+}
+$ExtensionUrl = "https://chromewebstore.google.com/detail/get-cookiestxt-locally/cclelndahbckbenkjhflpdbgdldlbecc"
+$CookieStore = Join-Path $DataDir "cookies-youtube.txt"
+try { $Downloads = (New-Object -ComObject Shell.Application).NameSpace('shell:Downloads').Self.Path } catch { $Downloads = $null }
+if (-not $Downloads -or -not (Test-Path $Downloads)) { $Downloads = Join-Path $env:USERPROFILE "Downloads" }
+
+$script:importBrowser = "chrome"
+$watchTimer = New-Object Windows.Threading.DispatcherTimer
+$watchTimer.Interval = [TimeSpan]::FromSeconds(1)
+
+function Open-InBrowser($url) {
+    $exe = $BrowserExe[$script:importBrowser] | Where-Object { Test-Path $_ } | Select-Object -First 1
+    if ($exe) { Start-Process $exe $url } else { Start-Process $url }
+    Start-CookieWatch
+}
+
+function Start-CookieWatch {
+    if (-not $watchTimer.IsEnabled) { $script:watchSince = (Get-Date).AddSeconds(-5) }
+    $ui.ImpStatus.Text = T "imp_wait"
+    $watchTimer.Start()
+}
+
+function Import-CookieFile($path, $removeOriginal) {
+    # yt-dlp wants a Netscape header and CRLF line endings on Windows
+    $lines = @(Get-Content $path -Encoding UTF8)
+    if ($lines.Count -eq 0 -or $lines[0] -notmatch '^# (Netscape )?HTTP Cookie File') { $lines = @("# Netscape HTTP Cookie File") + $lines }
+    [IO.File]::WriteAllText($CookieStore, (($lines -join "`r`n") + "`r`n"))
+    if ($removeOriginal) { Remove-Item $path -Force -ErrorAction SilentlyContinue }   # don't leave a sign-in file lying in Downloads
+    $script:cookieFile = $CookieStore
+    Set-Chip $ui.PnlCook "file"
+    $ui.ImpStatus.Text = T "imp_done"
+    Update-CookieHint; Save-Cfg; Start-AccountCheck
+}
+
+$watchTimer.Add_Tick({
+    if (((Get-Date) - $script:watchSince).TotalMinutes -gt 15) { $watchTimer.Stop(); $ui.ImpStatus.Text = ""; return }
+    $hit = Get-ChildItem $Downloads -Filter *.txt -ErrorAction SilentlyContinue |
+        Where-Object { $_.LastWriteTime -gt $script:watchSince -and $_.Length -gt 0 } |
+        Sort-Object LastWriteTime -Descending |
+        Where-Object { ((Get-Content $_.FullName -TotalCount 300 -ErrorAction SilentlyContinue) -join "`n") -match '(?m)^(#HttpOnly_)?\.?(www\.)?youtube\.com\t' } |
+        Select-Object -First 1
+    if ($hit) { $watchTimer.Stop(); Import-CookieFile $hit.FullName $true }
+})
+
+# ---------- Search helpers ----------
+# Every word typed must appear somewhere in the title or the info line
+# Lower case without accents, so "balasevic" finds "Balašević" and "djordje" or "dorde" finds "Đorđe"
+function ConvertTo-SearchText([string]$s) {
+    $d = $s.ToLower().Replace("đ", "dj").Normalize([Text.NormalizationForm]::FormD)
+    $sb = New-Object Text.StringBuilder
+    foreach ($ch in $d.ToCharArray()) { if ([Globalization.CharUnicodeInfo]::GetUnicodeCategory($ch) -ne "NonSpacingMark") { [void]$sb.Append($ch) } }
+    $sb.ToString()
+}
+function Test-SearchMatch($item, $query) {
+    if (-not $query) { return $true }
+    $hay = ConvertTo-SearchText ([string]$item.Title + " " + [string]$item.Info)
+    $alt = $hay.Replace("dj", "d")
+    foreach ($w in ((ConvertTo-SearchText $query) -split '\s+' | Where-Object { $_ })) { if (-not $hay.Contains($w) -and -not $alt.Contains($w)) { return $false } }
+    return $true
+}
+
+# ---------- Library: everything in the download folder ----------
+$script:libItems = New-Object 'System.Collections.ObjectModel.ObservableCollection[QFile]'
+$ui.LibList.ItemsSource = $script:libItems
+$script:libView = [Windows.Data.CollectionViewSource]::GetDefaultView($script:libItems)
+$script:libView.Filter = [Predicate[object]]{ param($o) Test-SearchMatch $o $ui.LibSearch.Text }
+$MediaExt = @(".mp3", ".m4a", ".opus", ".flac", ".wav", ".ogg", ".aac", ".mp4", ".mkv", ".webm", ".mov")
+$VideoExt = @(".mp4", ".mkv", ".webm", ".mov")
+
+function Format-Bytes($n) {
+    if ($n -ge 1GB) { return "{0:0.0} GB" -f ($n / 1GB) }
+    return "{0:0.0} MB" -f ($n / 1MB)
+}
+
+function Update-LibraryList {
+    $script:libItems.Clear()
+    $root = $ui.LblFolder.Text
+    $files = @()
+    if (Test-Path -LiteralPath $root) {
+        $files = @(Get-ChildItem -LiteralPath $root -Recurse -File -ErrorAction SilentlyContinue |
+            Where-Object { $MediaExt -contains $_.Extension.ToLower() } | Sort-Object LastWriteTime -Descending)
+    }
+    $sum = 0
+    $ids = @{}
+    if (Test-Path $FileMap) {
+        foreach ($ln in [IO.File]::ReadAllLines($FileMap, [Text.Encoding]::UTF8)) { $p = $ln -split "`t", 2; if ($p.Count -eq 2) { $ids[$p[1]] = $p[0] } }
+    }
+    foreach ($x in $files) {
+        $q = New-Object QFile
+        $q.Title = $x.BaseName -replace '\s*\[[\w-]{11}\]$', ''
+        if ($x.BaseName -match '\[([\w-]{11})\]$') { $q.Id = $Matches[1] } elseif ($ids[$x.FullName]) { $q.Id = $ids[$x.FullName] }
+        $rel = $x.DirectoryName.Substring([math]::Min($root.Length, $x.DirectoryName.Length)).TrimStart('\')
+        $q.Info = (@($rel, $x.Extension.TrimStart('.').ToUpper(), (Format-Bytes $x.Length), $x.LastWriteTime.ToString("d.M.yyyy HH:mm")) | Where-Object { $_ }) -join "  ·  "
+        $q.Path = $x.FullName; $q.State = "done"
+        $q.Num = $(if ($VideoExt -contains $x.Extension.ToLower()) { "video" } else { "audio" })
+        $script:libItems.Add($q); $sum += $x.Length
+    }
+    $ui.LibSum.Text = T "lib_sum" $files.Count (Format-Bytes $sum)
+    Update-LibraryFilter
+}
+
+function Update-LibraryFilter {
+    $script:libView.Refresh()
+    $ui.LibSearchHint.Visibility = $(if ($ui.LibSearch.Text) { "Collapsed" } else { "Visible" })
+    $ui.LibEmpty.Visibility = $(if ($script:libView.IsEmpty) { "Visible" } else { "Collapsed" })
+}
+
+$ui.BtnLibRefresh.Add_Click({ Update-LibraryList })
+$ui.LibSearch.Add_TextChanged({ Update-LibraryFilter })
+$ui.LibList.AddHandler([Windows.Controls.Button]::ClickEvent, [Windows.RoutedEventHandler]{
+    param($s, $e)
+    $b = $e.OriginalSource; $q = $b.Tag
+    if ($q -isnot [QFile]) { return }
+    switch ($b.Name) {
+        "lplay" { Open-Media $q.Path }
+        "ldir"  { Show-InFolder $q.Path }
+        "ldel"  { if (Remove-DownloadedFile $q.Path $q.Id) { $q.State = "deleted" } }
+    }
+})
+
+# ---------- Files of a job: search and per-file buttons ----------
+function Update-FilesFilter {
+    $ui.FSearchHint.Visibility = $(if ($ui.FSearch.Text) { "Collapsed" } else { "Visible" })
+    if ($ui.FList.ItemsSource) { [Windows.Data.CollectionViewSource]::GetDefaultView($ui.FList.ItemsSource).Refresh() }
+}
+$ui.FSearch.Add_TextChanged({ Update-FilesFilter })
+$ui.FList.AddHandler([Windows.Controls.Button]::ClickEvent, [Windows.RoutedEventHandler]{
+    param($s, $e)
+    $b = $e.OriginalSource; $f = $b.Tag
+    if ($f -isnot [QFile]) { return }
+    switch ($b.Name) {
+        "frm"   { $job = $script:queue | Where-Object { $_.Files.Contains($f) } | Select-Object -First 1; if ($job) { Remove-QueuedFile $job $f } }
+        "fplay" { Open-Media (Get-LivePath $f.Path $f.Id) }
+        "fdir"  { Show-InFolder (Get-LivePath $f.Path $f.Id) }
+        "fdel"  { if (Remove-DownloadedFile (Get-LivePath $f.Path $f.Id) $f.Id) { $f.Info = T "f_deleted"; Set-FileState $f "deleted" } }
+    }
+})
+
+$ui.BtnAcc.Add_Click({ if ($ui.TabSet.IsChecked) { Set-Tab "Dl" } else { Set-Tab "Set" } })
+$ui.TabDl.Add_Checked({ Set-Tab "Dl" })
+$ui.TabQueue.Add_Checked({ Set-Tab "Queue" })
+$ui.TabLib.Add_Checked({ Set-Tab "Lib" })
+$ui.TabSet.Add_Checked({ Set-Tab "Set" })
+$ui.QMini.Add_MouseLeftButtonUp({ Set-Tab "Queue" })
+$ui.TglImp.Add_Click({
+    $open = [bool]$ui.TglImp.IsChecked
+    $ui.ImpSteps.Visibility = $(if ($open) { "Visible" } else { "Collapsed" })
+    $ui.ImpArrow.Text = $(if ($open) { "▴" } else { "▾" })
+})
+$ui.BtnImpExt.Add_Click({ Open-InBrowser $ExtensionUrl })
+$ui.BtnImpYt.Add_Click({ Open-InBrowser "https://www.youtube.com/" })
+$ui.BtnImpManual.Add_Click({
+    $d = New-Object Microsoft.Win32.OpenFileDialog
+    $d.Title = T "pick_cookies"; $d.Filter = "cookies.txt|*.txt|*.*|*.*"; $d.InitialDirectory = $Downloads
+    if ($d.ShowDialog() -eq $true) { $watchTimer.Stop(); Import-CookieFile $d.FileName $false }
+})
+
+# Cookie source change: pick a file if needed, then re-check the account
+foreach ($rb in $ui.PnlCook.Children) {
+    $rb.Add_Click({
+        param($s)
+        if ($s.Tag -eq "file") {
+            $d = New-Object Microsoft.Win32.OpenFileDialog
+            $d.Title = T "pick_cookies"; $d.Filter = "cookies.txt|*.txt|*.*|*.*"
+            if ($d.ShowDialog() -eq $true) { $script:cookieFile = $d.FileName } elseif (-not $script:cookieFile) { Set-Chip $ui.PnlCook ""; }
+        }
+        Update-CookieHint; Save-Cfg; Start-AccountCheck
+    })
+}
+
+$ui.ChkPl.IsChecked = [bool]$cfg.Playlist; $ui.ChkArch.IsChecked = [bool]$cfg.Archive
+$ui.ChkThumb.IsChecked = [bool]$cfg.Thumb; $ui.ChkSubs.IsChecked = [bool]$cfg.Subs
+$ui.LblFolder.Text = $cfg.Folder
+$ui.TxtNameTpl.Text = $(if ([string]$cfg.NameTpl) { [string]$cfg.NameTpl } else { $DefaultNameTpl })
+$ui.ChkNameFolder.IsChecked = [bool]$cfg.NameFolder
+$ui.TxtNameTpl.Add_TextChanged({ Update-NameUi })
+$ui.TxtFolderTpl.Text = $(if ([string]$cfg.FolderTpl) { [string]$cfg.FolderTpl } else { $DefaultFolderTpl })
+$ui.TxtFolderTpl.Add_TextChanged({ Update-NameUi })
+$ui.ChkNameFolder.Add_Checked({ Update-NameUi }); $ui.ChkNameFolder.Add_Unchecked({ Update-NameUi })
+if ($cfg.Mode -eq "audio") { $ui.RbAudio.IsChecked = $true } else { $ui.RbVideo.IsChecked = $true }
+if ($script:lang -eq "sr") { $ui.RbSr.IsChecked = $true } else { $ui.RbEn.IsChecked = $true }
+$ui.RbVideo.Add_Checked({ Update-Ui }); $ui.RbAudio.Add_Checked({ Update-Ui })
+$ui.RbEn.Add_Checked({ $script:lang = "en"; Apply-Lang; Save-Cfg })
+$ui.RbSr.Add_Checked({ $script:lang = "sr"; Apply-Lang; Save-Cfg })
+
+# JS runtime: yt-dlp needs Node.js 22+ (or Deno) to unlock YouTube formats
+$script:hasNode = $false
+try { $nv = (& node --version) -replace '^v', ''; if ([version]$nv -ge [version]"22.0.0") { $script:hasNode = $true } } catch {}
+$script:hasDeno = [bool](Get-Command deno -ErrorAction SilentlyContinue)
+if (-not $script:hasNode -and -not $script:hasDeno) { $ui.NodeWarn.Visibility = "Visible" }
+
+# ---------- Playlist preview ----------
+$script:plItems = New-Object 'System.Collections.ObjectModel.ObservableCollection[PlItem]'
+$ui.PlList.ItemsSource = $script:plItems
+$script:plKey = ""          # which links the current list belongs to
+$script:plRunner = $null
+$script:plLoading = $false
+$script:plFocus = @{}; $script:plBulk = $false
+
+function Test-ListUrl($u) { $u -match 'list=|/playlist|/channel/|/@|/c/|/user/|music\.youtube\.com/browse' }
+
+# A channel root lists its tabs (Videos/Shorts/Live) instead of videos — point it at /videos
+function Normalize-Url($u) {
+    if ($u -match '^https?://(www\.|m\.)?youtube\.com/(@[^/?#]+|channel/[^/?#]+|c/[^/?#]+|user/[^/?#]+)/?(\?.*)?$') {
+        return "https://www.youtube.com/" + $Matches[2] + "/videos"
+    }
+    return $u
+}
+
+function Get-Urls { @($ui.TxtUrls.Text -split "`r?`n" | ForEach-Object { $_.Trim() } | Where-Object { $_ -match '^https?://' } | ForEach-Object { Normalize-Url $_ }) }
+
+function Update-PlInfo {
+    $total = $script:plItems.Count
+    $sel = @($script:plItems | Where-Object { $_.Selected }).Count
+    if ($script:plLoading) { $ui.PlInfo.Text = (T "pl_loading") + "  ($total)" }
+    else { $ui.PlInfo.Text = T "pl_info" $total $sel }
+    $lists = @($script:plItems | ForEach-Object { $_.Playlist } | Select-Object -Unique)
+    $ui.PlTitle.Text = $(if ($lists.Count -gt 1) { T "pl_many" $lists.Count } elseif ($lists.Count -eq 1 -and $lists[0]) { $lists[0] } else { T "pl_loading" })
+    $ui.PlInfo.Foreground = $bc.ConvertFrom("#8E94B8")
+    $partial = $total -gt 0 -and -not $script:plLoading -and $sel -lt $total
+    # While something is downloading, the main button adds to the queue instead
+    $ui.GoText.Text = $(if ($script:busy) { if ($partial) { T "add_queue_sel" $sel $total } else { T "add_queue" } }
+                        elseif ($partial) { T "download_sel" $sel $total } else { T "download" })
+}
+
+function Clear-Playlist {
+    $plTimer.Stop()   # a half-loaded list must not refill the card afterwards
+    if ($script:plRunner -and $script:plRunner.Running) { $script:plRunner.Kill() }
+    $script:plItems.Clear(); $script:plKey = ""; $script:plLoading = $false
+    $ui.PlCard.Visibility = "Collapsed"; Update-PlInfo
+}
+
+$plTimer = New-Object Windows.Threading.DispatcherTimer
+$plTimer.Interval = [TimeSpan]::FromMilliseconds(150)
+
+function Start-PlaylistLoad {
+    $lists = @(Get-Urls | Where-Object { Test-ListUrl $_ })
+    $key = $lists -join "|"
+    if (-not $lists) { Clear-Playlist; return }
+    if ($key -eq $script:plKey) { return }
+    if (-not (Test-Path $YtDlp)) { return }
+    Clear-Playlist
+    $script:plKey = $key; $script:plLoading = $true
+    # A song opened from inside a playlist/mix (watch?v=X&list=Y): show the list, but tick only that song
+    $script:plFocus = @{}
+    foreach ($u in $lists) { if ($u -match '[?&]v=([\w-]{11})') { $script:plFocus[$Matches[1]] = $true } }
+    $ui.PlCard.Visibility = "Visible"; $ui.ChkPl.IsChecked = $true
+    Update-PlInfo
+    $a = "--ignore-config --flat-playlist --yes-playlist --no-warnings --encoding utf-8 --sleep-requests 0.5 "
+    if ($script:hasNode -and -not $script:hasDeno) { $a += "--js-runtimes node " }
+    $a += (Get-CookieArgs) + " "
+    $a += "--print " + (Q "%(playlist_title|)s`t%(playlist_index|)s`t%(id)s`t%(title)s`t%(duration_string|)s`t%(channel,uploader|)s") + " -- "
+    $a += ($lists | ForEach-Object { Q $_ }) -join " "
+    $script:plRunner = New-Object ProcRunner
+    $script:plRunner.Start($YtDlp, $a)
+    $plTimer.Start()
+}
+
+$plTimer.Add_Tick({
+    $line = $null
+    while ($script:plRunner.Lines.TryDequeue([ref]$line)) {
+        $p = $line -split "`t"
+        if ($p.Count -lt 6 -or $p[2] -notmatch '^[\w-]{11}$') { continue }
+        $it = New-Object PlItem
+        $it.Playlist = $p[0]; $it.Num = $p[1]; $it.Id = $p[2]; $it.Title = $p[3]; $it.Duration = $p[4]; $it.Channel = $p[5]
+        if ($it.Duration -eq "NA") { $it.Duration = "" }; if ($it.Channel -eq "NA") { $it.Channel = "" }
+        if ($script:plFocus.Count) { $it.Selected = $script:plFocus.ContainsKey($it.Id) }
+        $it.add_PropertyChanged({ if (-not $script:plBulk) { Update-PlInfo } })
+        $script:plItems.Add($it)
+    }
+    if ($script:plRunner.Running) { Update-PlInfo; return }
+    $plTimer.Stop(); $script:plLoading = $false
+    # Listing failed while a sign-in was used? Retry once as a guest
+    if ($script:plItems.Count -eq 0 -and -not $script:plRetried -and (Get-Chip $ui.PnlCook)) {
+        $script:plRetried = $true; $script:noCookies = $true; $script:plKey = ""; Start-PlaylistLoad; $script:noCookies = $false; return
+    }
+    if ($script:plItems.Count -eq 0) { $ui.PlTitle.Text = T "pl_fail"; $ui.PlInfo.Text = ""; $script:plKey = "" }
+    else {
+        # the focused song wasn't in the list after all: fall back to everything ticked
+        if ($script:plFocus.Count -and -not @($script:plItems | Where-Object { $_.Selected }).Count) { Set-AllPlItems $true }
+        Update-PlInfo
+        $first = @($script:plItems | Where-Object { $_.Selected } | Select-Object -First 1)
+        $ui.PlList.ScrollIntoView($(if ($first.Count) { $first[0] } else { $script:plItems[0] }))
+    }
+})
+
+# Let the playlist fill the left column down to the bottom of the window
+function Resize-PlList {
+    if ($ui.PlCard.Visibility -ne "Visible" -or $ui.MainScroll.ActualHeight -le 0) { return }
+    $top = $ui.PlList.TranslatePoint((New-Object Windows.Point 0, 0), $ui.MainScroll).Y + $ui.MainScroll.VerticalOffset
+    $ui.PlList.Height = [math]::Max(180, $ui.MainScroll.ActualHeight - $top - 46)
+}
+function Request-PlResize { [void]$win.Dispatcher.BeginInvoke([Action]{ Resize-PlList }, [Windows.Threading.DispatcherPriority]::Loaded) }
+$win.Add_SizeChanged({ Request-PlResize })
+$ui.PlCard.Add_IsVisibleChanged({ Request-PlResize })
+# the empty-queue hint shows only until the real queue card appears
+$ui.ProgCard.Add_IsVisibleChanged({ $ui.QEmpty.Visibility = $(if ($ui.ProgCard.Visibility -eq "Visible") { "Collapsed" } else { "Visible" }) })
+
+
+# Clicking anywhere on a row toggles it
+$ui.PlList.Add_PreviewMouseLeftButtonUp({
+    param($s, $e)
+    $src = $e.OriginalSource
+    while ($src -and -not ($src -is [Windows.Controls.ListBoxItem])) {
+        if ($src -is [Windows.Controls.CheckBox]) { return }
+        $src = [Windows.Media.VisualTreeHelper]::GetParent($src)
+    }
+    if ($src) { $src.DataContext.Selected = -not $src.DataContext.Selected }
+})
+# Bulk select without recounting once per row (keeps big lists snappy)
+function Set-AllPlItems($value) {
+    $script:plBulk = $true
+    foreach ($i in $script:plItems) { $i.Selected = $value }
+    $script:plBulk = $false; Update-PlInfo
+}
+$ui.BtnPlAll.Add_Click({ Set-AllPlItems $true })
+$ui.BtnPlNone.Add_Click({ Set-AllPlItems $false })
+
+$plDebounce = New-Object Windows.Threading.DispatcherTimer
+$plDebounce.Interval = [TimeSpan]::FromMilliseconds(700)
+$plDebounce.Add_Tick({ $plDebounce.Stop(); $script:plRetried = $false; Start-PlaylistLoad })
+
+function Get-CookieArgs {
+    $ck = Get-Chip $ui.PnlCook
+    # Sign-in known to be unreadable (locked/encrypted browser): fall back to guest instead of failing
+    if ($script:acc.State -eq "error" -or $script:noCookies) { return "" }
+    if ($ck -eq "file" -and $script:cookieFile) { return "--cookies " + (Q $script:cookieFile) }
+    if ($ck -and $ck -ne "file") { return "--cookies-from-browser $ck" }
+    return ""
+}
+
+# ---------- yt-dlp arguments ----------
+function Q($s) { '"' + ($s -replace '"', '\"') + '"' }
+
+function Build-Args($urls, $filterIds) {
+    $a = New-Object System.Collections.Generic.List[string]
+    $a.Add("--newline --no-colors --encoding utf-8 --ignore-config")
+    $a.Add("--ffmpeg-location " + (Q $Tools))
+    if ($script:hasNode -and -not $script:hasDeno) { $a.Add("--js-runtimes node") }
+    $a.Add("--retries 10 --fragment-retries 10 --extractor-retries 5")
+    $a.Add("--retry-sleep exp=2:60 --retry-sleep fragment:exp=1:30")   # back off harder after each failure
+    $a.Add("--concurrent-fragments 1")                                  # one connection, like a normal browser
+    $a.Add("--continue --no-overwrites --windows-filenames --trim-filenames 160 --ignore-errors")
+    $a.Add("-P " + (Q $ui.LblFolder.Text))
+
+    $pr = $Profiles[(Get-Chip $ui.PnlProt)]
+    if ($pr.req -gt 0) { $a.Add(("--sleep-requests {0} --sleep-interval {1} --max-sleep-interval {2} --sleep-subtitles {3}" -f $pr.req, $pr.min, $pr.max, $pr.subs).Replace(",", ".")) }
+    $lim = Get-Chip $ui.PnlLimit; if (-not $lim) { $lim = $pr.rate }; if ($lim) { $a.Add("--limit-rate $lim") }
+    $max = Get-Chip $ui.PnlMax;   if ($max) { $a.Add("--max-downloads $max") }
+
+    $cookieArgs = Get-CookieArgs; if ($cookieArgs) { $a.Add($cookieArgs) }
+    # Only the videos ticked in the playlist preview (plus any single-video links)
+    $a.Add("{FILTER}")   # filled per run from the job's ticked/removed videos (see Get-JobArgs)
+    if ($ui.ChkArch.IsChecked) { $a.Add("--download-archive " + (Q $Archive)) }
+
+    # Audio uses music-style names ("Artist - Track"); YouTube Music fills artist/track/album metadata
+    $isMusic = @($urls | Where-Object { $_ -match 'music\.youtube\.com' }).Count -gt 0
+    $audio = [bool]$ui.RbAudio.IsChecked
+    $hasList = @($urls | Where-Object { Test-ListUrl $_ }).Count -gt 0
+    # Playlist videos go into a folder named after the list, single videos straight into the folder.
+    # Decided here, not in the template: a "/" inside a field becomes "⧸" (no folder), and an empty
+    # or "." folder makes yt-dlp write the thumbnail to the drive root.
+    $folder = $(if ($hasList -and $ui.ChkNameFolder.IsChecked) { (Convert-FolderPattern (Get-FolderPattern)) + "/" } else { "" })
+    if ($ui.ChkPl.IsChecked) {
+        $a.Add("--yes-playlist -o " + (Q ($folder + (Get-NameTemplate $audio $true))))
+        if ($ui.RbAudio.IsChecked -and @($urls | Where-Object { Test-ListUrl $_ }).Count) { $a.Add("--parse-metadata " + (Q "playlist_index:%(track_number)s")) }
+    } else {
+        $a.Add("--no-playlist -o " + (Q (Get-NameTemplate $audio $false)))
+    }
+    # Remember which file belongs to which video, so deleting works even without [id] in the name
+    $a.Add("--print-to-file " + (Q "after_move:%(id)s`t%(filepath)s") + " " + (Q $FileMap))
+    $dup = Get-DupMode
+    if ($dup) {
+        $a.Add("--exec " + (Q "after_move:powershell -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"$DupScript`" -Mode $dup -Map `"$FileMap`" -Id %(id)q -Path %(filepath)q"))
+    }
+    if ($isMusic -and $ui.RbAudio.IsChecked) { $a.Add("--parse-metadata " + (Q "%(artist,creator,uploader)s:%(album_artist)s")) }
+
+    if ($ui.RbVideo.IsChecked) {
+        $fmt = Get-Chip $ui.PnlVFmt; $q = Get-Chip $ui.PnlVQ
+        $res = $(if ($q -eq "best") { "" } else { "res:$q" })
+        $a.Add("-f " + (Q "bv*+ba/b"))
+        switch ($fmt) {
+            "mp4"  { $a.Add("-S " + (Q ((@($res, "vcodec:h264", "acodec:aac") | Where-Object { $_ }) -join ",")) + " --merge-output-format mp4 --remux-video mp4") }
+            "webm" { $a.Add("-S " + (Q ((@($res, "vcodec:vp9", "acodec:opus") | Where-Object { $_ }) -join ",")) + " --merge-output-format webm") }
+            "mkv"  { if ($res) { $a.Add("-S " + (Q $res)) }; $a.Add("--merge-output-format mkv --remux-video mkv") }
+        }
+        if ($ui.ChkSubs.IsChecked) { $a.Add("--write-subs --sub-langs " + (Q "en.*,sr.*,hr.*,bs.*") + " --embed-subs") }
+    } else {
+        $fmt = Get-Chip $ui.PnlAFmt; $aq = Get-Chip $ui.PnlAQ
+        if ($fmt -notin @("mp3", "m4a", "opus")) { $aq = "0" }
+        $a.Add("-f " + (Q "ba/b") + " -x --audio-format $fmt --audio-quality $aq")
+    }
+    if ($ui.ChkThumb.IsChecked) {
+        $a.Add("--embed-metadata --embed-chapters")
+        $noThumb = ($ui.RbAudio.IsChecked -and (Get-Chip $ui.PnlAFmt) -eq "wav") -or ($ui.RbVideo.IsChecked -and (Get-Chip $ui.PnlVFmt) -eq "webm")
+        if (-not $noThumb) { $a.Add("--embed-thumbnail --convert-thumbnails jpg") }
+    }
+    # SponsorBlock: cut community-marked segments (ads, or everything that is not music)
+    switch (Get-Chip $ui.PnlSb) {
+        "ads"   { $a.Add("--sponsorblock-remove sponsor,selfpromo,interaction") }
+        "music" { $a.Add("--sponsorblock-remove sponsor,selfpromo,interaction,intro,outro,preview,music_offtopic") }
+    }
+    $a.Add("--")
+    foreach ($u in $urls) { $a.Add((Q $u)) }
+    return ($a -join " ")
+}
+
+# ---------- Running yt-dlp ----------
+$script:runner = $null; $script:kind = ""; $script:onDone = $null; $script:stopped = $false
+$timer = New-Object Windows.Threading.DispatcherTimer
+$timer.Interval = [TimeSpan]::FromMilliseconds(120)
+
+function Write-Log($s) { $ui.TxtLog.AppendText("$s`r`n"); $ui.TxtLog.ScrollToEnd() }
+
+function Set-Busy($busy) {
+    $script:busy = [bool]$busy
+    # no sleep while downloading (screen may still turn off); back to normal when idle
+    $awake = $script:busy -and $script:kind -eq "download"
+    [void][Power]::SetThreadExecutionState($(if ($awake) { [uint32]"0x80000001" } else { [uint32]"0x80000000" }))
+    $ui.BtnStop.Visibility = $(if ($busy -and $script:kind -eq "download") { "Visible" } else { "Collapsed" })
+    $ui.BtnUpdate.IsEnabled = -not $busy
+    $win.TaskbarItemInfo.ProgressState = $(if ($awake) { "Normal" } else { "None" })
+    Update-QueueUi
+}
+
+# ---------- Download queue ----------
+$script:queue = New-Object 'System.Collections.ObjectModel.ObservableCollection[QJob]'
+$ui.QList.ItemsSource = $script:queue
+$script:curJob = $null; $script:busy = $false
+
+function Update-QueueUi {
+    $waiting = @($script:queue | Where-Object { $_.State -in @("waiting", "stopped") }).Count
+    $ui.BtnResume.Visibility = $(if (-not $script:busy -and $waiting -gt 0) { "Visible" } else { "Collapsed" })
+    $ui.BtnClearDone.Visibility = $(if (@($script:queue | Where-Object { $_.State -in @("done", "failed") }).Count) { "Visible" } else { "Collapsed" })
+    $ui.QScroll.Visibility = $(if ($script:queue.Count) { "Visible" } else { "Collapsed" })
+    if ($script:queue.Count -or $script:busy) { $ui.ProgCard.Visibility = "Visible" }
+    $open = @($script:queue | Where-Object { $_.State -in @("waiting", "active") }).Count
+    $ui.TabQueueCount.Text = "$open"
+    $ui.TabQueueBadge.Visibility = $(if ($open) { "Visible" } else { "Collapsed" })
+    $ui.QMini.Visibility = $(if ($script:queue.Count -or $script:busy) { "Visible" } else { "Collapsed" })
+    Update-PlInfo
+}
+
+# Short "MP3 · Best" style summary of the current format settings
+function Get-FormatSummary {
+    if ($ui.RbVideo.IsChecked) {
+        $q = Get-Chip $ui.PnlVQ
+        return ((Get-Chip $ui.PnlVFmt).ToUpper() + " · " + $(if ($q -eq "best") { T "best" } elseif ($q -eq "2160") { "4K" } else { "${q}p" }))
+    }
+    $f = Get-Chip $ui.PnlAFmt; $q = Get-Chip $ui.PnlAQ
+    $s = $f.ToUpper(); if ($f -in @("mp3", "m4a", "opus")) { $s += " · " + $(if ($q -eq "0") { T "best" } else { $q.Replace("K", " kbps") }) }
+    return $s
+}
+
+function Start-NextJob {
+    if ($script:busy) { return }
+    $job = $script:queue | Where-Object { $_.State -eq "waiting" } | Select-Object -First 1
+    if (-not $job) {
+        $done = @($script:queue | Where-Object { $_.State -eq "done" }).Count
+        $failed = @($script:queue | Where-Object { $_.State -eq "failed" }).Count
+        if ($script:curJob -and -not $script:stopped) {
+            $ui.LblTitle.Text = $(if ($failed) { T "q_done_err" $done $failed } else { T "q_done_all" })
+            $ui.LblStatus.Text = T "done_sub" $script:curJob.Folder; $ui.LblCount.Text = ""
+            $ui.Prog.Value = 100; $ui.Prog.Foreground = $(if ($failed) { $Amber } else { $Green })
+            [System.Media.SystemSounds]::Asterisk.Play()
+            if (-not $win.IsActive) { Show-Notice (T "notice_done") $ui.LblTitle.Text }
+        }
+        $script:curJob = $null; Update-QueueUi; return
+    }
+    $script:curJob = $job; $script:stopped = $false
+    $job.State = "active"
+    $script:dlTotal = $job.Total; $script:dlIndex = 0; $script:dlSeen = @{}
+    # a resumed job keeps its finished files; anything left half-way starts over
+    foreach ($x in $job.Files) { if ($x.State -eq "active") { $x.State = "waiting"; $x.Pct = 0; $x.Info = "" } }
+    $script:curFile = $null
+    Show-JobFiles $job
+    New-Item -ItemType Directory -Force $job.Folder | Out-Null
+    $ui.TxtLog.Clear()
+    Show-Progress $job.Title (T "connecting")
+    Write-Log "yt-dlp $(Get-JobArgs $job)`r`n"
+    Start-Runner $YtDlp (Get-JobArgs $job) "download" $null
+}
+
+function Finish-Job($code) {
+    $job = $script:curJob; if (-not $job) { return }
+    $log = $ui.TxtLog.Text
+    Close-CurFile $(if ($script:stopped) { "waiting" } elseif ($code -eq 0 -or $code -eq 101) { "done" } else { "failed" })
+    if ($code -eq 0 -or ($code -eq 101 -and -not $script:stopped)) {
+        $job.State = "done"; $job.Detail = $job.Format + "  ·  " + $(if ($code -eq 101) { T "maxed" } else { T "done" })
+        $ui.Prog.Value = 100; $ui.Prog.Foreground = $Green
+    } elseif ($script:stopped) {
+        $job.State = "stopped"; $job.Detail = $job.Format + "  ·  " + (T "stopped")
+        $ui.LblTitle.Text = T "stopped"; $ui.LblStatus.Text = T "stopped_sub"
+    } else {
+        $msg = T "see_log"
+        if     ($log -match "Sign in to confirm|not a bot")               { $msg = T "f_bot" }
+        elseif ($log -match "HTTP Error 429|rate.limit|try again later")  { $msg = T "f_429" }
+        elseif ($log -match "Private video|members-only|age-restricted|Sign in to confirm your age") { $msg = T "f_private" }
+        elseif ($log -match "Unsupported URL")                             { $msg = T "f_url" }
+        elseif ($log -match "Signature|nsig|n challenge|Requested format is not available") { $msg = T "f_sig" }
+        $job.State = "failed"; $job.Detail = $msg
+        $ui.LblTitle.Text = T "failed"; $ui.LblStatus.Text = $msg
+        $ui.TxtLog.Visibility = "Visible"; $ui.LogToggleText.Text = T "hide_log"
+    }
+}
+
+# Remove a queued item (the × on each row)
+$ui.QList.AddHandler([Windows.Controls.Button]::ClickEvent, [Windows.RoutedEventHandler]{
+    param($s, $e)
+    $job = $e.OriginalSource.Tag
+    if ($job -is [QJob] -and $job.State -ne "active") { [void]$script:queue.Remove($job); Update-QueueUi }
+})
+
+# Click a job row to see its files
+$ui.QList.Add_PreviewMouseLeftButtonUp({
+    param($s, $e)
+    $job = $e.OriginalSource.DataContext
+    if ($job -is [QJob] -and $e.OriginalSource -isnot [Windows.Controls.Button] -and $job.Files.Count) { Show-JobFiles $job }
+})
+
+function Show-Progress($title, $status) {
+    $ui.ProgCard.Visibility = "Visible"
+    $ui.LblTitle.Text = $title; $ui.LblStatus.Text = $status
+    $ui.Prog.Foreground = $Accent; $ui.Prog.Value = 0; $ui.LblCount.Text = ""
+}
+
+function Start-Runner($exe, $argString, $kind, $onDone) {
+    $script:runner = New-Object ProcRunner
+    $script:kind = $kind; $script:onDone = $onDone
+    $script:runner.Start($exe, $argString)
+    if ($kind -ne "silent") { Set-Busy $true }
+    $timer.Start()
+}
+
+function Format-Size($s) { $s -replace "MiB", " MB" -replace "GiB", " GB" -replace "KiB", " KB" }
+
+# ---------- Per-file tracking inside the running job ----------
+$script:curFile = $null; $script:curSize = ""
+$script:fCount = @{ done = 0; skipped = 0; failed = 0 }
+
+function Set-FileState($f, $state) {
+    if (-not $f -or $f.State -eq $state) { return }
+    if ($script:fCount.ContainsKey($f.State)) { $script:fCount[$f.State]-- }
+    $f.State = $state
+    if ($script:fCount.ContainsKey($state)) { $script:fCount[$state]++ }
+    Update-FilesSum
+}
+
+function Update-FilesSum {
+    $job = $ui.FList.ItemsSource
+    if (-not $job) { $ui.FilesSum.Text = ""; return }
+    $parts = @(T "files_done" $script:fCount.done $job.Count)
+    if ($script:fCount.skipped) { $parts += T "files_skip" $script:fCount.skipped }
+    if ($script:fCount.failed)  { $parts += T "files_fail" $script:fCount.failed }
+    $ui.FilesSum.Text = $parts -join "  ·  "
+}
+
+# Show the files of a job in the list (the running one, or one clicked in the queue)
+function Show-JobFiles($job) {
+    foreach ($j in $script:queue) { $j.Picked = ($j -eq $job) }
+    $ui.FList.ItemsSource = $job.Files
+    [Windows.Data.CollectionViewSource]::GetDefaultView($job.Files).Filter = [Predicate[object]]{ param($o) Test-SearchMatch $o $ui.FSearch.Text }
+    Update-FilesFilter
+    $ui.FilesBox.Visibility = $(if ($job.Files.Count) { "Visible" } else { "Collapsed" })
+    $script:fCount = @{ done = 0; skipped = 0; failed = 0 }
+    foreach ($f in $job.Files) { if ($script:fCount.ContainsKey($f.State)) { $script:fCount[$f.State]++ } }
+    Update-FilesSum
+}
+
+function Find-File($id) {
+    $job = $script:curJob; if (-not $job) { return $null }
+    $f = $null
+    foreach ($x in $job.Files) { if ($x.Id -eq $id) { $f = $x; break } }
+    if (-not $f) {
+        $f = New-Object QFile; $f.Id = $id; $f.Title = $id; $f.Num = "{0:00}" -f ($job.Files.Count + 1)
+        $job.Files.Add($f); $ui.FilesBox.Visibility = "Visible"
+    }
+    return $f
+}
+
+# A new video starts: the previous one is finished
+function Open-File($id) {
+    Close-CurFile "done"
+    $f = Find-File $id; if (-not $f) { return }
+    if ($f.State -in @("done", "skipped")) { return }
+    if ($f.State -eq "failed") { $script:fCount.failed--; $f.State = "waiting" }
+    Set-FileState $f "active"; $f.Pct = 0; $f.Info = T "reading"
+    $script:curFile = $f; $script:curSize = ""
+    $ui.FList.ScrollIntoView($f)
+}
+
+function Close-CurFile($state) {
+    $f = $script:curFile; $script:curFile = $null
+    if (-not $f -or $f.State -ne "active") { return }
+    if ($state -eq "waiting") { $f.Pct = 0; $f.Info = ""; Set-FileState $f "waiting"; return }
+    if ($state -eq "done") { $f.Pct = 100; $f.Info = $script:curSize }
+    Set-FileState $f $state
+}
+
+# The job's arguments with its current video filter (ticked videos minus the ones removed later)
+function Get-JobArgs($job) {
+    $filter = ""
+    if ($job.Keep) {
+        $ids = @($job.Keep | Where-Object { -not $job.Removed.Contains($_) })
+        if ($ids.Count -eq 0) { $ids = @("-") }   # nothing left: matches no video
+        $filter = "--match-filter " + (Q ("id~='^(?:" + ($ids -join "|") + ")$'"))
+    } elseif ($job.Removed.Count) {
+        $filter = "--match-filter " + (Q ("id!~='^(?:" + ($job.Removed -join "|") + ")$'"))
+    }
+    return $job.Args.Replace("{FILTER}", $filter)
+}
+
+# Remove a file from a job before it is downloaded. A running job restarts with the new filter
+# (finished files are skipped through the archive, a half-done file resumes).
+$script:restartPending = $false; $script:restarting = $false
+$rmTimer = New-Object Windows.Threading.DispatcherTimer
+$rmTimer.Interval = [TimeSpan]::FromMilliseconds(1200)   # several removals in a row = one restart
+$rmTimer.Add_Tick({
+    $rmTimer.Stop()
+    if ($script:restartPending -and $script:busy -and $script:kind -eq "download" -and $script:runner.Running) {
+        $script:restartPending = $false; $script:restarting = $true
+        $ui.LblStatus.Text = T "q_applying"
+        $script:runner.Kill()
+    }
+})
+
+function Remove-QueuedFile($job, $f) {
+    $pending = $f.State -in @("waiting", "active")
+    if ($pending -and -not $job.Removed.Contains($f.Id)) { $job.Removed.Add($f.Id) }
+    if ($f -eq $script:curFile) { $script:curFile = $null }
+    if ($ui.FList.ItemsSource -eq $job.Files -and $script:fCount.ContainsKey($f.State)) { $script:fCount[$f.State]-- }
+    [void]$job.Files.Remove($f)
+    $job.Total = $job.Files.Count
+    if ($job.Total -gt 1) { $job.Detail = $job.Format + "  ·  " + (T "q_videos" $job.Total) } else { $job.Detail = $job.Format }
+    if ($job -eq $script:curJob) { $script:dlTotal = $job.Files.Count }
+    Update-FilesSum
+    if ($pending -and $job.State -eq "active") { $script:restartPending = $true; $rmTimer.Stop(); $rmTimer.Start() }
+}
+
+# Delete a downloaded file (to the Recycle Bin) and forget it in the archive so it can be fetched again
+# Themed "delete this file?" dialog (replaces the grey system message box). Returns $true on Delete.
+function Show-DeleteDialog($path) {
+    $fi = Get-Item -LiteralPath $path -ErrorAction SilentlyContinue
+    $title = [IO.Path]::GetFileNameWithoutExtension($path) -replace '\s*\[[\w-]{11}\]$', ''
+    $sub = (@(
+        $(if ($fi) { $fi.Directory.Name }),
+        [IO.Path]::GetExtension($path).TrimStart('.').ToUpper(),
+        $(if ($fi) { Format-Bytes $fi.Length })
+    ) | Where-Object { $_ }) -join "  ·  "
+    $isVideo = $VideoExt -contains [IO.Path]::GetExtension($path).ToLower()
+    [xml]$dx = @"
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent" ResizeMode="NoResize"
+        ShowInTaskbar="False" SizeToContent="Height" Width="480" WindowStartupLocation="CenterOwner"
+        FontFamily="Segoe UI" Foreground="#E8EAED" UseLayoutRounding="True">
+  <Window.Resources>
+    <Style x:Key="Btn" TargetType="Button">
+      <Setter Property="Foreground" Value="#E8EAED"/><Setter Property="Background" Value="#1C2045"/>
+      <Setter Property="BorderBrush" Value="#2E3466"/><Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="FontSize" Value="14"/><Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Padding" Value="20,10"/><Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+      <Setter Property="Template"><Setter.Value>
+        <ControlTemplate TargetType="Button">
+          <Border x:Name="b" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="10" Padding="{TemplateBinding Padding}">
+            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Opacity" Value="0.85"/></Trigger>
+            <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="b" Property="BorderBrush" Value="#00A8FF"/></Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value></Setter>
+    </Style>
+  </Window.Resources>
+  <Border Margin="24" Background="#12152F" BorderBrush="#262B55" BorderThickness="1" CornerRadius="16" Padding="26,24,26,22">
+    <Border.Effect><DropShadowEffect BlurRadius="28" ShadowDepth="0" Opacity="0.7" Color="#000000"/></Border.Effect>
+    <StackPanel>
+      <DockPanel Margin="0,0,0,16">
+        <Border DockPanel.Dock="Left" Width="44" Height="44" CornerRadius="22" Background="#3A1820" Margin="0,0,14,0" VerticalAlignment="Center">
+          <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE74D;" FontSize="18" Foreground="#FF6B6B" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+        </Border>
+        <TextBlock x:Name="DTitle" FontSize="18" FontWeight="SemiBold" VerticalAlignment="Center" TextWrapping="Wrap"/>
+      </DockPanel>
+      <Border Background="#0B0D24" CornerRadius="10" Padding="14,11" Margin="0,0,0,14">
+        <DockPanel>
+          <TextBlock x:Name="DIcon" DockPanel.Dock="Left" FontFamily="Segoe MDL2 Assets" Text="&#xE8D6;" FontSize="15" Foreground="#00A8FF" Margin="0,0,12,0" VerticalAlignment="Center"/>
+          <StackPanel>
+            <TextBlock x:Name="DName" FontSize="14" TextWrapping="Wrap"/>
+            <TextBlock x:Name="DSub" FontSize="12" Foreground="#8E94B8" Margin="0,3,0,0" TextTrimming="CharacterEllipsis"/>
+          </StackPanel>
+        </DockPanel>
+      </Border>
+      <TextBlock x:Name="DText" FontSize="13" Foreground="#AAB0D0" TextWrapping="Wrap" LineHeight="19" Margin="0,0,0,20"/>
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+        <Button x:Name="DCancel" Style="{StaticResource Btn}" IsCancel="True" Margin="0,0,10,0"/>
+        <Button x:Name="DOk" Style="{StaticResource Btn}" Background="#D93F4C" BorderBrush="#D93F4C"/>
+      </StackPanel>
+    </StackPanel>
+  </Border>
+</Window>
+"@
+    $dlg = [Windows.Markup.XamlReader]::Load((New-Object System.Xml.XmlNodeReader $dx))
+    $dlg.Owner = $win
+    $dlg.FindName("DTitle").Text = T "del_title"
+    $dlg.FindName("DName").Text = $title
+    $dlg.FindName("DSub").Text = $sub
+    $dlg.FindName("DText").Text = T "del_text"
+    if ($isVideo) { $dlg.FindName("DIcon").Text = [string][char]0xE714 }
+    $ok = $dlg.FindName("DOk"); $ok.Content = T "del_ok"
+    $dlg.FindName("DCancel").Content = T "cancel"
+    $ok.Add_Click({ $dlg.DialogResult = $true })
+    $dlg.Add_ContentRendered({ [void]$dlg.FindName("DCancel").Focus() })   # safe default: Enter/Space won't delete by accident
+    $ui.DimShade.Visibility = "Visible"
+    try { $res = $dlg.ShowDialog() } finally { $ui.DimShade.Visibility = "Collapsed" }
+    return [bool]$res
+}
+
+function Remove-DownloadedFile($path, $id) {
+    $name = [IO.Path]::GetFileName($path)
+    if (-not (Show-DeleteDialog $path)) { return $false }
+    if (Test-Path -LiteralPath $path) {
+        Add-Type -AssemblyName Microsoft.VisualBasic
+        [Microsoft.VisualBasic.FileIO.FileSystem]::DeleteFile($path, "OnlyErrorDialogs", "SendToRecycleBin")
+    }
+    if (-not $id -and $name -match '\[([\w-]{11})\]\.\w+$') { $id = $Matches[1] }
+    if ($id -and (Test-Path $Archive)) {
+        $keep = @(Get-Content $Archive | Where-Object { $_ -notmatch (" " + [regex]::Escape($id) + "$") })
+        Set-Content $Archive $keep -Encoding ascii
+    }
+    return $true
+}
+
+# The path a row remembers can change when rename-dup.ps1 renames the file; the ID map knows the new one
+function Get-LivePath([string]$path, [string]$id) {
+    if ($path -and (Test-Path -LiteralPath $path)) { return $path }
+    if ($id -and (Test-Path $FileMap)) {
+        $hit = [IO.File]::ReadAllLines($FileMap, [Text.Encoding]::UTF8) | Where-Object { $_.StartsWith("$id`t") } | Select-Object -Last 1
+        if ($hit) { $p = $hit.Substring($id.Length + 1); if (Test-Path -LiteralPath $p) { return $p } }
+    }
+    $path
+}
+function Open-Media($path) { if ($path -and (Test-Path -LiteralPath $path)) { Start-Process -FilePath $path } }
+function Show-InFolder($path) { if ($path -and (Test-Path -LiteralPath $path)) { Start-Process explorer.exe "/select,`"$path`"" } }
+
+# Top bar: whole-job progress when the job has several files
+function Update-Overall($pct) {
+    $total = $(if ($script:curJob) { $script:curJob.Files.Count } else { 0 })
+    if ($script:dlTotal -gt $total) { $total = $script:dlTotal }
+    if ($total -le 1) { $ui.Prog.Value = $pct; return }
+    $finished = $script:fCount.done + $script:fCount.skipped + $script:fCount.failed
+    $ui.Prog.Value = [math]::Min(100, (($finished + $pct / 100) / $total) * 100)
+}
+
+function Handle-Line($line) {
+    if ($line -match 'yt-dlp|stable|nightly|Updat|version' -and $line -match '(\d{4}\.\d{2}\.\d{2}(\.\d+)?)') { $ui.LblVer.Text = "yt-dlp " + $Matches[1] }
+    if ($script:kind -eq "silent") { return }
+
+    if ($line -match '^\[download\]\s+([\d\.]+)% of\s+~?\s*(\S+)(?:\s+at\s+(\S+))?(?:\s+ETA\s+(\S+))?') {
+        $pct = [double]::Parse($Matches[1], [Globalization.CultureInfo]::InvariantCulture)
+        $script:curSize = Format-Size $Matches[2]
+        $st = "{0:0}%  ·  {1}" -f $pct, $script:curSize
+        $fi = "{0:0}%" -f $pct
+        if ($Matches[3] -and $Matches[3] -notmatch "Unknown") { $st += "  ·  " + (Format-Size $Matches[3]); $fi += "  ·  " + (Format-Size $Matches[3]) }
+        if ($Matches[4] -and $Matches[4] -notmatch "Unknown") { $st += "  ·  " + (T "remaining" $Matches[4]) }
+        $ui.LblStatus.Text = $st
+        if ($script:curFile) { $script:curFile.Pct = $pct; $script:curFile.Info = $fi }
+        Update-Overall $pct
+        if ($pct -lt 100) { return }
+    }
+    elseif ($line -match '^ERROR: (?:\[[\w:]+\] )?([\w-]{11}): (.+)$') {
+        # one video failed; the job goes on with the rest (--ignore-errors)
+        $f = $(if ($script:curFile -and $script:curFile.Id -eq $Matches[1]) { $script:curFile } else { Find-File $Matches[1] })
+        $why = $Matches[2]; if ($why.Length -gt 60) { $why = $why.Substring(0, 57) + "…" }
+        if ($f) { $f.Info = $why; $f.Pct = 0; if ($f -eq $script:curFile) { $script:curFile = $null }; Set-FileState $f "failed" }
+    }
+    elseif ($line -match '^\[download\] Destination: (.+)$') {
+        $name = [IO.Path]::GetFileNameWithoutExtension($Matches[1]) -replace '\.f\d+$', '' -replace '\s*\[[\w-]{11}\]$', '' -replace '^\d+ - ', ''
+        $ui.LblTitle.Text = $name
+        # a single-link job gets its real title as soon as it's known
+        if ($script:curJob -and -not $script:curJob.Named) { $script:curJob.Title = $name; $script:curJob.Named = $true }
+        if ($script:curFile -and $script:curFile.Title -eq $script:curFile.Id) { $script:curFile.Title = $name }
+        if ($script:curFile) { $script:curFile.Path = $Matches[1].Trim() }
+    }
+    elseif ($line -match '^\[download\] ([\w-]{11}): has already been recorded in the archive') {
+        $ui.LblStatus.Text = T "skip"
+        $f = Find-File $Matches[1]
+        if ($f -and $f.State -ne "done") { if ($f -eq $script:curFile) { $script:curFile = $null }; $f.Info = T "f_have"; $f.Pct = 0; Set-FileState $f "skipped" }
+    }
+    elseif ($line -match '^\[download\] (.+) has already been downloaded') {
+        $ui.LblStatus.Text = T "skip"
+        $f = $script:curFile; if ($f) { $f.Path = $Matches[1].Trim(); $script:curFile = $null; $f.Info = T "f_have"; Set-FileState $f "skipped" }
+    }
+    elseif ($line -match 'Downloading item (\d+) of (\d+)') {
+        if (-not $script:dlTotal) { $script:dlTotal = [int]$Matches[2] }
+        $ui.LblCount.Text = "$($Matches[1]) / $($script:dlTotal)"
+    }
+    # (a URL that still carries list= is the playlist itself, not a video starting)
+    elseif ((($line -notmatch '[?&]list=' -and $line -match '^\[youtube\] Extracting URL: \S*(?:[?&]v=|youtu\.be/|shorts/)([\w-]{11})') -or $line -match '^\[youtube\] ([\w-]{11}): Downloading webpage') -and -not $script:dlSeen[$Matches[1]]) {
+        $script:dlSeen[$Matches[1]] = $true; $script:dlIndex++
+        Open-File $Matches[1]
+        if ($script:dlTotal) { $ui.LblCount.Text = "$([math]::Min($script:dlIndex, $script:dlTotal)) / $($script:dlTotal)" }
+        $ui.LblStatus.Text = T "reading"
+    }
+    elseif ($line -match 'Sleeping ([\d\.]+) seconds') { $ui.LblStatus.Text = T "pause" ([double]::Parse($Matches[1], [Globalization.CultureInfo]::InvariantCulture)) }
+    elseif ($script:curFile -and ($line -match '^\[Merger\] Merging formats into "(.+)"$' -or $line -match '^\[(?:ExtractAudio|VideoRemuxer)\].*Destination: (.+)$' -or $line -match '^\[ExtractAudio\] Not converting audio (.+); file is already')) {
+        $script:curFile.Path = $Matches[1].Trim()
+        $st = $(if ($line -match '^\[ExtractAudio\]') { T "extracting" } else { T "merging" })
+        $ui.LblStatus.Text = $st; $script:curFile.Info = $st
+    }
+    elseif ($line -match '^\[(Merger|VideoRemuxer)\]') { $ui.LblStatus.Text = T "merging"; if ($script:curFile) { $script:curFile.Info = T "merging" } }
+    elseif ($line -match '^\[ExtractAudio\]') { $ui.LblStatus.Text = T "extracting"; if ($script:curFile) { $script:curFile.Info = T "extracting" } }
+    elseif ($line -match '^\[(EmbedThumbnail|Metadata)\]') { $ui.LblStatus.Text = T "embedding"; if ($script:curFile) { $script:curFile.Info = T "embedding" } }
+    elseif ($line -match '^\[youtube\].*Downloading webpage') { $ui.LblStatus.Text = T "reading" }
+    Write-Log $line
+}
+
+$timer.Add_Tick({
+    $line = $null
+    while ($script:runner.Lines.TryDequeue([ref]$line)) { Handle-Line $line }
+    if ($script:runner.Running) { return }
+
+    $timer.Stop()
+    $code = $script:runner.ExitCode; $kind = $script:kind
+    if ($kind -ne "silent") { Set-Busy $false }
+
+    switch ($kind) {
+        "download" {
+            if ($script:restarting) {
+                # files were removed from the running job: start it again with the new filter
+                $script:restarting = $false
+                Close-CurFile "waiting"
+                $job = $script:curJob
+                if ($job -and @($job.Files | Where-Object { $_.State -in @("waiting", "active") }).Count -eq 0 -and $job.Keep) {
+                    Finish-Job 0; Start-NextJob
+                } else {
+                    $script:dlIndex = 0; $script:dlSeen = @{}
+                    Write-Log "`r`n— yt-dlp $(Get-JobArgs $job)`r`n"
+                    Start-Runner $YtDlp (Get-JobArgs $job) "download" $null
+                }
+                return
+            }
+            Finish-Job $code
+            if (-not $script:stopped) { Start-NextJob } else { Update-QueueUi }   # keep the queue moving
+        }
+        "update" {
+            $ui.LblTitle.Text = $(if ($code -eq 0) { T "upd_ok" } else { T "upd_fail" })
+            $ui.LblStatus.Text = $ui.LblVer.Text; $ui.Prog.Value = 100
+            if ($code -eq 0) { $ui.Prog.Foreground = $Green }
+        }
+        "setup" {
+            if ($code -eq 0 -and (Test-Path $YtDlp) -and (Test-Path $FFmpeg)) {
+                $ui.LblTitle.Text = T "ready"; $ui.LblStatus.Text = T "ready_sub"; $ui.Prog.Value = 100; $ui.Prog.Foreground = $Green
+                if (Get-Chip $ui.PnlCook) { Start-AccountCheck }
+                if ($script:onDone) { $cb = $script:onDone; $script:onDone = $null; & $cb }
+            } else {
+                $ui.LblTitle.Text = T "prep_fail"; $ui.LblStatus.Text = T "prep_fail_sub"; $ui.TxtLog.Visibility = "Visible"
+            }
+        }
+    }
+})
+
+# Quiet "yt-dlp -U" on start, in its own runner so it can never collide with a download
+$updTimer = New-Object Windows.Threading.DispatcherTimer
+$updTimer.Interval = [TimeSpan]::FromMilliseconds(500)
+function Start-SilentUpdate {
+    $script:updRunner = New-Object ProcRunner
+    $script:updRunner.Start($YtDlp, "-U")
+    $updTimer.Start()
+}
+$updTimer.Add_Tick({
+    $line = $null
+    while ($script:updRunner.Lines.TryDequeue([ref]$line)) {
+        if ($line -match 'yt-dlp|stable|nightly|Updat|version' -and $line -match '(\d{4}\.\d{2}\.\d{2}(\.\d+)?)') { $ui.LblVer.Text = "yt-dlp " + $Matches[1] }
+    }
+    if (-not $script:updRunner.Running) { $updTimer.Stop() }
+})
+
+# Download yt-dlp + ffmpeg in a child process so the window stays responsive
+function Start-Setup($then) {
+    Show-Progress (T "prep") (T "prep_sub"); $ui.Prog.Value = 30
+    $ps = @"
+`$ErrorActionPreference='Stop'; `$ProgressPreference='SilentlyContinue'
+[Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12
+`$T='$Tools'
+if (-not (Test-Path "`$T\yt-dlp.exe")) { 'Downloading yt-dlp...'; Invoke-WebRequest 'https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp.exe' -OutFile "`$T\yt-dlp.exe" -UseBasicParsing }
+if (-not (Test-Path "`$T\ffmpeg.exe")) {
+  'Downloading ffmpeg...'; `$z="`$env:TEMP\lc-ffmpeg.zip"; `$e="`$env:TEMP\lc-ffmpeg"
+  Invoke-WebRequest 'https://github.com/yt-dlp/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-win64-gpl.zip' -OutFile `$z -UseBasicParsing
+  if (Test-Path `$e) { Remove-Item `$e -Recurse -Force }
+  Expand-Archive `$z -DestinationPath `$e -Force
+  Get-ChildItem `$e -Recurse -Include ffmpeg.exe,ffprobe.exe | Copy-Item -Destination `$T -Force
+  Remove-Item `$z,`$e -Recurse -Force
+}
+'Done.'
+"@
+    $enc = [Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($ps))
+    Start-Runner "powershell.exe" "-NoProfile -ExecutionPolicy Bypass -EncodedCommand $enc" "setup" $then
+}
+
+function Start-Download {
+    # @() keeps a single link as a list; otherwise $urls[0] would be its first letter
+    $urls = @(Get-Urls)
+    if ($urls.Count -eq 0) {
+        $ui.TxtUrls.Focus() | Out-Null
+        $ui.UrlHint.Text = T "url_need"; $ui.UrlHint.Foreground = $Red
+        return
+    }
+    # Playlist preview: download only the ticked videos
+    $filterIds = $null; $total = 0; $title = ""; $sel = @()
+    $loaded = $script:plItems.Count -gt 0 -and -not $script:plLoading
+    if ($loaded) {
+        $sel = @($script:plItems | Where-Object { $_.Selected })
+        if ($sel.Count -eq 0) { $ui.PlInfo.Text = T "pl_none_sel"; $ui.PlInfo.Foreground = $Red; return }
+    }
+    # Only the pasted song(s) of a list link wanted (or the list is still loading)?
+    # Then drop list= from the link: yt-dlp fetches just that video instead of paging the whole list.
+    $focusOnly = $script:plFocus.Count -gt 0 -and (
+        ($script:plLoading) -or
+        ($loaded -and -not @($sel | Where-Object { -not $script:plFocus.ContainsKey($_.Id) }).Count))
+    # A whole playlist still loading: wait for the list so the user sees (and can untick) what comes
+    if ($script:plLoading -and -not $focusOnly) { $ui.PlInfo.Text = T "pl_wait"; $ui.PlInfo.Foreground = $Amber; return }
+    if ($focusOnly) {
+        $urls = @($urls | ForEach-Object { if ((Test-ListUrl $_) -and $_ -match '[?&]v=[\w-]{11}') { ($_ -replace '([?&])(list|index|start_radio|pp)=[^&]*', '$1' -replace '&{2,}', '&' -replace '[?&]+$', '' -replace '\?&', '?') } else { $_ } })
+        $sel = @()
+    }
+    elseif ($loaded) {
+        $ui.ChkPl.IsChecked = $true
+        $total = $sel.Count
+        if ($sel.Count -lt $script:plItems.Count) {
+            $single = @($urls | Where-Object { -not (Test-ListUrl $_) } | ForEach-Object { if ($_ -match '(?:v=|youtu\.be/|shorts/)([\w-]{11})') { $Matches[1] } })
+            $filterIds = @($sel | ForEach-Object { $_.Id }) + $single
+        }
+        $title = $(if ($sel.Count -eq 1) { $sel[0].Title } else { $ui.PlTitle.Text })
+    }
+    Save-Cfg
+    # Snapshot everything into a job — later setting changes don't affect it
+    $job = New-Object QJob
+    $job.Args = Build-Args $urls
+    $job.Keep = $filterIds
+    $job.Folder = $ui.LblFolder.Text
+    $job.Total = $total
+    $job.Format = Get-FormatSummary
+    $job.Named = [bool]$title
+    $job.Title = $(if ($title) { $title } elseif ($urls.Count -gt 1) { T "queued" $urls.Count } else { $urls[0] -replace '^https?://(www\.)?', '' })
+    $job.Detail = $job.Format + $(if ($total -gt 1) { "  ·  " + (T "q_videos" $total) } else { "" })
+    # The ticked videos are known up front: list them as waiting
+    foreach ($it in $sel) {
+        $qf = New-Object QFile; $qf.Id = $it.Id; $qf.Title = $it.Title; $qf.Num = $it.Num; $qf.Info = $it.Duration
+        $job.Files.Add($qf)
+    }
+    $script:queue.Add($job)
+    # Ready for the next link right away
+    $ui.TxtUrls.Clear(); Clear-Playlist
+    Update-QueueUi
+    Start-NextJob
+}
+
+# ---------- Events ----------
+$ui.TxtUrls.Add_TextChanged({
+    $ui.UrlHint.Visibility = $(if ($ui.TxtUrls.Text.Length -gt 0) { "Collapsed" } else { "Visible" })
+    $ui.UrlHint.Text = T "url_hint"; $ui.UrlHint.Foreground = $Gray
+    # A YouTube Music link almost always means "I want the song" — switch to audio
+    if ($ui.TxtUrls.Text -match 'music\.youtube\.com' -and -not $script:musicSwitched) {
+        $ui.RbAudio.IsChecked = $true; $script:musicSwitched = $true
+    }
+    if ($ui.TxtUrls.Text -notmatch 'music\.youtube\.com') { $script:musicSwitched = $false }
+    $plDebounce.Stop(); $plDebounce.Start()   # (re)load the playlist preview once typing settles
+})
+$ui.BtnPaste.Add_Click({
+    $t = [Windows.Clipboard]::GetText().Trim()
+    if ($t) { if ($ui.TxtUrls.Text.Trim()) { $ui.TxtUrls.AppendText("`r`n" + $t) } else { $ui.TxtUrls.Text = $t } }
+})
+$ui.BtnClear.Add_Click({ $ui.TxtUrls.Clear(); Clear-Playlist })
+
+# ---------- Links from drag and drop and from the clipboard ----------
+$LinkRx = 'https?://(?:www\.|m\.|music\.)?(?:youtube\.com|youtu\.be)/[^\s"<>]+'
+function Add-Links([string]$text) {
+    $links = @([regex]::Matches([string]$text, $LinkRx) | ForEach-Object { $_.Value } | Select-Object -Unique)
+    if (-not $links.Count) { return $false }
+    $have = $ui.TxtUrls.Text
+    $new = @($links | Where-Object { -not $have.Contains($_) })
+    if ($new.Count) {
+        $add = $new -join "`r`n"
+        if ($have.Trim()) { $ui.TxtUrls.AppendText("`r`n" + $add) } else { $ui.TxtUrls.Text = $add }
+    }
+    Set-Tab "Dl"
+    $true
+}
+function Get-DropText($data) {
+    foreach ($fmt in "UniformResourceLocatorW", "UnicodeText", "Text") {
+        if ($data.GetDataPresent($fmt)) {
+            $v = $data.GetData($fmt)
+            if ($v -is [IO.MemoryStream]) { $v = [Text.Encoding]::Unicode.GetString($v.ToArray()).TrimEnd([char]0) }
+            if ($v) { return [string]$v }
+        }
+    }
+    ""
+}
+$win.AllowDrop = $true
+$win.Add_PreviewDragOver({
+    param($s, $e)
+    $e.Effects = $(if ((Get-DropText $e.Data) -match $LinkRx) { "Copy" } else { "None" })
+    $e.Handled = $true
+})
+$win.Add_PreviewDrop({ param($s, $e) if (Add-Links (Get-DropText $e.Data)) { $e.Handled = $true } })
+
+# A link copied while the app was in the background is filled in when you come back (only into an empty box)
+$script:lastClip = ""
+$win.Add_Activated({
+    try { $c = [Windows.Clipboard]::GetText().Trim() } catch { return }
+    if ($c -and $c -ne $script:lastClip -and $c -match "^$LinkRx$" -and -not $ui.TxtUrls.Text.Trim() -and -not $ui.PageSet.IsVisible) {
+        $ui.TxtUrls.Text = $c
+    }
+    $script:lastClip = $c
+})
+
+# ---------- Taskbar progress and Windows notifications ----------
+$win.TaskbarItemInfo = New-Object Windows.Shell.TaskbarItemInfo
+$ui.Prog.Add_ValueChanged({ $win.TaskbarItemInfo.ProgressValue = $ui.Prog.Value / 100 })
+function Show-Notice([string]$title, [string]$text) {
+    try {
+        if (-not $script:notice) {
+            $script:notice = New-Object System.Windows.Forms.NotifyIcon
+            $script:notice.Icon = New-Object System.Drawing.Icon (Join-Path $Root "logo.ico")
+            $script:notice.Text = "YT Downloader 2027"
+            $script:notice.Add_BalloonTipClicked({ $win.Activate() })
+        }
+        $script:notice.Visible = $true
+        $script:notice.ShowBalloonTip(6000, $title, $text, "Info")
+    } catch {}
+}
+
+# ---------- New app version on GitHub ----------
+# Asked once at start, in the background; the pill in the title bar opens the release page
+$script:relTask = $null
+if ($RepoSlug -notmatch '@') {
+    try {
+        $wc = New-Object Net.WebClient
+        $wc.Headers.Add("User-Agent", "YT-Downloader-2027")
+        $script:relTask = $wc.DownloadStringTaskAsync("https://api.github.com/repos/$RepoSlug/releases/latest")
+    } catch {}
+}
+$relTimer = New-Object Windows.Threading.DispatcherTimer
+$relTimer.Interval = [TimeSpan]::FromMilliseconds(700)
+$relTimer.Add_Tick({
+    if (-not $script:relTask -or -not $script:relTask.IsCompleted) { if (-not $script:relTask) { $relTimer.Stop() }; return }
+    $relTimer.Stop()
+    if ($script:relTask.Status -ne "RanToCompletion") { return }
+    try {
+        $r = $script:relTask.Result | ConvertFrom-Json
+        $latest = ([string]$r.tag_name).TrimStart("v")
+        if ([version]$latest -gt [version]$AppVersion) {
+            $script:relUrl = [string]$r.html_url
+            $ui.AppUpdText.Text = T "app_new" $latest
+            $ui.BtnAppUpd.Visibility = "Visible"
+        }
+    } catch {}
+})
+$relTimer.Start()
+$ui.BtnAppUpd.Add_Click({ if ($script:relUrl) { Start-Process $script:relUrl } })
+$ui.BtnBrowse.Add_Click({
+    $d = New-Object System.Windows.Forms.FolderBrowserDialog
+    $d.SelectedPath = $ui.LblFolder.Text; $d.Description = T "pick_folder"
+    if ($d.ShowDialog() -eq "OK") { $ui.LblFolder.Text = $d.SelectedPath; Save-Cfg }
+})
+$ui.BtnOpen.Add_Click({ New-Item -ItemType Directory -Force $ui.LblFolder.Text | Out-Null; Start-Process explorer.exe $ui.LblFolder.Text })
+$ui.BtnCheck.Add_Click({ Start-AccountCheck })
+$ui.TglLog.Add_Click({
+    $open = $ui.TxtLog.Visibility -ne "Visible"
+    $ui.TxtLog.Visibility = $(if ($open) { "Visible" } else { "Collapsed" })
+    $ui.LogToggleText.Text = $(if ($open) { T "hide_log" } else { T "show_log" })
+})
+$ui.BtnGo.Add_Click({ if (-not (Test-Path $YtDlp) -or -not (Test-Path $FFmpeg)) { Start-Setup { Start-Download } } else { Start-Download } })
+$ui.BtnStop.Add_Click({ if ($script:runner) { $script:stopped = $true; $script:runner.Kill() } })
+$ui.BtnResume.Add_Click({
+    foreach ($j in $script:queue) { if ($j.State -eq "stopped") { $j.State = "waiting"; $j.Detail = $j.Format } }
+    $script:stopped = $false; Start-NextJob
+})
+$ui.BtnClearDone.Add_Click({
+    foreach ($j in @($script:queue | Where-Object { $_.State -in @("done", "failed") })) { [void]$script:queue.Remove($j) }
+    Update-QueueUi
+})
+$ui.BtnUpdate.Add_Click({
+    if (-not (Test-Path $YtDlp)) { Start-Setup $null; return }
+    $ui.TxtLog.Clear(); Show-Progress (T "upd_run") (T "upd_sub"); $ui.Prog.Value = 50
+    Start-Runner $YtDlp "-U" "update" $null
+})
+$ui.BtnMin.Add_Click({ $win.WindowState = "Minimized" })
+$ui.BtnClose.Add_Click({ $win.Close() })
+# Maximize = fill the work area exactly (taskbar stays visible, nothing spills off-screen)
+$script:isMax = $false; $script:restore = $null
+function Switch-Maximize {
+    $wa = [Windows.SystemParameters]::WorkArea
+    if ($script:isMax) {
+        $r = $script:restore
+        $win.Left = $r.X; $win.Top = $r.Y; $win.Width = $r.Width; $win.Height = $r.Height
+        $script:isMax = $false; $ui.MaxIcon.Text = [string][char]0xE922
+    } else {
+        $script:restore = New-Object Windows.Rect $win.Left, $win.Top, $win.Width, $win.Height
+        $win.MaxWidth = $wa.Width; $win.MaxHeight = $wa.Height
+        $win.Left = $wa.Left; $win.Top = $wa.Top; $win.Width = $wa.Width; $win.Height = $wa.Height
+        $script:isMax = $true; $ui.MaxIcon.Text = [string][char]0xE923
+    }
+}
+$ui.BtnMax.Add_Click({ Switch-Maximize })
+# Double-clicking the title bar (or Win+Up) asks Windows to maximize — do our own version instead
+$win.Add_StateChanged({
+    if ($win.WindowState -eq "Maximized") { $win.WindowState = "Normal"; if (-not $script:isMax) { Switch-Maximize } }
+})
+$win.Add_KeyDown({ param($s, $e) if ($e.Key -eq "Escape" -and -not $ui.TabDl.IsChecked) { Set-Tab "Dl"; return }; if ($e.Key -eq "Return" -and [Windows.Input.Keyboard]::Modifiers -eq "Control") { $ui.BtnGo.RaiseEvent((New-Object Windows.RoutedEventArgs ([Windows.Controls.Button]::ClickEvent))) } })
+
+function Save-Cfg {
+    [ordered]@{
+        Lang = $script:lang; Folder = $ui.LblFolder.Text; Mode = $(if ($ui.RbAudio.IsChecked) { "audio" } else { "video" })
+        VideoFmt = Get-Chip $ui.PnlVFmt; VideoQ = Get-Chip $ui.PnlVQ; AudioFmt = Get-Chip $ui.PnlAFmt; AudioQ = Get-Chip $ui.PnlAQ
+        Cookies = Get-Chip $ui.PnlCook; CookieFile = $script:cookieFile; Protection = Get-Chip $ui.PnlProt
+        MaxDl = Get-Chip $ui.PnlMax; Limit = Get-Chip $ui.PnlLimit
+        Playlist = [bool]$ui.ChkPl.IsChecked; Archive = [bool]$ui.ChkArch.IsChecked
+        Thumb = [bool]$ui.ChkThumb.IsChecked; Subs = [bool]$ui.ChkSubs.IsChecked
+        NameTpl = $ui.TxtNameTpl.Text; NameFolder = [bool]$ui.ChkNameFolder.IsChecked; NameDup = Get-Chip $ui.PnlNameDup; FolderTpl = $ui.TxtFolderTpl.Text; Sb = Get-Chip $ui.PnlSb
+    } | ConvertTo-Json | Set-Content $Settings -Encoding UTF8
+}
+$win.Add_Closing({
+    Save-Cfg
+    if ($script:runner) { $script:runner.Kill() }
+    if ($script:accRunner) { $script:accRunner.Kill() }
+    if ($script:updRunner) { $script:updRunner.Kill() }
+    if ($script:plRunner) { $script:plRunner.Kill() }
+})
+
+$win.Add_ContentRendered({
+    Apply-Lang
+    # If a YouTube link is on the clipboard, drop it in right away
+    try { $c = [Windows.Clipboard]::GetText().Trim(); if ($c -match '^https?://(www\.|m\.|music\.)?(youtube\.com|youtu\.be)/') { $ui.TxtUrls.Text = $c } } catch {}
+    if (-not (Test-Path $YtDlp) -or -not (Test-Path $FFmpeg)) { Start-Setup $null }
+    else {
+        Start-SilentUpdate   # quiet self-update on every start (own process, never blocks downloads)
+        Start-AccountCheck
+    }
+})
+
+Switch-Maximize   # open maximized by default (the 16:9 size is kept for "restore")
+[void]$win.ShowDialog()

@@ -1,0 +1,110 @@
+<p align="center"><img src="logo.png" width="96" alt="YT Downloader 2027 logo"></p>
+
+<h1 align="center">YT Downloader 2027</h1>
+
+<p align="center">A clean, friendly Windows app for downloading videos and music from YouTube and YouTube Music.<br>
+Built on <a href="https://github.com/yt-dlp/yt-dlp">yt-dlp</a>. Free and open source (MIT).</p>
+
+<p align="center"><a href="https://github.com/R4Z0N/yt-downloader-2027/releases/latest"><b>Download the installer</b></a></p>
+
+![Download page](docs/download.png)
+
+## Features
+
+- **Video or audio**: MP4, MKV and WebM video up to 4K, or MP3, M4A, Opus, FLAC and WAV audio, with quality presets.
+- **Playlists, albums, mixes and channels**: paste the link, then tick exactly the songs you want.
+- **Queue**: keep adding links while something is downloading; progress also shows on the taskbar button.
+- **Downloaded library**: search your downloads (accents are ignored), play them, open their folder or delete them.
+- **File names your way**: one pattern such as `{artist} - {title}` or `{index} - {title}`, with a live preview. When a name is already taken, add a number, add the video ID, or skip the download.
+- **Playlist folders**: optionally put each playlist in its own folder, named by playlist, channel or date.
+- **Cover and info**: thumbnail, title, artist and chapters are written into the file; optional subtitles.
+- **Skip already downloaded**: a download history means nothing is fetched twice.
+- **SponsorBlock**: optionally cut sponsor segments, or everything that is not music.
+- **Protection from blocks**: request pacing presets keep you well under YouTube's rate limits.
+- **Optional sign-in**: use your browser's YouTube session or a `cookies.txt` file for age-restricted or members-only content. Guest mode is the default.
+- **Drag and drop** links onto the window, or copy a link and it is filled in for you.
+- **English and Serbian** interface.
+- **Updates**: yt-dlp updates with one click; the app tells you when a new version is out.
+
+![Settings](docs/settings.png)
+
+## Install
+
+1. Download `YTDownloader2027-Setup.exe` from the [latest release](https://github.com/R4Z0N/yt-downloader-2027/releases/latest).
+2. Run it and choose **Everyone on this PC** (installs to `C:\Program Files`, asks for administrator permission) or **Just for me** (installs to your user folder, no administrator needed).
+
+On first start the app downloads yt-dlp and FFmpeg from their official GitHub releases.
+
+The installer is not code-signed, so Windows SmartScreen may warn you the first time: click **More info**, then **Run anyway**.
+
+<img src="docs/setup.png" width="560" alt="Setup">
+
+### Uninstall
+
+Use **Settings > Apps > YT Downloader 2027 > Uninstall**. Your downloaded music and videos are never deleted. You can choose to also delete your settings and download history.
+
+### Silent install
+
+```
+YTDownloader2027-Setup.exe /quiet
+"C:\Program Files\YT Downloader 2027\uninstall.exe" /uninstall /quiet
+```
+
+## Where things are kept
+
+| What | Where |
+| --- | --- |
+| Program | `C:\Program Files\YT Downloader 2027` or `%LOCALAPPDATA%\Programs\YT Downloader 2027` |
+| Settings, download history, yt-dlp and FFmpeg | `%LOCALAPPDATA%\YT Downloader 2027` |
+| Your downloads | `Downloads\YT Downloader 2027` by default (change it in Settings) |
+
+**Portable mode**: put an empty file named `portable` next to `YTDownloader.ps1` and everything is kept in that folder instead.
+
+## Run from source
+
+Requirements: Windows 10 or 11 with Windows PowerShell 5.1 (built in). Nothing else to install.
+
+```
+git clone https://github.com/R4Z0N/yt-downloader-2027.git
+cd yt-downloader-2027
+powershell -NoProfile -STA -ExecutionPolicy Bypass -File YTDownloader.ps1
+```
+
+Or double-click `YT Downloader 2027.bat`.
+
+## Build the installer
+
+```
+powershell -NoProfile -ExecutionPolicy Bypass -File installer\build.ps1
+```
+
+This compiles `dist\YTDownloader2027-Setup.exe` with the C# compiler that ships with Windows (.NET Framework 4.x). No SDK is needed. The version comes from the `VERSION` file.
+
+| File | What it is |
+| --- | --- |
+| `YTDownloader.ps1` | The app (PowerShell + WPF) |
+| `account-check.ps1` | Checks which YouTube account yt-dlp will use |
+| `rename-dup.ps1` | Gives a file a free name such as `Name (2)` after a download |
+| `installer\Setup.cs` | The setup and uninstall wizard |
+| `installer\Launcher.cs` | `YT Downloader 2027.exe`, starts the app without a console window |
+| `installer\install.ps1`, `uninstall.ps1` | The install and uninstall steps the wizard runs |
+
+## Privacy
+
+YT Downloader 2027 has no accounts, ads, analytics or telemetry. It only connects to:
+
+- YouTube, through yt-dlp, to download what you ask for;
+- GitHub, to download and update yt-dlp and FFmpeg and to check for a new version of this app;
+- sponsor.ajay.app, only when SponsorBlock is turned on.
+
+If you choose to sign in, your browser cookies or `cookies.txt` are read by yt-dlp on your computer and are never sent anywhere else.
+
+## Legal
+
+YT Downloader 2027 is an independent project. It is not affiliated with, endorsed by or sponsored by YouTube or Google LLC. YouTube and YouTube Music are trademarks of Google LLC.
+
+Only download content that you own, that is in the public domain or under a license that allows it, or that you have the rights holder's permission to download. You are responsible for following the laws of your country and YouTube's Terms of Service.
+
+## License
+
+[MIT](LICENSE). See [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) for SponsorBlock data and the tools the app downloads.

@@ -1,0 +1,19 @@
+# Personal data written by the app (portable mode keeps it next to the script)
+settings.json
+downloaded-archive.txt
+downloaded-files.tsv
+*cookies*.txt
+portable
+
+# Tools the app downloads on first start
+tools/
+
+# Build output
+dist/
+installer/stage/
+installer/payload.zip
+installer/AssemblyInfo.generated.cs
+
+# Editor
+*.code-workspace
+.vscode/
