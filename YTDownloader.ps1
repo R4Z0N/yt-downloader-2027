@@ -43,7 +43,7 @@ en = @{
     h_what = "WHAT TO DOWNLOAD"; video = "Video"; audio = "Audio only"; format = "Format"; quality = "Quality"; best = "Best"
     h_save = "SAVE TO"; change = "Change"; open_tip = "Open folder"; pick_folder = "Where should downloads be saved?"
     h_account = "ACCOUNT"; check = "Check"; checking = "Checking…"; source = "Sign-in source"
-    guest = "Guest (no sign-in)"; file = "cookies.txt file…"
+    guest = "Guest (no sign-in)"; src_app = "Sign-in window"; file = "cookies.txt file…"
     acc_guest = "Not signed in — guest"; acc_guest_sub = "Public videos work fine. Limit ≈ 300 videos/hour."
     acc_signed = "Signed in"; acc_unknown = "Not checked yet"; acc_unknown_sub = "Click Check to see which account is used."
     acc_warn = "Using an account raises the limit to ≈ 2000 videos/hour, but YouTube can ban the account itself. Use a secondary account."
@@ -57,6 +57,7 @@ en = @{
     err_network = "Couldn't reach YouTube to check the account."
     err_other = "Unexpected error: {0}"
     hint_guest = "Recommended for everyday use. No account involved, nothing to ban but your IP's guest session."
+    hint_app = "Signed in with the app's own sign-in window (Sign in above). Sign out forgets it."
     hint_firefox = "Works best. Sign in to YouTube in Firefox first."
     hint_chrome = "Chrome locks and encrypts its cookies on Windows — use the quick 3-step import above."
     hint_edge = "Edge encrypts its cookies on Windows — use the quick 3-step import above."
@@ -132,7 +133,7 @@ sr = @{
     h_what = "ŠTA PREUZIMAM"; video = "Video"; audio = "Samo audio"; format = "Format"; quality = "Kvalitet"; best = "Najbolji"
     h_save = "SAČUVAJ U"; change = "Promijeni"; open_tip = "Otvori folder"; pick_folder = "Gdje da čuvam preuzete fajlove?"
     h_account = "NALOG"; check = "Provjeri"; checking = "Provjeravam…"; source = "Izvor prijave"
-    guest = "Gost (bez prijave)"; file = "cookies.txt fajl…"
+    guest = "Gost (bez prijave)"; src_app = "Prozor za prijavu"; file = "cookies.txt fajl…"
     acc_guest = "Nisi prijavljen — gost"; acc_guest_sub = "Javni videi rade bez problema. Limit ≈ 300 videa/sat."
     acc_signed = "Prijavljen"; acc_unknown = "Još nije provjereno"; acc_unknown_sub = "Klikni Provjeri da vidiš koji se nalog koristi."
     acc_warn = "Sa nalogom je limit ≈ 2000 videa/sat, ali YouTube može banovati sam nalog. Koristi sporedni nalog."
@@ -146,6 +147,7 @@ sr = @{
     err_network = "Ne mogu dobiti YouTube da provjerim nalog."
     err_other = "Neočekivana greška: {0}"
     hint_guest = "Preporučeno za svakodnevno. Bez naloga — nema šta da se banuje osim gost sesije tvoje IP adrese."
+    hint_app = "Prijavljen preko prozora za prijavu u programu (Prijavi se iznad). Odjavi se briše prijavu."
     hint_firefox = "Radi najbolje. Prvo se prijavi na YouTube u Firefoxu."
     hint_chrome = "Chrome na Windowsu zaključava i šifruje kolačiće — koristi brzi uvoz u 3 koraka iznad."
     hint_edge = "Edge na Windowsu šifruje kolačiće — koristi brzi uvoz u 3 koraka iznad."
@@ -1646,6 +1648,7 @@ $accTimer.Interval = [TimeSpan]::FromMilliseconds(200)
 function Get-SourceLabel {
     $c = Get-Chip $ui.PnlCook
     if ($c -eq "file") { return "cookies.txt" }
+    if ($c -eq "app") { return T "src_app" }
     return (Get-Culture).TextInfo.ToTitleCase($c)
 }
 
@@ -1694,7 +1697,7 @@ function Render-Account {
     $ui.TabSetDot.Visibility = $(if ($a.State -eq "error" -or $showImport) { "Visible" } else { "Collapsed" })
     # Sign-in window: "Sign in again" once an account works; Sign out when the app holds the sign-in itself
     $ui.BtnSignInText.Text = T $(if ($a.State -eq "account") { "si_again" } else { "si_btn" })
-    $own = $CookieStore -and $c -eq "file" -and $script:cookieFile -eq $CookieStore -and (Test-Path -LiteralPath $CookieStore)
+    $own = $CookieStore -and $c -eq "app" -and (Test-Path -LiteralPath $CookieStore)
     $ui.BtnSignOut.Visibility = $(if ($own) { "Visible" } else { "Collapsed" })
     if ($own) { $ui.SignInRow.Visibility = "Visible" }
     Update-Protection
@@ -1707,7 +1710,7 @@ function Start-AccountCheck {
     if ($script:accRunner -and $script:accRunner.Running) { $script:accRunner.Kill() }
     $script:acc = @{ State = "checking" }; Render-Account
     $a = "-NoProfile -ExecutionPolicy Bypass -File `"$AccScript`" -YtDlp `"$YtDlp`" "
-    $a += $(if ($c -eq "file") { "-CookieFile `"$($script:cookieFile)`"" } else { "-Browser $c" })
+    $a += $(if ($c -eq "app") { "-CookieFile `"$CookieStore`"" } elseif ($c -eq "file") { "-CookieFile `"$($script:cookieFile)`"" } else { "-Browser $c" })
     $script:accRunner = New-Object ProcRunner
     $script:accRunner.Start("powershell.exe", $a)
     $accTimer.Start()
@@ -1766,7 +1769,7 @@ foreach ($k in $NamePresetOrder) {
         $ui.TxtNameTpl.Text = [string]$s.Tag; $ui.TxtNameTpl.CaretIndex = $ui.TxtNameTpl.Text.Length; [void]$ui.TxtNameTpl.Focus()
     }))
 }
-Add-Chips $ui.PnlCook  @("|@guest", "firefox|Firefox", "chrome|Chrome", "edge|Edge", "brave|Brave", "file|@file") $cfg.Cookies $null
+Add-Chips $ui.PnlCook  @("|@guest", "app|@src_app", "firefox|Firefox", "chrome|Chrome", "edge|Edge", "brave|Brave", "file|@file") $cfg.Cookies $null
 
 # Grey out browsers that aren't installed
 $BrowserDirs = @{
@@ -1792,6 +1795,11 @@ $BrowserExe = @{
 }
 $ExtensionUrl = "https://chromewebstore.google.com/detail/get-cookiestxt-locally/cclelndahbckbenkjhflpdbgdldlbecc"
 $CookieStore = Join-Path $DataDir "cookies-youtube.txt"
+# Versions 1.1 to 1.3 saved the sign-in window's cookies as a "cookies.txt file" source: show them as the sign-in window
+if ((Get-Chip $ui.PnlCook) -eq "file" -and $script:cookieFile -eq $CookieStore -and (Test-Path -LiteralPath $CookieStore) -and
+    ((Get-Content -LiteralPath $CookieStore -TotalCount 2) -join "`n") -match "from its sign-in window") {
+    Set-Chip $ui.PnlCook "app"; $script:cookieFile = ""
+}
 try { $Downloads = (New-Object -ComObject Shell.Application).NameSpace('shell:Downloads').Self.Path } catch { $Downloads = $null }
 if (-not $Downloads -or -not (Test-Path $Downloads)) { $Downloads = Join-Path $env:USERPROFILE "Downloads" }
 
@@ -1923,7 +1931,11 @@ function Start-SignIn {
 
 $siTimer.Add_Tick({
     $s = $script:si; if (-not $s) { $siTimer.Stop(); return }
-    if ($s.Proc.HasExited) { Stop-SignIn; Set-SignInStatus (T "si_closed") $Amber; return }
+    if ($s.Proc.HasExited) {
+        Stop-SignIn; Set-SignInStatus (T "si_closed") $Amber
+        if ((Get-Chip $ui.PnlCook) -eq "app" -and -not (Test-Path -LiteralPath $CookieStore)) { Set-Chip $ui.PnlCook ""; Update-CookieHint; Save-Cfg; Start-AccountCheck }
+        return
+    }
     if (((Get-Date) - $s.Since).TotalMinutes -gt 15) { Close-SignInWindow; Stop-SignIn; Set-SignInStatus (T "si_timeout") $Amber; return }
     try { $r = Invoke-DevTools "Storage.getCookies" } catch { return }   # the browser may still be starting
     $yt = @($r.result.cookies | Where-Object { [string]$_.domain -match '(^|\.)youtube\.com$' })
@@ -1933,7 +1945,7 @@ $siTimer.Add_Tick({
     try {
         Save-SignInCookies $yt
         Close-SignInWindow; Stop-SignIn
-        $script:cookieFile = $CookieStore; Set-Chip $ui.PnlCook "file"
+        Set-Chip $ui.PnlCook "app"
         Set-SignInStatus (T "si_done") $Green
         Update-CookieHint; Save-Cfg; Start-AccountCheck
     }
@@ -1946,7 +1958,8 @@ $ui.BtnSignOut.Add_Click({
     # forget the saved cookies and the sign-in window's profile (its Google session)
     Remove-Item -LiteralPath $CookieStore -Force -ErrorAction SilentlyContinue
     Remove-Item -LiteralPath $SignInProfile -Recurse -Force -ErrorAction SilentlyContinue
-    $script:cookieFile = ""; Set-Chip $ui.PnlCook ""
+    if ($script:cookieFile -eq $CookieStore) { $script:cookieFile = "" }
+    Set-Chip $ui.PnlCook ""
     Set-SignInStatus (T "si_signed_out") $null
     Update-CookieHint; Save-Cfg; Start-AccountCheck
 })
@@ -2068,6 +2081,7 @@ $ui.BtnImpManual.Add_Click({
 foreach ($rb in $ui.PnlCook.Children) {
     $rb.Add_Click({
         param($s)
+        if ($s.Tag -eq "app" -and -not (Test-Path -LiteralPath $CookieStore)) { Update-CookieHint; Start-SignIn; return }
         if ($s.Tag -eq "file") {
             $d = New-Object Microsoft.Win32.OpenFileDialog
             $d.Title = T "pick_cookies"; $d.Filter = "cookies.txt|*.txt|*.*|*.*"
@@ -2233,6 +2247,7 @@ function Get-CookieArgs {
     $ck = Get-Chip $ui.PnlCook
     # Sign-in known to be unreadable (locked/encrypted browser): fall back to guest instead of failing
     if ($script:acc.State -eq "error" -or $script:noCookies) { return "" }
+    if ($ck -eq "app") { return $(if (Test-Path -LiteralPath $CookieStore) { "--cookies " + (Q $CookieStore) } else { "" }) }
     if ($ck -eq "file" -and $script:cookieFile) { return "--cookies " + (Q $script:cookieFile) }
     if ($ck -and $ck -ne "file") { return "--cookies-from-browser $ck" }
     return ""
