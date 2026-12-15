@@ -38,6 +38,44 @@ function Stop-AppIn($folder) {
         ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
 }
 
+# Puts the app's id (System.AppUserModel.ID) on a shortcut. The app sets the same id on itself, so Windows shows its
+# notifications as "YT Downloader 2027" with its icon and groups its taskbar button with the shortcut.
+function Set-ShortcutAppId([string]$lnk, [string]$id) {
+    try {
+        if (-not ("ShortcutAppId" -as [type])) {
+            Add-Type -TypeDefinition @"
+using System;
+using System.Runtime.InteropServices;
+public static class ShortcutAppId {
+    [ComImport, Guid("886D8EEB-8CF2-4446-8D02-CDBA1DBDCF99"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
+    interface IPropertyStore {
+        int GetCount(out uint count);
+        int GetAt(uint index, out PropKey key);
+        int GetValue(ref PropKey key, IntPtr value);
+        int SetValue(ref PropKey key, ref PropVariant value);
+        int Commit();
+    }
+    [StructLayout(LayoutKind.Sequential, Pack = 4)]
+    struct PropKey { public Guid Fmtid; public uint Pid; }
+    [StructLayout(LayoutKind.Explicit)]
+    struct PropVariant { [FieldOffset(0)] public ushort Vt; [FieldOffset(8)] public IntPtr Ptr; }
+    [DllImport("shell32.dll", CharSet = CharSet.Unicode, PreserveSig = false)]
+    static extern void SHGetPropertyStoreFromParsingName(string path, IntPtr bind, int flags, ref Guid iid, [MarshalAs(UnmanagedType.Interface)] out IPropertyStore store);
+    public static void Set(string lnk, string id) {
+        Guid iid = typeof(IPropertyStore).GUID;
+        IPropertyStore store;
+        SHGetPropertyStoreFromParsingName(lnk, IntPtr.Zero, 2, ref iid, out store);   // 2 = GPS_READWRITE
+        PropKey key = new PropKey { Fmtid = new Guid("9F4C2855-9F79-4B39-A8D0-E1D42DE1D5F3"), Pid = 5 };   // PKEY_AppUserModel_ID
+        PropVariant value = new PropVariant { Vt = 31, Ptr = Marshal.StringToCoTaskMemUni(id) };            // VT_LPWSTR
+        try { Marshal.ThrowExceptionForHR(store.SetValue(ref key, ref value)); Marshal.ThrowExceptionForHR(store.Commit()); }
+        finally { Marshal.FreeCoTaskMem(value.Ptr); Marshal.ReleaseComObject(store); }
+    }
+}
+"@
+        }
+        [ShortcutAppId]::Set($lnk, $id)
+    } catch {}   # only cosmetic: the shortcut works without it
+}
 try {
     Write-Step 5 "Preparing"
     # Never cut off a running download unless the user agreed to it
@@ -69,6 +107,7 @@ try {
         $l.TargetPath = $Exe; $l.WorkingDirectory = $Dst
         $l.IconLocation = "$Exe,0"; $l.Description = "Download videos and music from YouTube and YouTube Music"
         $l.Save()
+        Set-ShortcutAppId $lnkPath "YTDownloader2027"
     }
 
     Write-Step 80 "Adding $App to Settings > Apps"

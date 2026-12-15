@@ -31,6 +31,15 @@ $DupScript = Join-Path $Root "rename-dup.ps1"
 # App version comes from the VERSION file shipped next to the script; releases are looked up on GitHub
 $AppVersion = $(try { (Get-Content (Join-Path $Root "VERSION") -TotalCount 1).Trim() } catch { "0.0.0" })
 $RepoSlug   = "R4Z0N/yt-downloader-2027"
+# An installed copy runs under its own app id, which its Start menu and desktop shortcuts also carry, so Windows
+# shows notifications and the taskbar button as "YT Downloader 2027" with its icon instead of "Windows PowerShell".
+# A portable or source copy has no such shortcut and keeps the default.
+if (Test-Path (Join-Path $Root "uninstall.exe")) {
+    try {
+        Add-Type -Namespace YTD -Name AppId -MemberDefinition '[DllImport("shell32.dll", CharSet = CharSet.Unicode)] public static extern int SetCurrentProcessExplicitAppUserModelID(string id);'
+        [void][YTD.AppId]::SetCurrentProcessExplicitAppUserModelID("YTDownloader2027")
+    } catch {}
+}
 $Settings  = Join-Path $DataDir "settings.json"
 
 # ---------- Translations ----------
@@ -75,7 +84,7 @@ en = @{
     pl_loading = "Loading list…"; pl_info = "{0} videos · {1} selected"; pl_all = "All"; pl_none = "None"
     pl_many = "{0} playlists"; pl_fail = "Couldn't load this list"; pl_wait = "The list is still loading. Wait a moment, then choose what to download."; pl_none_sel = "Tick at least one video in the list."
     h_name = "FILE NAME"; n_pattern = "Name"; n_auto = "Automatic"; n_at = "Artist - Title"; n_t = "Title"; n_ta = "Title - Artist"; n_ct = "Channel - Title"; n_custom = "Custom"
-    n_fields = "Add a field where the cursor is"; n_presets = "Ready-made patterns"; n_dat = "Date Title"; n_ti = "No. - Title"; o_sb = "SponsorBlock"; o_sb_d = "Cuts parts that viewers marked on sponsor.ajay.app. Ads: sponsors and self-promotion. Music only: also intros, outros and talking in music videos."; sb_off = "Off"; sb_ads = "Ads"; sb_music = "Music only"; notice_done = "Downloads finished"; app_new = "Version {0} is out"; n_folder_name = "Folder name"; fk_playlist = "{playlist} Playlist name"; fk_channel = "{channel} Channel"; fk_today = "{today} Download date"; n_dup = "If another file already has this name"; dup_num = "Add a number: Name (2)"; dup_id = "Add the ID: Name [ID]"; dup_skip = "Skip it"; n_pv_dup = "If that name is already taken"; dup_skipped = "not downloaded, skipped"; n_folder = "Each playlist in its own folder"; si_title = "Sign in to YouTube"; si_desc = "Opens a Google sign-in window. Once you're signed in it closes by itself and downloads use that account."; si_btn = "Sign in"; si_again = "Sign in again"; si_wait = "Sign in in the window that opened. It closes by itself when you're done."; si_done = "Signed in. The sign-in window has been closed."; si_closed = "The sign-in window was closed before you signed in."; si_timeout = "Sign-in took too long, so the window was closed. Try again."; si_nobrowser = "The sign-in window needs Microsoft Edge or Google Chrome."; si_fail = "Couldn't read the sign-in: {0}"; si_out = "Sign out"; si_signed_out = "Signed out. The app now downloads as a guest."; app_upd_tip = "Download and install the new version. The app restarts by itself."; app_upd_dl = "Downloading update… {0}%"; app_upd_inst = "Installing update…"; app_upd_busy = "Update when the downloads finish"; app_upd_fail = "Update failed, opening the download page"; conv_wait = "Downloaded, waiting to convert"; conv_left = "Converting the last files… {0} left"; conv_fail = "Conversion failed"; lib_all = "All"; lib_del_pl = "Delete playlist"; del_pl_title = "Delete the whole playlist?"; del_pl_text = "All its files go to the Recycle Bin and are taken out of the download history, so if you add the playlist again it downloads from the start."; lib_del_busy = "Wait until the downloads finish."; hist_sync = "Download history: {0} deleted file(s) will download again"
+    n_fields = "Add a field where the cursor is"; n_presets = "Ready-made patterns"; n_dat = "Date Title"; n_ti = "No. - Title"; o_sb = "SponsorBlock"; o_sb_d = "Cuts parts that viewers marked on sponsor.ajay.app. Ads: sponsors and self-promotion. Music only: also intros, outros and talking in music videos."; sb_off = "Off"; sb_ads = "Ads"; sb_music = "Music only"; notice_done = "Downloads finished"; notice_body = "{0} file(s) saved to {1}"; notice_fail = "{0} failed"; app_new = "Version {0} is out"; n_folder_name = "Folder name"; fk_playlist = "{playlist} Playlist name"; fk_channel = "{channel} Channel"; fk_today = "{today} Download date"; n_dup = "If another file already has this name"; dup_num = "Add a number: Name (2)"; dup_id = "Add the ID: Name [ID]"; dup_skip = "Skip it"; n_pv_dup = "If that name is already taken"; dup_skipped = "not downloaded, skipped"; n_folder = "Each playlist in its own folder"; si_title = "Sign in to YouTube"; si_desc = "Opens a Google sign-in window. Once you're signed in it closes by itself and downloads use that account."; si_btn = "Sign in"; si_again = "Sign in again"; si_wait = "Sign in in the window that opened. It closes by itself when you're done."; si_done = "Signed in. The sign-in window has been closed."; si_closed = "The sign-in window was closed before you signed in."; si_timeout = "Sign-in took too long, so the window was closed. Try again."; si_nobrowser = "The sign-in window needs Microsoft Edge or Google Chrome."; si_fail = "Couldn't read the sign-in: {0}"; si_out = "Sign out"; si_signed_out = "Signed out. The app now downloads as a guest."; app_upd_tip = "Download and install the new version. The app restarts by itself."; app_upd_dl = "Downloading update… {0}%"; app_upd_inst = "Installing update…"; app_upd_busy = "Update when the downloads finish"; app_upd_fail = "Update failed, opening the download page"; conv_wait = "Downloaded, waiting to convert"; conv_left = "Converting the last files… {0} left"; conv_fail = "Conversion failed"; lib_all = "All"; lib_del_pl = "Delete playlist"; del_pl_title = "Delete the whole playlist?"; del_pl_text = "All its files go to the Recycle Bin and are taken out of the download history, so if you add the playlist again it downloads from the start."; lib_del_busy = "Wait until the downloads finish."; hist_sync = "Download history: {0} deleted file(s) will download again"
     n_preview = "HOW IT WILL LOOK"; n_pv_list = "From a playlist"; n_pv_single = "Single video"; sample_pl = "My playlist"; sample_title = "Artist - Song Title"; sample_artist = "Artist"; sample_album = "Greatest Hits"
     n_auto_d = "Automatic: audio is named Artist - Title, video by its title."; n_noid = "Two videos with the same name: the second one is skipped."; n_applies = "{index} appears only for playlists, together with the separator after it. Applies to new downloads; downloaded files keep their names."
     tk_title = "{title} Title"; tk_artist = "{artist} Artist"; tk_channel = "{channel} Channel"; tk_album = "{album} Album"; tk_date = "{date} Date"; tk_index = "{index} Playlist no."; tk_id = "{id} YouTube ID"
@@ -165,7 +174,7 @@ sr = @{
     pl_loading = "Učitavam listu…"; pl_info = "{0} videa · {1} izabrano"; pl_all = "Sve"; pl_none = "Ništa"
     pl_many = "{0} plejliste"; pl_fail = "Ne mogu učitati ovu listu"; pl_wait = "Lista se još učitava. Sačekaj trenutak, pa izaberi šta preuzimaš."; pl_none_sel = "Označi bar jedan video sa liste."
     h_name = "NAZIV FAJLA"; n_pattern = "Naziv"; n_auto = "Automatski"; n_at = "Izvođač - Naslov"; n_t = "Naslov"; n_ta = "Naslov - Izvođač"; n_ct = "Kanal - Naslov"; n_custom = "Vlastiti"
-    n_fields = "Dodaj polje tamo gdje je kursor"; n_presets = "Gotovi šabloni"; n_dat = "Datum Naslov"; n_ti = "Broj - Naslov"; o_sb = "SponsorBlock"; o_sb_d = "Izbacuje dijelove koje su gledaoci označili na sponsor.ajay.app. Reklame: sponzori i samopromocija. Samo muzika: i uvodi, odjave i pričanje u muzičkim spotovima."; sb_off = "Isključeno"; sb_ads = "Reklame"; sb_music = "Samo muzika"; notice_done = "Preuzimanje završeno"; app_new = "Izašla je verzija {0}"; n_folder_name = "Naziv foldera"; fk_playlist = "{playlist} Naziv plejliste"; fk_channel = "{channel} Kanal"; fk_today = "{today} Datum preuzimanja"; n_dup = "Ako neki fajl već ima to ime"; dup_num = "Dodaj broj: Ime (2)"; dup_id = "Dodaj ID: Ime [ID]"; dup_skip = "Preskoči"; n_pv_dup = "Ako je to ime već zauzeto"; dup_skipped = "ne preuzima se, preskače se"; n_folder = "Svaka plejlista u svom folderu"; si_title = "Prijava na YouTube"; si_desc = "Otvara Google prozor za prijavu. Kad se prijaviš, zatvori se sam i preuzimanje koristi taj nalog."; si_btn = "Prijavi se"; si_again = "Prijavi se ponovo"; si_wait = "Prijavi se u prozoru koji se otvorio. Zatvoriće se sam kad završiš."; si_done = "Prijavljen si. Prozor za prijavu je zatvoren."; si_closed = "Prozor za prijavu je zatvoren prije nego što si se prijavio."; si_timeout = "Prijava je trajala predugo pa je prozor zatvoren. Pokušaj ponovo."; si_nobrowser = "Za prozor za prijavu treba Microsoft Edge ili Google Chrome."; si_fail = "Ne mogu pročitati prijavu: {0}"; si_out = "Odjavi se"; si_signed_out = "Odjavljen si. Program sad preuzima kao gost."; app_upd_tip = "Preuzmi i instaliraj novu verziju. Program se sam ponovo pokrene."; app_upd_dl = "Preuzimam ažuriranje… {0}%"; app_upd_inst = "Instaliram ažuriranje…"; app_upd_busy = "Ažuriraj kad se preuzimanja završe"; app_upd_fail = "Ažuriranje nije uspjelo, otvaram stranicu za preuzimanje"; conv_wait = "Preuzeto, čeka konverziju"; conv_left = "Konvertujem zadnje fajlove… još {0}"; conv_fail = "Konverzija nije uspjela"; lib_all = "Sve"; lib_del_pl = "Obriši plejlistu"; del_pl_title = "Obrisati cijelu plejlistu?"; del_pl_text = "Svi njeni fajlovi idu u korpu za otpatke i brišu se iz istorije preuzimanja, pa se plejlista, ako je ponovo dodaš, skida od početka."; lib_del_busy = "Sačekaj da se preuzimanja završe."; hist_sync = "Istorija preuzimanja: {0} obrisanih fajlova se skida ponovo"
+    n_fields = "Dodaj polje tamo gdje je kursor"; n_presets = "Gotovi šabloni"; n_dat = "Datum Naslov"; n_ti = "Broj - Naslov"; o_sb = "SponsorBlock"; o_sb_d = "Izbacuje dijelove koje su gledaoci označili na sponsor.ajay.app. Reklame: sponzori i samopromocija. Samo muzika: i uvodi, odjave i pričanje u muzičkim spotovima."; sb_off = "Isključeno"; sb_ads = "Reklame"; sb_music = "Samo muzika"; notice_done = "Preuzimanje završeno"; notice_body = "{0} fajl(ova) sačuvano u {1}"; notice_fail = "{0} nije uspjelo"; app_new = "Izašla je verzija {0}"; n_folder_name = "Naziv foldera"; fk_playlist = "{playlist} Naziv plejliste"; fk_channel = "{channel} Kanal"; fk_today = "{today} Datum preuzimanja"; n_dup = "Ako neki fajl već ima to ime"; dup_num = "Dodaj broj: Ime (2)"; dup_id = "Dodaj ID: Ime [ID]"; dup_skip = "Preskoči"; n_pv_dup = "Ako je to ime već zauzeto"; dup_skipped = "ne preuzima se, preskače se"; n_folder = "Svaka plejlista u svom folderu"; si_title = "Prijava na YouTube"; si_desc = "Otvara Google prozor za prijavu. Kad se prijaviš, zatvori se sam i preuzimanje koristi taj nalog."; si_btn = "Prijavi se"; si_again = "Prijavi se ponovo"; si_wait = "Prijavi se u prozoru koji se otvorio. Zatvoriće se sam kad završiš."; si_done = "Prijavljen si. Prozor za prijavu je zatvoren."; si_closed = "Prozor za prijavu je zatvoren prije nego što si se prijavio."; si_timeout = "Prijava je trajala predugo pa je prozor zatvoren. Pokušaj ponovo."; si_nobrowser = "Za prozor za prijavu treba Microsoft Edge ili Google Chrome."; si_fail = "Ne mogu pročitati prijavu: {0}"; si_out = "Odjavi se"; si_signed_out = "Odjavljen si. Program sad preuzima kao gost."; app_upd_tip = "Preuzmi i instaliraj novu verziju. Program se sam ponovo pokrene."; app_upd_dl = "Preuzimam ažuriranje… {0}%"; app_upd_inst = "Instaliram ažuriranje…"; app_upd_busy = "Ažuriraj kad se preuzimanja završe"; app_upd_fail = "Ažuriranje nije uspjelo, otvaram stranicu za preuzimanje"; conv_wait = "Preuzeto, čeka konverziju"; conv_left = "Konvertujem zadnje fajlove… još {0}"; conv_fail = "Konverzija nije uspjela"; lib_all = "Sve"; lib_del_pl = "Obriši plejlistu"; del_pl_title = "Obrisati cijelu plejlistu?"; del_pl_text = "Svi njeni fajlovi idu u korpu za otpatke i brišu se iz istorije preuzimanja, pa se plejlista, ako je ponovo dodaš, skida od početka."; lib_del_busy = "Sačekaj da se preuzimanja završe."; hist_sync = "Istorija preuzimanja: {0} obrisanih fajlova se skida ponovo"
     n_preview = "KAKO ĆE IZGLEDATI"; n_pv_list = "Iz plejliste"; n_pv_single = "Pojedinačni video"; sample_pl = "Moja plejlista"; sample_title = "Izvođač - Naziv pjesme"; sample_artist = "Izvođač"; sample_album = "Najveći hitovi"
     n_auto_d = "Automatski: audio dobija naziv Izvođač - Naslov, video naslov videa."; n_noid = "Dva videa istog naziva: drugi se preskače."; n_applies = "{index} se pojavljuje samo kod plejlista, zajedno sa znakom iza njega. Važi za nova preuzimanja; već preuzeti fajlovi zadržavaju svoje ime."
     tk_title = "{title} Naslov"; tk_artist = "{artist} Izvođač"; tk_channel = "{channel} Kanal"; tk_album = "{album} Album"; tk_date = "{date} Datum"; tk_index = "{index} Broj u plejlisti"; tk_id = "{id} YouTube ID"
@@ -990,7 +999,12 @@ public class ProcRunner {
             <DockPanel Grid.Row="1">
             <TextBox x:Name="TxtLog" DockPanel.Dock="Bottom" Visibility="Collapsed" Margin="0,8,0,0" Height="160" IsReadOnly="True" TextWrapping="NoWrap"
                      HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto"
-                     Background="#0B0D24" Foreground="#AAB0D0" BorderBrush="#262B55" FontFamily="Consolas" FontSize="11" Padding="8"/>
+                     Background="#0B0D24" Foreground="#AAB0D0" BorderBrush="#262B55" FontFamily="Consolas" FontSize="11" Padding="8">
+              <TextBox.Resources>
+                <!-- the corner between the two scroll bars is painted with the system control colour: make it dark -->
+                <SolidColorBrush x:Key="{x:Static SystemColors.ControlBrushKey}" Color="#0B0D24"/>
+              </TextBox.Resources>
+            </TextBox>
             <ToggleButton x:Name="TglLog" DockPanel.Dock="Bottom" Style="{StaticResource Link}" Margin="0,8,0,0" HorizontalAlignment="Left">
               <TextBlock x:Name="LogToggleText" FontSize="12"/>
             </ToggleButton>
@@ -1103,6 +1117,7 @@ public class ProcRunner {
                         <Setter TargetName="ico" Property="Foreground" Value="#2FBF71"/>
                         <Setter TargetName="ttl" Property="Foreground" Value="#E8EAED"/>
                         <Setter TargetName="frm" Property="Visibility" Value="Collapsed"/>
+                        <Setter TargetName="row" Property="Cursor" Value="Hand"/>
                         <Setter TargetName="fplay" Property="Visibility" Value="Visible"/>
                         <Setter TargetName="fdir" Property="Visibility" Value="Visible"/>
                         <Setter TargetName="fdel" Property="Visibility" Value="Visible"/>
@@ -1198,7 +1213,7 @@ public class ProcRunner {
             </ListBox.ItemContainerStyle>
             <ListBox.ItemTemplate>
               <DataTemplate>
-                <DockPanel x:Name="row">
+                <DockPanel x:Name="row" Cursor="Hand" Background="Transparent">
                   <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="8,0,0,0" VerticalAlignment="Center">
                     <Button x:Name="lplay" Style="{StaticResource Ghost}" Padding="7,5" Tag="{Binding}"><TextBlock Style="{StaticResource Icon}" Text="&#xE768;" FontSize="10"/></Button>
                     <Button x:Name="ldir" Style="{StaticResource Ghost}" Padding="7,5" Tag="{Binding}"><TextBlock Style="{StaticResource Icon}" Text="&#xED25;" FontSize="11"/></Button>
@@ -2137,6 +2152,25 @@ $ui.FList.AddHandler([Windows.Controls.Button]::ClickEvent, [Windows.RoutedEvent
     }
 })
 
+# Clicking a finished row (not one of its buttons) plays the file, in the job's files and in the library
+function Test-InButton($el) {
+    while ($el -and $el -isnot [Windows.Controls.ListBoxItem]) {
+        if ($el -is [Windows.Controls.Primitives.ButtonBase]) { return $true }
+        $el = $(if ($el -is [Windows.Media.Visual]) { [Windows.Media.VisualTreeHelper]::GetParent($el) } else { [Windows.LogicalTreeHelper]::GetParent($el) })
+    }
+    return $false
+}
+$ui.FList.Add_PreviewMouseLeftButtonUp({
+    param($s, $e)
+    $q = $e.OriginalSource.DataContext
+    if ($q -is [QFile] -and $q.State -eq "done" -and -not (Test-InButton $e.OriginalSource)) { Open-Media (Get-LivePath $q.Path $q.Id) }
+})
+$ui.LibList.Add_PreviewMouseLeftButtonUp({
+    param($s, $e)
+    $q = $e.OriginalSource.DataContext
+    if ($q -is [QFile] -and $q.State -ne "deleted" -and -not (Test-InButton $e.OriginalSource)) { Open-Media $q.Path }
+})
+
 $ui.BtnAcc.Add_Click({ if ($ui.TabSet.IsChecked) { Set-Tab "Dl" } else { Set-Tab "Set" } })
 $ui.TabDl.Add_Checked({ Set-Tab "Dl" })
 $ui.TabQueue.Add_Checked({ Set-Tab "Queue" })
@@ -2508,7 +2542,13 @@ function Start-NextJob {
             $ui.LblStatus.Text = T "done_sub" $script:curJob.Folder; $ui.LblCount.Text = ""
             $ui.Prog.Value = 100; $ui.Prog.Foreground = $(if ($failed) { $Amber } else { $Green })
             [System.Media.SystemSounds]::Asterisk.Play()
-            if (-not $win.IsActive) { Show-Notice (T "notice_done") $ui.LblTitle.Text }
+            if (-not $win.IsActive) {
+                $nf = 0; $nx = 0
+                foreach ($j in $script:queue) { foreach ($x in $j.Files) { if ($x.State -eq "done") { $nf++ } elseif ($x.State -eq "failed") { $nx++ } } }
+                $body = T "notice_body" $nf (Split-Path $script:curJob.Folder -Leaf)
+                if ($nx) { $body += "`n" + (T "notice_fail" $nx) }
+                Show-Notice (T "notice_done") $body
+            }
         }
         $script:curJob = $null; Update-QueueUi; return
     }
@@ -3259,10 +3299,17 @@ function Show-Notice([string]$title, [string]$text) {
             $script:notice = New-Object System.Windows.Forms.NotifyIcon
             $script:notice.Icon = New-Object System.Drawing.Icon (Join-Path $Root "logo.ico")
             $script:notice.Text = "YT Downloader 2027"
-            $script:notice.Add_BalloonTipClicked({ $win.Activate() })
+            # Clicking the notification brings the window back on the Queue tab; the tray icon only lives as long as it
+            $script:notice.Add_BalloonTipClicked({
+                $script:notice.Visible = $false
+                if ($win.WindowState -eq "Minimized") { $win.WindowState = "Normal" }
+                $win.Activate(); $ui.TabQueue.IsChecked = $true
+            })
+            $script:notice.Add_BalloonTipClosed({ $script:notice.Visible = $false })
         }
         $script:notice.Visible = $true
-        $script:notice.ShowBalloonTip(6000, $title, $text, "Info")
+        # No standard icon: the notification then shows the app's own icon instead of the blue "i"
+        $script:notice.ShowBalloonTip(6000, $title, $text, [System.Windows.Forms.ToolTipIcon]::None)
     } catch {}
 }
 
@@ -3416,6 +3463,7 @@ $win.Add_Closing({
     if ($script:plRunner) { $script:plRunner.Kill() }
     if ($script:si) { Close-SignInWindow }
     if ($script:conv) { $script:conv.Runner.Kill() }
+    if ($script:notice) { $script:notice.Dispose() }
 })
 
 $win.Add_ContentRendered({
