@@ -21,7 +21,7 @@ Built on <a href="https://github.com/yt-dlp/yt-dlp">yt-dlp</a>. Free and open so
 - **Skip already downloaded**: a download history means nothing is fetched twice.
 - **SponsorBlock**: optionally cut sponsor segments, or everything that is not music.
 - **Protection from blocks**: request pacing presets keep you well under YouTube's rate limits.
-- **Optional sign-in**: use your browser's YouTube session or a `cookies.txt` file for age-restricted or members-only content. Guest mode is the default.
+- **Optional sign-in**: click **Sign in** and a Google sign-in window opens; when you're signed in it closes by itself and downloads use that account (needs Microsoft Edge or Google Chrome). A browser's session or a `cookies.txt` file work too. Guest mode is the default.
 - **Drag and drop** links onto the window, or copy a link and it is filled in for you.
 - **English and Serbian** interface.
 - **Updates**: yt-dlp updates with one click; the app tells you when a new version is out.
@@ -97,7 +97,7 @@ YT Downloader 2027 has no accounts, ads, analytics or telemetry. It only connect
 - GitHub, to download and update yt-dlp and FFmpeg and to check for a new version of this app;
 - sponsor.ajay.app, only when SponsorBlock is turned on.
 
-If you choose to sign in, your browser cookies or `cookies.txt` are read by yt-dlp on your computer and are never sent anywhere else.
+If you choose to sign in, you type your password into Google's own sign-in page; the app never sees it. Afterwards the app keeps your YouTube cookies in `%LOCALAPPDATA%\YT Downloader 2027` and only yt-dlp uses them, to talk to YouTube. **Sign out** deletes them.
 
 ## Legal
 

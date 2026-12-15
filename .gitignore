@@ -17,3 +17,4 @@ installer/AssemblyInfo.generated.cs
 # Editor
 *.code-workspace
 .vscode/
+signin-profile/

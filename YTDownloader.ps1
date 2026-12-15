@@ -74,7 +74,7 @@ en = @{
     pl_loading = "Loading list…"; pl_info = "{0} videos · {1} selected"; pl_all = "All"; pl_none = "None"
     pl_many = "{0} playlists"; pl_fail = "Couldn't load this list"; pl_wait = "The list is still loading. Wait a moment, then choose what to download."; pl_none_sel = "Tick at least one video in the list."
     h_name = "FILE NAME"; n_pattern = "Name"; n_auto = "Automatic"; n_at = "Artist - Title"; n_t = "Title"; n_ta = "Title - Artist"; n_ct = "Channel - Title"; n_custom = "Custom"
-    n_fields = "Add a field where the cursor is"; n_presets = "Ready-made patterns"; n_dat = "Date Title"; n_ti = "No. - Title"; o_sb = "SponsorBlock"; o_sb_d = "Cuts parts that viewers marked on sponsor.ajay.app. Ads: sponsors and self-promotion. Music only: also intros, outros and talking in music videos."; sb_off = "Off"; sb_ads = "Ads"; sb_music = "Music only"; notice_done = "Downloads finished"; app_new = "Version {0} is out"; n_folder_name = "Folder name"; fk_playlist = "{playlist} Playlist name"; fk_channel = "{channel} Channel"; fk_today = "{today} Download date"; n_dup = "If another file already has this name"; dup_num = "Add a number: Name (2)"; dup_id = "Add the ID: Name [ID]"; dup_skip = "Skip it"; n_pv_dup = "If that name is already taken"; dup_skipped = "not downloaded, skipped"; n_folder = "Each playlist in its own folder"
+    n_fields = "Add a field where the cursor is"; n_presets = "Ready-made patterns"; n_dat = "Date Title"; n_ti = "No. - Title"; o_sb = "SponsorBlock"; o_sb_d = "Cuts parts that viewers marked on sponsor.ajay.app. Ads: sponsors and self-promotion. Music only: also intros, outros and talking in music videos."; sb_off = "Off"; sb_ads = "Ads"; sb_music = "Music only"; notice_done = "Downloads finished"; app_new = "Version {0} is out"; n_folder_name = "Folder name"; fk_playlist = "{playlist} Playlist name"; fk_channel = "{channel} Channel"; fk_today = "{today} Download date"; n_dup = "If another file already has this name"; dup_num = "Add a number: Name (2)"; dup_id = "Add the ID: Name [ID]"; dup_skip = "Skip it"; n_pv_dup = "If that name is already taken"; dup_skipped = "not downloaded, skipped"; n_folder = "Each playlist in its own folder"; si_title = "Sign in to YouTube"; si_desc = "Opens a Google sign-in window. Once you're signed in it closes by itself and downloads use that account."; si_btn = "Sign in"; si_again = "Sign in again"; si_wait = "Sign in in the window that opened. It closes by itself when you're done."; si_done = "Signed in. The sign-in window has been closed."; si_closed = "The sign-in window was closed before you signed in."; si_timeout = "Sign-in took too long, so the window was closed. Try again."; si_nobrowser = "The sign-in window needs Microsoft Edge or Google Chrome."; si_fail = "Couldn't read the sign-in: {0}"; si_out = "Sign out"; si_signed_out = "Signed out. The app now downloads as a guest."
     n_preview = "HOW IT WILL LOOK"; n_pv_list = "From a playlist"; n_pv_single = "Single video"; sample_pl = "My playlist"; sample_title = "Artist - Song Title"; sample_artist = "Artist"; sample_album = "Greatest Hits"
     n_auto_d = "Automatic: audio is named Artist - Title, video by its title."; n_noid = "Two videos with the same name: the second one is skipped."; n_applies = "{index} appears only for playlists, together with the separator after it. Applies to new downloads; downloaded files keep their names."
     tk_title = "{title} Title"; tk_artist = "{artist} Artist"; tk_channel = "{channel} Channel"; tk_album = "{album} Album"; tk_date = "{date} Date"; tk_index = "{index} Playlist no."; tk_id = "{id} YouTube ID"
@@ -163,7 +163,7 @@ sr = @{
     pl_loading = "Učitavam listu…"; pl_info = "{0} videa · {1} izabrano"; pl_all = "Sve"; pl_none = "Ništa"
     pl_many = "{0} plejliste"; pl_fail = "Ne mogu učitati ovu listu"; pl_wait = "Lista se još učitava. Sačekaj trenutak, pa izaberi šta preuzimaš."; pl_none_sel = "Označi bar jedan video sa liste."
     h_name = "NAZIV FAJLA"; n_pattern = "Naziv"; n_auto = "Automatski"; n_at = "Izvođač - Naslov"; n_t = "Naslov"; n_ta = "Naslov - Izvođač"; n_ct = "Kanal - Naslov"; n_custom = "Vlastiti"
-    n_fields = "Dodaj polje tamo gdje je kursor"; n_presets = "Gotovi šabloni"; n_dat = "Datum Naslov"; n_ti = "Broj - Naslov"; o_sb = "SponsorBlock"; o_sb_d = "Izbacuje dijelove koje su gledaoci označili na sponsor.ajay.app. Reklame: sponzori i samopromocija. Samo muzika: i uvodi, odjave i pričanje u muzičkim spotovima."; sb_off = "Isključeno"; sb_ads = "Reklame"; sb_music = "Samo muzika"; notice_done = "Preuzimanje završeno"; app_new = "Izašla je verzija {0}"; n_folder_name = "Naziv foldera"; fk_playlist = "{playlist} Naziv plejliste"; fk_channel = "{channel} Kanal"; fk_today = "{today} Datum preuzimanja"; n_dup = "Ako neki fajl već ima to ime"; dup_num = "Dodaj broj: Ime (2)"; dup_id = "Dodaj ID: Ime [ID]"; dup_skip = "Preskoči"; n_pv_dup = "Ako je to ime već zauzeto"; dup_skipped = "ne preuzima se, preskače se"; n_folder = "Svaka plejlista u svom folderu"
+    n_fields = "Dodaj polje tamo gdje je kursor"; n_presets = "Gotovi šabloni"; n_dat = "Datum Naslov"; n_ti = "Broj - Naslov"; o_sb = "SponsorBlock"; o_sb_d = "Izbacuje dijelove koje su gledaoci označili na sponsor.ajay.app. Reklame: sponzori i samopromocija. Samo muzika: i uvodi, odjave i pričanje u muzičkim spotovima."; sb_off = "Isključeno"; sb_ads = "Reklame"; sb_music = "Samo muzika"; notice_done = "Preuzimanje završeno"; app_new = "Izašla je verzija {0}"; n_folder_name = "Naziv foldera"; fk_playlist = "{playlist} Naziv plejliste"; fk_channel = "{channel} Kanal"; fk_today = "{today} Datum preuzimanja"; n_dup = "Ako neki fajl već ima to ime"; dup_num = "Dodaj broj: Ime (2)"; dup_id = "Dodaj ID: Ime [ID]"; dup_skip = "Preskoči"; n_pv_dup = "Ako je to ime već zauzeto"; dup_skipped = "ne preuzima se, preskače se"; n_folder = "Svaka plejlista u svom folderu"; si_title = "Prijava na YouTube"; si_desc = "Otvara Google prozor za prijavu. Kad se prijaviš, zatvori se sam i preuzimanje koristi taj nalog."; si_btn = "Prijavi se"; si_again = "Prijavi se ponovo"; si_wait = "Prijavi se u prozoru koji se otvorio. Zatvoriće se sam kad završiš."; si_done = "Prijavljen si. Prozor za prijavu je zatvoren."; si_closed = "Prozor za prijavu je zatvoren prije nego što si se prijavio."; si_timeout = "Prijava je trajala predugo pa je prozor zatvoren. Pokušaj ponovo."; si_nobrowser = "Za prozor za prijavu treba Microsoft Edge ili Google Chrome."; si_fail = "Ne mogu pročitati prijavu: {0}"; si_out = "Odjavi se"; si_signed_out = "Odjavljen si. Program sad preuzima kao gost."
     n_preview = "KAKO ĆE IZGLEDATI"; n_pv_list = "Iz plejliste"; n_pv_single = "Pojedinačni video"; sample_pl = "Moja plejlista"; sample_title = "Izvođač - Naziv pjesme"; sample_artist = "Izvođač"; sample_album = "Najveći hitovi"
     n_auto_d = "Automatski: audio dobija naziv Izvođač - Naslov, video naslov videa."; n_noid = "Dva videa istog naziva: drugi se preskače."; n_applies = "{index} se pojavljuje samo kod plejlista, zajedno sa znakom iza njega. Važi za nova preuzimanja; već preuzeti fajlovi zadržavaju svoje ime."
     tk_title = "{title} Naslov"; tk_artist = "{artist} Izvođač"; tk_channel = "{channel} Kanal"; tk_album = "{album} Album"; tk_date = "{date} Datum"; tk_index = "{index} Broj u plejlisti"; tk_id = "{id} YouTube ID"
@@ -1362,6 +1362,26 @@ public class ProcRunner {
               </StackPanel>
             </Border>
 
+            <!-- Sign-in window: a real Google sign-in page in a separate Edge/Chrome profile; the cookies are read when it's done -->
+            <Border x:Name="SignInBox" Background="#0E1A3A" BorderBrush="#1F3E8A" BorderThickness="1" CornerRadius="12" Padding="16,14" Margin="0,0,0,16">
+              <StackPanel>
+                <DockPanel>
+                  <Button x:Name="BtnSignIn" Style="{StaticResource Primary}" DockPanel.Dock="Right" VerticalAlignment="Center" Height="40" MinWidth="120" FontSize="13" Margin="16,0,0,0">
+                    <TextBlock x:Name="BtnSignInText" Uid="si_btn" Margin="20,0"/>
+                  </Button>
+                  <TextBlock Style="{StaticResource Icon}" Text="&#xE77B;" Foreground="#00A8FF" FontSize="18" Margin="0,0,12,0" VerticalAlignment="Center"/>
+                  <StackPanel VerticalAlignment="Center">
+                    <TextBlock Uid="si_title" FontWeight="SemiBold" FontSize="14"/>
+                    <TextBlock Uid="si_desc" Style="{StaticResource Sub}" TextWrapping="Wrap" Margin="0,3,0,0"/>
+                  </StackPanel>
+                </DockPanel>
+                <DockPanel x:Name="SignInRow" Margin="30,10,0,0" Visibility="Collapsed">
+                  <Button x:Name="BtnSignOut" Style="{StaticResource Ghost}" DockPanel.Dock="Right" Padding="10,5" Visibility="Collapsed"><TextBlock Uid="si_out"/></Button>
+                  <TextBlock x:Name="SignInStatus" Foreground="#00A8FF" TextWrapping="Wrap" VerticalAlignment="Center"/>
+                </DockPanel>
+              </StackPanel>
+            </Border>
+
             <TextBlock Uid="source" Foreground="#C8CCE4" Margin="0,0,0,8"/>
             <WrapPanel x:Name="PnlCook"/>
             <TextBlock x:Name="CookHint" Style="{StaticResource Sub}" Margin="2,0,0,14"/>
@@ -1671,6 +1691,11 @@ function Render-Account {
     $ui.ImportBox.Visibility = $(if ($showImport) { "Visible" } else { "Collapsed" })
     # a sign-in problem needs attention: mark the Settings tab so it isn't missed
     $ui.TabSetDot.Visibility = $(if ($a.State -eq "error" -or $showImport) { "Visible" } else { "Collapsed" })
+    # Sign-in window: "Sign in again" once an account works; Sign out when the app holds the sign-in itself
+    $ui.BtnSignInText.Text = T $(if ($a.State -eq "account") { "si_again" } else { "si_btn" })
+    $own = $CookieStore -and $c -eq "file" -and $script:cookieFile -eq $CookieStore -and (Test-Path -LiteralPath $CookieStore)
+    $ui.BtnSignOut.Visibility = $(if ($own) { "Visible" } else { "Collapsed" })
+    if ($own) { $ui.SignInRow.Visibility = "Visible" }
     Update-Protection
 }
 
@@ -1805,6 +1830,124 @@ $watchTimer.Add_Tick({
         Where-Object { ((Get-Content $_.FullName -TotalCount 300 -ErrorAction SilentlyContinue) -join "`n") -match '(?m)^(#HttpOnly_)?\.?(www\.)?youtube\.com\t' } |
         Select-Object -First 1
     if ($hit) { $watchTimer.Stop(); Import-CookieFile $hit.FullName $true }
+})
+
+# ---------- Sign-in window ----------
+# Google refuses sign-in inside embedded browsers, so this opens a real Edge (or Chrome) app window with its own
+# profile and remote debugging on a free local port. When YouTube's sign-in cookie shows up, the youtube.com
+# cookies are read over the DevTools protocol, saved as cookies.txt for yt-dlp, and the window is closed
+# (an open YouTube tab keeps rotating the cookies, which would make the saved copy stop working).
+$SignInProfile = Join-Path $DataDir "signin-profile"
+$script:si = $null
+$siTimer = New-Object Windows.Threading.DispatcherTimer
+$siTimer.Interval = [TimeSpan]::FromSeconds(2)
+
+function Set-SignInStatus([string]$text, $brush) {
+    $ui.SignInStatus.Text = $text
+    $ui.SignInStatus.Foreground = $(if ($brush) { $brush } else { $bc.ConvertFrom("#00A8FF") })
+    $ui.SignInRow.Visibility = "Visible"
+}
+
+function Get-SignInBrowser {
+    foreach ($k in "edge", "chrome") {
+        $exe = $BrowserExe[$k] | Where-Object { Test-Path $_ } | Select-Object -First 1
+        if ($exe) { return $exe }
+    }
+    return $null
+}
+
+# Sends one DevTools command to the sign-in browser and returns the parsed reply (none for Browser.close)
+function Invoke-DevTools([string]$method) {
+    $info = (New-Object Net.WebClient).DownloadString("http://127.0.0.1:$($script:si.Port)/json/version") | ConvertFrom-Json
+    $ws = New-Object Net.WebSockets.ClientWebSocket
+    $none = [Threading.CancellationToken]::None
+    try {
+        if (-not $ws.ConnectAsync([Uri]$info.webSocketDebuggerUrl, $none).Wait(3000)) { throw "no answer from the browser" }
+        $msg = [Text.Encoding]::UTF8.GetBytes('{"id":1,"method":"' + $method + '"}')
+        [void]$ws.SendAsync((New-Object 'ArraySegment[byte]' (,$msg)), [Net.WebSockets.WebSocketMessageType]::Text, $true, $none).Wait(3000)
+        if ($method -eq "Browser.close") { return $null }
+        $buf = New-Object byte[] 65536; $ms = New-Object IO.MemoryStream
+        do {
+            $t = $ws.ReceiveAsync((New-Object 'ArraySegment[byte]' (,$buf)), $none)
+            if (-not $t.Wait(5000)) { throw "no answer from the browser" }
+            $ms.Write($buf, 0, $t.Result.Count)
+        } until ($t.Result.EndOfMessage)
+        return ([Text.Encoding]::UTF8.GetString($ms.ToArray()) | ConvertFrom-Json)
+    }
+    finally { $ws.Dispose() }
+}
+
+# Netscape cookies.txt, the format yt-dlp reads with --cookies
+function Save-SignInCookies($cookies) {
+    $lines = @("# Netscape HTTP Cookie File", "# Written by YT Downloader 2027 from its sign-in window. Keep this file private.", "")
+    foreach ($c in $cookies) {
+        $domain = [string]$c.domain
+        $exp = $(if ($c.session -or [double]$c.expires -le 0) { 0 } else { [long][math]::Floor([double]$c.expires) })
+        $lines += ($(if ($c.httpOnly) { "#HttpOnly_" } else { "" }) + $domain + "`t" + $(if ($domain.StartsWith(".")) { "TRUE" } else { "FALSE" }) +
+            "`t" + $c.path + "`t" + $(if ($c.secure) { "TRUE" } else { "FALSE" }) + "`t" + $exp + "`t" + $c.name + "`t" + $c.value)
+    }
+    [IO.File]::WriteAllText($CookieStore, (($lines -join "`r`n") + "`r`n"))
+}
+
+function Close-SignInWindow {
+    $s = $script:si; if (-not $s) { return }
+    if (-not $s.Proc.HasExited) {
+        try { [void](Invoke-DevTools "Browser.close") } catch {}
+        if (-not $s.Proc.WaitForExit(3000)) { try { $s.Proc.Kill() } catch {} }
+    }
+}
+
+function Stop-SignIn {
+    $siTimer.Stop(); $script:si = $null; $ui.BtnSignIn.IsEnabled = $true
+}
+
+function Start-SignIn {
+    if ($script:si) { return }
+    $exe = Get-SignInBrowser
+    if (-not $exe) { Set-SignInStatus (T "si_nobrowser") $Amber; return }
+    $listener = New-Object Net.Sockets.TcpListener ([Net.IPAddress]::Loopback, 0)
+    $listener.Start(); $port = $listener.LocalEndpoint.Port; $listener.Stop()
+    New-Item -ItemType Directory -Force -Path $SignInProfile | Out-Null
+    # YouTube's own sign-in link: Google's sign-in page, then back to youtube.com, which sets LOGIN_INFO
+    $next = "https://www.youtube.com/signin?action_handle_signin=true&app=desktop&next=" + [Uri]::EscapeDataString("https://www.youtube.com/")
+    $url = "https://accounts.google.com/ServiceLogin?service=youtube&uilel=3&passive=true&continue=" + [Uri]::EscapeDataString($next)
+    $a = "--user-data-dir=`"$SignInProfile`" --remote-debugging-port=$port --no-first-run --no-default-browser-check " +
+         "--disable-sync --window-size=520,760 --app=`"$url`""
+    try { $p = Start-Process $exe $a -PassThru } catch { Set-SignInStatus (T "si_fail" $_.Exception.Message) $Amber; return }
+    $script:si = @{ Proc = $p; Port = $port; Since = Get-Date; Seen = $false }
+    $ui.BtnSignIn.IsEnabled = $false
+    Set-SignInStatus (T "si_wait") $null
+    $siTimer.Start()
+}
+
+$siTimer.Add_Tick({
+    $s = $script:si; if (-not $s) { $siTimer.Stop(); return }
+    if ($s.Proc.HasExited) { Stop-SignIn; Set-SignInStatus (T "si_closed") $Amber; return }
+    if (((Get-Date) - $s.Since).TotalMinutes -gt 15) { Close-SignInWindow; Stop-SignIn; Set-SignInStatus (T "si_timeout") $Amber; return }
+    try { $r = Invoke-DevTools "Storage.getCookies" } catch { return }   # the browser may still be starting
+    $yt = @($r.result.cookies | Where-Object { [string]$_.domain -match '(^|\.)youtube\.com$' })
+    if (-not ($yt | Where-Object { $_.name -eq "LOGIN_INFO" })) { return }
+    # give the redirect one more tick to set the rest of the cookies
+    if (-not $s.Seen) { $s.Seen = $true; return }
+    try {
+        Save-SignInCookies $yt
+        Close-SignInWindow; Stop-SignIn
+        $script:cookieFile = $CookieStore; Set-Chip $ui.PnlCook "file"
+        Set-SignInStatus (T "si_done") $Green
+        Update-CookieHint; Save-Cfg; Start-AccountCheck
+    }
+    catch { Close-SignInWindow; Stop-SignIn; Set-SignInStatus (T "si_fail" $_.Exception.Message) $Amber }
+})
+
+$ui.BtnSignIn.Add_Click({ Start-SignIn })
+$ui.BtnSignOut.Add_Click({
+    if ($script:si) { Close-SignInWindow; Stop-SignIn }
+    # forget the saved cookies and the sign-in window's profile (its Google session)
+    Remove-Item -LiteralPath $CookieStore -Force -ErrorAction SilentlyContinue
+    Remove-Item -LiteralPath $SignInProfile -Recurse -Force -ErrorAction SilentlyContinue
+    $script:cookieFile = ""; Set-Chip $ui.PnlCook ""
+    Set-SignInStatus (T "si_signed_out") $null
+    Update-CookieHint; Save-Cfg; Start-AccountCheck
 })
 
 # ---------- Search helpers ----------
@@ -2891,6 +3034,7 @@ $win.Add_Closing({
     if ($script:accRunner) { $script:accRunner.Kill() }
     if ($script:updRunner) { $script:updRunner.Kill() }
     if ($script:plRunner) { $script:plRunner.Kill() }
+    if ($script:si) { Close-SignInWindow }
 })
 
 $win.Add_ContentRendered({
