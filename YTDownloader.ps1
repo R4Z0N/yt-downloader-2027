@@ -2256,8 +2256,11 @@ function Get-CookieArgs {
 # ---------- yt-dlp arguments ----------
 function Q($s) { '"' + ($s -replace '"', '\"') + '"' }
 
-# The background conversion keeps its files here until they're finished (hidden, inside the download folder)
+# The background conversion keeps its files here until they're finished (hidden, inside the download folder).
+# handover.tsv: "id<TAB>path" of each finished download, written by yt-dlp in UTF-8 (cmd's echo would mangle
+# letters like đ or š in the path, so only the id is echoed)
 $ConvDirName = ".converting"
+$HandoverName = "handover.tsv"
 
 function Build-Args($urls, $filterIds) {
     $script:lastPostArgs = $null
@@ -2348,7 +2351,8 @@ function Build-Args($urls, $filterIds) {
         # download run: raw audio + its info json into the hidden folder, then a ##PIPE line hands it over
         $dl = @($base) + "-P " + (Q $stage) + @($a) + @($name) + $fmtArg +
               "--write-info-json --no-write-playlist-metafiles" +
-              ("--exec " + (Q "after_move:echo ##PIPE %(id)q %(filepath)q"))
+              ("--print-to-file " + (Q "after_move:%(id)s`t%(filepath)s") + " " + (Q (Join-Path $stage $HandoverName))) +
+              ("--exec " + (Q "after_move:echo ##PIPE %(id)q"))
         # conversion run: finds the downloaded file in the temp path, converts it there, then moves it to the folder
         $script:lastPostArgs = ((@($base) + "-P " + (Q $final) + ("-P " + (Q "temp:$stage")) + @($name) + $fmtArg +
               "--no-write-info-json" + @($pp) + "--load-info-json {INFO}") -join " ")
@@ -2413,6 +2417,11 @@ function Start-NextJob {
     $job = $script:queue | Where-Object { $_.State -eq "waiting" } | Select-Object -First 1
     if (-not $job) {
         if (Get-ConvPending) { Show-ConvLeft; Update-QueueUi; return }   # the last files are still being converted
+        if ($script:curJob) {
+            $sd = Join-Path $script:curJob.Folder $ConvDirName
+            Remove-Item -LiteralPath (Join-Path $sd $HandoverName) -Force -ErrorAction SilentlyContinue
+            if ((Test-Path -LiteralPath $sd) -and -not (Get-ChildItem -LiteralPath $sd -Force -ErrorAction SilentlyContinue)) { Remove-Item -LiteralPath $sd -Force -ErrorAction SilentlyContinue }
+        }
         $done = @($script:queue | Where-Object { $_.State -eq "done" }).Count
         $failed = @($script:queue | Where-Object { $_.State -eq "failed" }).Count
         if ($script:curJob -and -not $script:stopped) {
@@ -2758,8 +2767,8 @@ function Handle-Line($line) {
         if ($script:dlTotal) { $ui.LblCount.Text = "$([math]::Min($script:dlIndex, $script:dlTotal)) / $($script:dlTotal)" }
         $ui.LblStatus.Text = T "reading"
     }
-    elseif ($line -match '^##PIPE (\S+) "?(.+?)"?\s*$') {
-        Add-Conversion $script:curJob $Matches[1] $Matches[2].Trim()
+    elseif ($line -match '^##PIPE "?([\w-]+)"?\s*$') {
+        Add-Handover $script:curJob $Matches[1]
         return   # not worth a log line
     }
     elseif ($line -match '^\[Exec\] Executing command: echo ##PIPE') { return }
@@ -2829,7 +2838,7 @@ $script:conv = $null   # the conversion running now
 $convTimer = New-Object Windows.Threading.DispatcherTimer
 $convTimer.Interval = [TimeSpan]::FromMilliseconds(250)
 
-function Get-ConvPending { return $script:convQ.Count + $(if ($script:conv) { 1 } else { 0 }) }
+function Get-ConvPending { return $script:convQ.Count + $script:handWait.Count + $(if ($script:conv) { 1 } else { 0 }) }
 
 # The file counters belong to the job shown in the files list
 function Set-QFileState($job, $f, $state) {
@@ -2840,6 +2849,42 @@ function Set-QFileState($job, $f, $state) {
 function Show-ConvLeft {
     if (-not $script:busy -and $script:curJob -and (Get-ConvPending)) { $ui.LblStatus.Text = T "conv_left" (Get-ConvPending) }
 }
+
+# A download finished: mark it at once, then find its path in handover.tsv (yt-dlp may write that line a moment later)
+$script:handWait = New-Object System.Collections.ArrayList
+$handTimer = New-Object Windows.Threading.DispatcherTimer
+$handTimer.Interval = [TimeSpan]::FromMilliseconds(300)
+
+function Add-Handover($job, [string]$id) {
+    if (-not $job -or -not $job.PostArgs) { return }
+    foreach ($x in $job.Files) {
+        if ($x.Id -eq $id) {
+            if ($x -eq $script:curFile) { $script:curFile = $null }   # downloaded: the next video may start now
+            $x.Pct = 100; $x.Info = T "conv_wait"
+        }
+    }
+    [void]$script:handWait.Add(@{ Job = $job; Id = $id; Since = Get-Date })
+    Resolve-Handover
+}
+
+function Resolve-Handover {
+    foreach ($w in @($script:handWait)) {
+        $file = Join-Path (Join-Path $w.Job.Folder $ConvDirName) $HandoverName
+        $hit = $null
+        if (Test-Path -LiteralPath $file) {
+            try { $hit = [IO.File]::ReadAllLines($file, [Text.Encoding]::UTF8) | Where-Object { $_.StartsWith($w.Id + "`t") } | Select-Object -Last 1 } catch {}
+        }
+        if ($hit) {
+            $script:handWait.Remove($w)
+            Add-Conversion $w.Job $w.Id $hit.Substring($w.Id.Length + 1).Trim()
+        } elseif (((Get-Date) - $w.Since).TotalSeconds -gt 30) {
+            $script:handWait.Remove($w)
+            Write-Log "[convert] $($w.Id): handover not found"
+        }
+    }
+    if ($script:handWait.Count) { $handTimer.Start() } else { $handTimer.Stop() }
+}
+$handTimer.Add_Tick({ Resolve-Handover })
 
 function Add-Conversion($job, [string]$id, [string]$media, [string]$postArgs) {
     if (-not $postArgs -and $job) { $postArgs = $job.PostArgs }
@@ -2886,7 +2931,10 @@ $convTimer.Add_Tick({
     $convTimer.Stop(); $script:conv = $null
     $f = $c.File
     if ($c.Runner.ExitCode -eq 0) {
-        foreach ($p in $c.Info, [IO.Path]::ChangeExtension($c.Media, ".convert.txt")) { Remove-Item -LiteralPath $p -Force -ErrorAction SilentlyContinue }
+        # the info json, the note and anything yt-dlp left behind (e.g. a file it didn't move because it already existed)
+        $stem = [IO.Path]::Combine([IO.Path]::GetDirectoryName($c.Media), [IO.Path]::GetFileNameWithoutExtension($c.Media))
+        Get-ChildItem -LiteralPath ([IO.Path]::GetDirectoryName($c.Media)) -Force -File -ErrorAction SilentlyContinue |
+            Where-Object { $_.FullName.StartsWith($stem + ".") } | Remove-Item -Force -ErrorAction SilentlyContinue
         if ($f) {
             # the duplicate-name step may have renamed it (the map knows the new name)
             if ($c.Final) { $f.Path = Get-LivePath $c.Final $c.Id }
@@ -2897,10 +2945,17 @@ $convTimer.Add_Tick({
         $why = $(if ($c.Error) { $c.Error } else { T "conv_fail" })
         if ($f) { $f.Info = $(if ($why.Length -gt 60) { $why.Substring(0, 57) + "…" } else { $why }); $f.Pct = 0; Set-QFileState $c.Job $f "failed" }
         Write-Log ("[convert] " + $why)
+        # the download run already put it in the history: take it out again, so the next try downloads it
+        if ($c.Id -and (Test-Path -LiteralPath $Archive)) {
+            try {
+                $keep = [IO.File]::ReadAllLines($Archive, [Text.Encoding]::UTF8) | Where-Object { $_ -notmatch ("^\S+ " + [regex]::Escape($c.Id) + "$") }
+                [IO.File]::WriteAllLines($Archive, [string[]]@($keep))
+            } catch {}
+        }
     }
     Start-NextConversion
-    # the queue had nothing left but conversions: now it's really finished
-    if (-not $script:conv -and -not $script:busy) { Start-NextJob }
+    # the queue had nothing left but conversions: now it's really finished (unless the user pressed Stop)
+    if (-not (Get-ConvPending) -and -not $script:busy -and -not $script:stopped) { Start-NextJob }
     Update-QueueUi
 })
 
@@ -2929,7 +2984,7 @@ $updTimer.Add_Tick({
     while ($script:updRunner.Lines.TryDequeue([ref]$line)) {
         if ($line -match 'yt-dlp|stable|nightly|Updat|version' -and $line -match '(\d{4}\.\d{2}\.\d{2}(\.\d+)?)') { $ui.LblVer.Text = "yt-dlp " + $Matches[1] }
     }
-    if (-not $script:updRunner.Running) { $updTimer.Stop() }
+    if (-not $script:updRunner.Running) { $updTimer.Stop(); Resume-Conversions }
 })
 
 # Download yt-dlp + ffmpeg in a child process so the window stays responsive
@@ -3247,9 +3302,10 @@ $win.Add_ContentRendered({
     if (-not (Test-Path $YtDlp) -or -not (Test-Path $FFmpeg)) { Start-Setup $null }
     else {
         Start-SilentUpdate   # quiet self-update on every start (own process, never blocks downloads)
-        Start-AccountCheck
-        Resume-Conversions
+        Start-AccountCheck   # (leftover conversions resume when the quiet yt-dlp update is done)
     }
+    # setups downloaded by an earlier app update
+    Get-ChildItem -LiteralPath $env:TEMP -Filter "YTDownloader2027-Setup-*.exe" -ErrorAction SilentlyContinue | Remove-Item -Force -ErrorAction SilentlyContinue
 })
 
 Switch-Maximize   # open maximized by default (the 16:9 size is kept for "restore")
