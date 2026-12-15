@@ -74,7 +74,7 @@ en = @{
     pl_loading = "Loading list…"; pl_info = "{0} videos · {1} selected"; pl_all = "All"; pl_none = "None"
     pl_many = "{0} playlists"; pl_fail = "Couldn't load this list"; pl_wait = "The list is still loading. Wait a moment, then choose what to download."; pl_none_sel = "Tick at least one video in the list."
     h_name = "FILE NAME"; n_pattern = "Name"; n_auto = "Automatic"; n_at = "Artist - Title"; n_t = "Title"; n_ta = "Title - Artist"; n_ct = "Channel - Title"; n_custom = "Custom"
-    n_fields = "Add a field where the cursor is"; n_presets = "Ready-made patterns"; n_dat = "Date Title"; n_ti = "No. - Title"; o_sb = "SponsorBlock"; o_sb_d = "Cuts parts that viewers marked on sponsor.ajay.app. Ads: sponsors and self-promotion. Music only: also intros, outros and talking in music videos."; sb_off = "Off"; sb_ads = "Ads"; sb_music = "Music only"; notice_done = "Downloads finished"; app_new = "Version {0} is out"; n_folder_name = "Folder name"; fk_playlist = "{playlist} Playlist name"; fk_channel = "{channel} Channel"; fk_today = "{today} Download date"; n_dup = "If another file already has this name"; dup_num = "Add a number: Name (2)"; dup_id = "Add the ID: Name [ID]"; dup_skip = "Skip it"; n_pv_dup = "If that name is already taken"; dup_skipped = "not downloaded, skipped"; n_folder = "Each playlist in its own folder"; si_title = "Sign in to YouTube"; si_desc = "Opens a Google sign-in window. Once you're signed in it closes by itself and downloads use that account."; si_btn = "Sign in"; si_again = "Sign in again"; si_wait = "Sign in in the window that opened. It closes by itself when you're done."; si_done = "Signed in. The sign-in window has been closed."; si_closed = "The sign-in window was closed before you signed in."; si_timeout = "Sign-in took too long, so the window was closed. Try again."; si_nobrowser = "The sign-in window needs Microsoft Edge or Google Chrome."; si_fail = "Couldn't read the sign-in: {0}"; si_out = "Sign out"; si_signed_out = "Signed out. The app now downloads as a guest."; app_upd_tip = "Download and install the new version. The app restarts by itself."; app_upd_dl = "Downloading update… {0}%"; app_upd_inst = "Installing update…"; app_upd_busy = "Update when the downloads finish"; app_upd_fail = "Update failed, opening the download page"
+    n_fields = "Add a field where the cursor is"; n_presets = "Ready-made patterns"; n_dat = "Date Title"; n_ti = "No. - Title"; o_sb = "SponsorBlock"; o_sb_d = "Cuts parts that viewers marked on sponsor.ajay.app. Ads: sponsors and self-promotion. Music only: also intros, outros and talking in music videos."; sb_off = "Off"; sb_ads = "Ads"; sb_music = "Music only"; notice_done = "Downloads finished"; app_new = "Version {0} is out"; n_folder_name = "Folder name"; fk_playlist = "{playlist} Playlist name"; fk_channel = "{channel} Channel"; fk_today = "{today} Download date"; n_dup = "If another file already has this name"; dup_num = "Add a number: Name (2)"; dup_id = "Add the ID: Name [ID]"; dup_skip = "Skip it"; n_pv_dup = "If that name is already taken"; dup_skipped = "not downloaded, skipped"; n_folder = "Each playlist in its own folder"; si_title = "Sign in to YouTube"; si_desc = "Opens a Google sign-in window. Once you're signed in it closes by itself and downloads use that account."; si_btn = "Sign in"; si_again = "Sign in again"; si_wait = "Sign in in the window that opened. It closes by itself when you're done."; si_done = "Signed in. The sign-in window has been closed."; si_closed = "The sign-in window was closed before you signed in."; si_timeout = "Sign-in took too long, so the window was closed. Try again."; si_nobrowser = "The sign-in window needs Microsoft Edge or Google Chrome."; si_fail = "Couldn't read the sign-in: {0}"; si_out = "Sign out"; si_signed_out = "Signed out. The app now downloads as a guest."; app_upd_tip = "Download and install the new version. The app restarts by itself."; app_upd_dl = "Downloading update… {0}%"; app_upd_inst = "Installing update…"; app_upd_busy = "Update when the downloads finish"; app_upd_fail = "Update failed, opening the download page"; conv_wait = "Downloaded, waiting to convert"; conv_left = "Converting the last files… {0} left"; conv_fail = "Conversion failed"
     n_preview = "HOW IT WILL LOOK"; n_pv_list = "From a playlist"; n_pv_single = "Single video"; sample_pl = "My playlist"; sample_title = "Artist - Song Title"; sample_artist = "Artist"; sample_album = "Greatest Hits"
     n_auto_d = "Automatic: audio is named Artist - Title, video by its title."; n_noid = "Two videos with the same name: the second one is skipped."; n_applies = "{index} appears only for playlists, together with the separator after it. Applies to new downloads; downloaded files keep their names."
     tk_title = "{title} Title"; tk_artist = "{artist} Artist"; tk_channel = "{channel} Channel"; tk_album = "{album} Album"; tk_date = "{date} Date"; tk_index = "{index} Playlist no."; tk_id = "{id} YouTube ID"
@@ -163,7 +163,7 @@ sr = @{
     pl_loading = "Učitavam listu…"; pl_info = "{0} videa · {1} izabrano"; pl_all = "Sve"; pl_none = "Ništa"
     pl_many = "{0} plejliste"; pl_fail = "Ne mogu učitati ovu listu"; pl_wait = "Lista se još učitava. Sačekaj trenutak, pa izaberi šta preuzimaš."; pl_none_sel = "Označi bar jedan video sa liste."
     h_name = "NAZIV FAJLA"; n_pattern = "Naziv"; n_auto = "Automatski"; n_at = "Izvođač - Naslov"; n_t = "Naslov"; n_ta = "Naslov - Izvođač"; n_ct = "Kanal - Naslov"; n_custom = "Vlastiti"
-    n_fields = "Dodaj polje tamo gdje je kursor"; n_presets = "Gotovi šabloni"; n_dat = "Datum Naslov"; n_ti = "Broj - Naslov"; o_sb = "SponsorBlock"; o_sb_d = "Izbacuje dijelove koje su gledaoci označili na sponsor.ajay.app. Reklame: sponzori i samopromocija. Samo muzika: i uvodi, odjave i pričanje u muzičkim spotovima."; sb_off = "Isključeno"; sb_ads = "Reklame"; sb_music = "Samo muzika"; notice_done = "Preuzimanje završeno"; app_new = "Izašla je verzija {0}"; n_folder_name = "Naziv foldera"; fk_playlist = "{playlist} Naziv plejliste"; fk_channel = "{channel} Kanal"; fk_today = "{today} Datum preuzimanja"; n_dup = "Ako neki fajl već ima to ime"; dup_num = "Dodaj broj: Ime (2)"; dup_id = "Dodaj ID: Ime [ID]"; dup_skip = "Preskoči"; n_pv_dup = "Ako je to ime već zauzeto"; dup_skipped = "ne preuzima se, preskače se"; n_folder = "Svaka plejlista u svom folderu"; si_title = "Prijava na YouTube"; si_desc = "Otvara Google prozor za prijavu. Kad se prijaviš, zatvori se sam i preuzimanje koristi taj nalog."; si_btn = "Prijavi se"; si_again = "Prijavi se ponovo"; si_wait = "Prijavi se u prozoru koji se otvorio. Zatvoriće se sam kad završiš."; si_done = "Prijavljen si. Prozor za prijavu je zatvoren."; si_closed = "Prozor za prijavu je zatvoren prije nego što si se prijavio."; si_timeout = "Prijava je trajala predugo pa je prozor zatvoren. Pokušaj ponovo."; si_nobrowser = "Za prozor za prijavu treba Microsoft Edge ili Google Chrome."; si_fail = "Ne mogu pročitati prijavu: {0}"; si_out = "Odjavi se"; si_signed_out = "Odjavljen si. Program sad preuzima kao gost."; app_upd_tip = "Preuzmi i instaliraj novu verziju. Program se sam ponovo pokrene."; app_upd_dl = "Preuzimam ažuriranje… {0}%"; app_upd_inst = "Instaliram ažuriranje…"; app_upd_busy = "Ažuriraj kad se preuzimanja završe"; app_upd_fail = "Ažuriranje nije uspjelo, otvaram stranicu za preuzimanje"
+    n_fields = "Dodaj polje tamo gdje je kursor"; n_presets = "Gotovi šabloni"; n_dat = "Datum Naslov"; n_ti = "Broj - Naslov"; o_sb = "SponsorBlock"; o_sb_d = "Izbacuje dijelove koje su gledaoci označili na sponsor.ajay.app. Reklame: sponzori i samopromocija. Samo muzika: i uvodi, odjave i pričanje u muzičkim spotovima."; sb_off = "Isključeno"; sb_ads = "Reklame"; sb_music = "Samo muzika"; notice_done = "Preuzimanje završeno"; app_new = "Izašla je verzija {0}"; n_folder_name = "Naziv foldera"; fk_playlist = "{playlist} Naziv plejliste"; fk_channel = "{channel} Kanal"; fk_today = "{today} Datum preuzimanja"; n_dup = "Ako neki fajl već ima to ime"; dup_num = "Dodaj broj: Ime (2)"; dup_id = "Dodaj ID: Ime [ID]"; dup_skip = "Preskoči"; n_pv_dup = "Ako je to ime već zauzeto"; dup_skipped = "ne preuzima se, preskače se"; n_folder = "Svaka plejlista u svom folderu"; si_title = "Prijava na YouTube"; si_desc = "Otvara Google prozor za prijavu. Kad se prijaviš, zatvori se sam i preuzimanje koristi taj nalog."; si_btn = "Prijavi se"; si_again = "Prijavi se ponovo"; si_wait = "Prijavi se u prozoru koji se otvorio. Zatvoriće se sam kad završiš."; si_done = "Prijavljen si. Prozor za prijavu je zatvoren."; si_closed = "Prozor za prijavu je zatvoren prije nego što si se prijavio."; si_timeout = "Prijava je trajala predugo pa je prozor zatvoren. Pokušaj ponovo."; si_nobrowser = "Za prozor za prijavu treba Microsoft Edge ili Google Chrome."; si_fail = "Ne mogu pročitati prijavu: {0}"; si_out = "Odjavi se"; si_signed_out = "Odjavljen si. Program sad preuzima kao gost."; app_upd_tip = "Preuzmi i instaliraj novu verziju. Program se sam ponovo pokrene."; app_upd_dl = "Preuzimam ažuriranje… {0}%"; app_upd_inst = "Instaliram ažuriranje…"; app_upd_busy = "Ažuriraj kad se preuzimanja završe"; app_upd_fail = "Ažuriranje nije uspjelo, otvaram stranicu za preuzimanje"; conv_wait = "Preuzeto, čeka konverziju"; conv_left = "Konvertujem zadnje fajlove… još {0}"; conv_fail = "Konverzija nije uspjela"
     n_preview = "KAKO ĆE IZGLEDATI"; n_pv_list = "Iz plejliste"; n_pv_single = "Pojedinačni video"; sample_pl = "Moja plejlista"; sample_title = "Izvođač - Naziv pjesme"; sample_artist = "Izvođač"; sample_album = "Najveći hitovi"
     n_auto_d = "Automatski: audio dobija naziv Izvođač - Naslov, video naslov videa."; n_noid = "Dva videa istog naziva: drugi se preskače."; n_applies = "{index} se pojavljuje samo kod plejlista, zajedno sa znakom iza njega. Važi za nova preuzimanja; već preuzeti fajlovi zadržavaju svoje ime."
     tk_title = "{title} Naslov"; tk_artist = "{artist} Izvođač"; tk_channel = "{channel} Kanal"; tk_album = "{album} Album"; tk_date = "{date} Datum"; tk_index = "{index} Broj u plejlisti"; tk_id = "{id} YouTube ID"
@@ -257,6 +257,7 @@ public class QJob : System.ComponentModel.INotifyPropertyChanged {
     public string Detail { get { return _detail; } set { _detail = value; N("Detail"); } }
     public string State  { get { return _state; }  set { _state = value; N("State"); } }
     public string Args { get; set; }
+    public string PostArgs { get; set; }   // audio jobs: the background conversion run, with {INFO} for the info json (null = no pipeline)
     public string Folder { get; set; }
     public string Format { get; set; }
     public int Total { get; set; }
@@ -1986,7 +1987,7 @@ function Update-LibraryList {
     $files = @()
     if (Test-Path -LiteralPath $root) {
         $files = @(Get-ChildItem -LiteralPath $root -Recurse -File -ErrorAction SilentlyContinue |
-            Where-Object { $MediaExt -contains $_.Extension.ToLower() } | Sort-Object LastWriteTime -Descending)
+            Where-Object { $MediaExt -contains $_.Extension.ToLower() -and $_.FullName -notlike "*\$ConvDirName\*" } | Sort-Object LastWriteTime -Descending)
     }
     $sum = 0
     $ids = @{}
@@ -2240,16 +2241,21 @@ function Get-CookieArgs {
 # ---------- yt-dlp arguments ----------
 function Q($s) { '"' + ($s -replace '"', '\"') + '"' }
 
+# The background conversion keeps its files here until they're finished (hidden, inside the download folder)
+$ConvDirName = ".converting"
+
 function Build-Args($urls, $filterIds) {
-    $a = New-Object System.Collections.Generic.List[string]
-    $a.Add("--newline --no-colors --encoding utf-8 --ignore-config")
-    $a.Add("--ffmpeg-location " + (Q $Tools))
+    $script:lastPostArgs = $null
+    $base = New-Object System.Collections.Generic.List[string]   # both runs
+    $base.Add("--newline --no-colors --encoding utf-8 --ignore-config")
+    $base.Add("--ffmpeg-location " + (Q $Tools))
+    $base.Add("--continue --no-overwrites --windows-filenames --trim-filenames 160 --ignore-errors")
+
+    $a = New-Object System.Collections.Generic.List[string]      # the download run
     if ($script:hasNode -and -not $script:hasDeno) { $a.Add("--js-runtimes node") }
     $a.Add("--retries 10 --fragment-retries 10 --extractor-retries 5")
     $a.Add("--retry-sleep exp=2:60 --retry-sleep fragment:exp=1:30")   # back off harder after each failure
     $a.Add("--concurrent-fragments 1")                                  # one connection, like a normal browser
-    $a.Add("--continue --no-overwrites --windows-filenames --trim-filenames 160 --ignore-errors")
-    $a.Add("-P " + (Q $ui.LblFolder.Text))
 
     $pr = $Profiles[(Get-Chip $ui.PnlProt)]
     if ($pr.req -gt 0) { $a.Add(("--sleep-requests {0} --sleep-interval {1} --max-sleep-interval {2} --sleep-subtitles {3}" -f $pr.req, $pr.min, $pr.max, $pr.subs).Replace(",", ".")) }
@@ -2265,52 +2271,79 @@ function Build-Args($urls, $filterIds) {
     $isMusic = @($urls | Where-Object { $_ -match 'music\.youtube\.com' }).Count -gt 0
     $audio = [bool]$ui.RbAudio.IsChecked
     $hasList = @($urls | Where-Object { Test-ListUrl $_ }).Count -gt 0
+    # Audio with the download history on is pipelined: yt-dlp only downloads (and reads the next video right
+    # away) while a second yt-dlp converts the finished ones in the background. The history is needed because
+    # the download run can't see that a converted file already exists.
+    $pipe = $audio -and [bool]$ui.ChkArch.IsChecked
+    $final = $ui.LblFolder.Text
+    $stage = Join-Path $final $ConvDirName
+
     # Playlist videos go into a folder named after the list, single videos straight into the folder.
     # Decided here, not in the template: a "/" inside a field becomes "⧸" (no folder), and an empty
     # or "." folder makes yt-dlp write the thumbnail to the drive root.
     $folder = $(if ($hasList -and $ui.ChkNameFolder.IsChecked) { (Convert-FolderPattern (Get-FolderPattern)) + "/" } else { "" })
+    $name = New-Object System.Collections.Generic.List[string]   # output template: must be the same in both runs
     if ($ui.ChkPl.IsChecked) {
-        $a.Add("--yes-playlist -o " + (Q ($folder + (Get-NameTemplate $audio $true))))
-        if ($ui.RbAudio.IsChecked -and @($urls | Where-Object { Test-ListUrl $_ }).Count) { $a.Add("--parse-metadata " + (Q "playlist_index:%(track_number)s")) }
+        $a.Add("--yes-playlist")
+        $name.Add("-o " + (Q ($folder + (Get-NameTemplate $audio $true))))
+        if ($audio -and $hasList) { $name.Add("--parse-metadata " + (Q "playlist_index:%(track_number)s")) }
     } else {
-        $a.Add("--no-playlist -o " + (Q (Get-NameTemplate $audio $false)))
+        $a.Add("--no-playlist")
+        $name.Add("-o " + (Q (Get-NameTemplate $audio $false)))
     }
+    if ($isMusic -and $audio) { $name.Add("--parse-metadata " + (Q "%(artist,creator,uploader)s:%(album_artist)s")) }
+
+    $pp = New-Object System.Collections.Generic.List[string]     # post-processing (the conversion run when pipelined)
     # Remember which file belongs to which video, so deleting works even without [id] in the name
-    $a.Add("--print-to-file " + (Q "after_move:%(id)s`t%(filepath)s") + " " + (Q $FileMap))
+    $pp.Add("--print-to-file " + (Q "after_move:%(id)s`t%(filepath)s") + " " + (Q $FileMap))
     $dup = Get-DupMode
     if ($dup) {
-        $a.Add("--exec " + (Q "after_move:powershell -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"$DupScript`" -Mode $dup -Map `"$FileMap`" -Id %(id)q -Path %(filepath)q"))
+        $pp.Add("--exec " + (Q "after_move:powershell -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"$DupScript`" -Mode $dup -Map `"$FileMap`" -Id %(id)q -Path %(filepath)q"))
     }
-    if ($isMusic -and $ui.RbAudio.IsChecked) { $a.Add("--parse-metadata " + (Q "%(artist,creator,uploader)s:%(album_artist)s")) }
 
+    $fmtArg = ""
     if ($ui.RbVideo.IsChecked) {
         $fmt = Get-Chip $ui.PnlVFmt; $q = Get-Chip $ui.PnlVQ
         $res = $(if ($q -eq "best") { "" } else { "res:$q" })
-        $a.Add("-f " + (Q "bv*+ba/b"))
+        $fmtArg = "-f " + (Q "bv*+ba/b")
         switch ($fmt) {
-            "mp4"  { $a.Add("-S " + (Q ((@($res, "vcodec:h264", "acodec:aac") | Where-Object { $_ }) -join ",")) + " --merge-output-format mp4 --remux-video mp4") }
-            "webm" { $a.Add("-S " + (Q ((@($res, "vcodec:vp9", "acodec:opus") | Where-Object { $_ }) -join ",")) + " --merge-output-format webm") }
-            "mkv"  { if ($res) { $a.Add("-S " + (Q $res)) }; $a.Add("--merge-output-format mkv --remux-video mkv") }
+            "mp4"  { $pp.Add("-S " + (Q ((@($res, "vcodec:h264", "acodec:aac") | Where-Object { $_ }) -join ",")) + " --merge-output-format mp4 --remux-video mp4") }
+            "webm" { $pp.Add("-S " + (Q ((@($res, "vcodec:vp9", "acodec:opus") | Where-Object { $_ }) -join ",")) + " --merge-output-format webm") }
+            "mkv"  { if ($res) { $pp.Add("-S " + (Q $res)) }; $pp.Add("--merge-output-format mkv --remux-video mkv") }
         }
-        if ($ui.ChkSubs.IsChecked) { $a.Add("--write-subs --sub-langs " + (Q "en.*,sr.*,hr.*,bs.*") + " --embed-subs") }
+        if ($ui.ChkSubs.IsChecked) { $pp.Add("--write-subs --sub-langs " + (Q "en.*,sr.*,hr.*,bs.*") + " --embed-subs") }
     } else {
         $fmt = Get-Chip $ui.PnlAFmt; $aq = Get-Chip $ui.PnlAQ
         if ($fmt -notin @("mp3", "m4a", "opus")) { $aq = "0" }
-        $a.Add("-f " + (Q "ba/b") + " -x --audio-format $fmt --audio-quality $aq")
+        $fmtArg = "-f " + (Q "ba/b")
+        $pp.Add("-x --audio-format $fmt --audio-quality $aq")
     }
     if ($ui.ChkThumb.IsChecked) {
-        $a.Add("--embed-metadata --embed-chapters")
-        $noThumb = ($ui.RbAudio.IsChecked -and (Get-Chip $ui.PnlAFmt) -eq "wav") -or ($ui.RbVideo.IsChecked -and (Get-Chip $ui.PnlVFmt) -eq "webm")
-        if (-not $noThumb) { $a.Add("--embed-thumbnail --convert-thumbnails jpg") }
+        $pp.Add("--embed-metadata --embed-chapters")
+        $noThumb = ($audio -and (Get-Chip $ui.PnlAFmt) -eq "wav") -or ($ui.RbVideo.IsChecked -and (Get-Chip $ui.PnlVFmt) -eq "webm")
+        if (-not $noThumb) { $pp.Add("--embed-thumbnail --convert-thumbnails jpg") }
     }
     # SponsorBlock: cut community-marked segments (ads, or everything that is not music)
     switch (Get-Chip $ui.PnlSb) {
-        "ads"   { $a.Add("--sponsorblock-remove sponsor,selfpromo,interaction") }
-        "music" { $a.Add("--sponsorblock-remove sponsor,selfpromo,interaction,intro,outro,preview,music_offtopic") }
+        "ads"   { $pp.Add("--sponsorblock-remove sponsor,selfpromo,interaction") }
+        "music" { $pp.Add("--sponsorblock-remove sponsor,selfpromo,interaction,intro,outro,preview,music_offtopic") }
     }
-    $a.Add("--")
-    foreach ($u in $urls) { $a.Add((Q $u)) }
-    return ($a -join " ")
+
+    if ($pipe) {
+        # download run: raw audio + its info json into the hidden folder, then a ##PIPE line hands it over
+        $dl = @($base) + "-P " + (Q $stage) + @($a) + @($name) + $fmtArg +
+              "--write-info-json --no-write-playlist-metafiles" +
+              ("--exec " + (Q "after_move:echo ##PIPE %(id)q %(filepath)q"))
+        # conversion run: finds the downloaded file in the temp path, converts it there, then moves it to the folder
+        $script:lastPostArgs = ((@($base) + "-P " + (Q $final) + ("-P " + (Q "temp:$stage")) + @($name) + $fmtArg +
+              "--no-write-info-json" + @($pp) + "--load-info-json {INFO}") -join " ")
+        $all = $dl
+    } else {
+        $all = @($base) + "-P " + (Q $final) + @($a) + @($name) + $fmtArg + @($pp)
+    }
+    $all += "--"
+    foreach ($u in $urls) { $all += (Q $u) }
+    return ($all -join " ")
 }
 
 # ---------- Running yt-dlp ----------
@@ -2364,6 +2397,7 @@ function Start-NextJob {
     if ($script:busy) { return }
     $job = $script:queue | Where-Object { $_.State -eq "waiting" } | Select-Object -First 1
     if (-not $job) {
+        if (Get-ConvPending) { Show-ConvLeft; Update-QueueUi; return }   # the last files are still being converted
         $done = @($script:queue | Where-Object { $_.State -eq "done" }).Count
         $failed = @($script:queue | Where-Object { $_.State -eq "failed" }).Count
         if ($script:curJob -and -not $script:stopped) {
@@ -2536,7 +2570,7 @@ function Remove-QueuedFile($job, $f) {
     $pending = $f.State -in @("waiting", "active")
     if ($pending -and -not $job.Removed.Contains($f.Id)) { $job.Removed.Add($f.Id) }
     if ($f -eq $script:curFile) { $script:curFile = $null }
-    if ($ui.FList.ItemsSource -eq $job.Files -and $script:fCount.ContainsKey($f.State)) { $script:fCount[$f.State]-- }
+    if ([object]::ReferenceEquals($ui.FList.ItemsSource, $job.Files) -and $script:fCount.ContainsKey($f.State)) { $script:fCount[$f.State]-- }
     [void]$job.Files.Remove($f)
     $job.Total = $job.Files.Count
     if ($job.Total -gt 1) { $job.Detail = $job.Format + "  ·  " + (T "q_videos" $job.Total) } else { $job.Detail = $job.Format }
@@ -2709,6 +2743,11 @@ function Handle-Line($line) {
         if ($script:dlTotal) { $ui.LblCount.Text = "$([math]::Min($script:dlIndex, $script:dlTotal)) / $($script:dlTotal)" }
         $ui.LblStatus.Text = T "reading"
     }
+    elseif ($line -match '^##PIPE (\S+) "?(.+?)"?\s*$') {
+        Add-Conversion $script:curJob $Matches[1] $Matches[2].Trim()
+        return   # not worth a log line
+    }
+    elseif ($line -match '^\[Exec\] Executing command: echo ##PIPE') { return }
     elseif ($line -match 'Sleeping ([\d\.]+) seconds') { $ui.LblStatus.Text = T "pause" ([double]::Parse($Matches[1], [Globalization.CultureInfo]::InvariantCulture)) }
     elseif ($script:curFile -and ($line -match '^\[Merger\] Merging formats into "(.+)"$' -or $line -match '^\[(?:ExtractAudio|VideoRemuxer)\].*Destination: (.+)$' -or $line -match '^\[ExtractAudio\] Not converting audio (.+); file is already')) {
         $script:curFile.Path = $Matches[1].Trim()
@@ -2766,6 +2805,101 @@ $timer.Add_Tick({
         }
     }
 })
+
+# ---------- Background conversion (pipelined audio jobs) ----------
+# For each finished download the download run prints "##PIPE <id> <file>". The files are converted one at a time
+# by a second yt-dlp that reads the saved info json, while the download run is already reading the next video.
+$script:convQ = New-Object 'System.Collections.Generic.Queue[object]'
+$script:conv = $null   # the conversion running now
+$convTimer = New-Object Windows.Threading.DispatcherTimer
+$convTimer.Interval = [TimeSpan]::FromMilliseconds(250)
+
+function Get-ConvPending { return $script:convQ.Count + $(if ($script:conv) { 1 } else { 0 }) }
+
+# The file counters belong to the job shown in the files list
+function Set-QFileState($job, $f, $state) {
+    # (ReferenceEquals: -eq on a collection filters its items instead of comparing)
+    if ($job -and [object]::ReferenceEquals($ui.FList.ItemsSource, $job.Files)) { Set-FileState $f $state } else { $f.State = $state }
+}
+
+function Show-ConvLeft {
+    if (-not $script:busy -and $script:curJob -and (Get-ConvPending)) { $ui.LblStatus.Text = T "conv_left" (Get-ConvPending) }
+}
+
+function Add-Conversion($job, [string]$id, [string]$media, [string]$postArgs) {
+    if (-not $postArgs -and $job) { $postArgs = $job.PostArgs }
+    if (-not $postArgs) { return }
+    $info = [IO.Path]::ChangeExtension($media, ".info.json")
+    if (-not (Test-Path -LiteralPath $info)) { return }
+    # a note next to the file, so a conversion cut short by closing the app is finished on the next start
+    try { [IO.File]::WriteAllText([IO.Path]::ChangeExtension($media, ".convert.txt"), $postArgs) } catch {}
+    if ($job) {
+        $sd = Join-Path $job.Folder $ConvDirName
+        try { $di = Get-Item -LiteralPath $sd -Force; if (-not ($di.Attributes -band [IO.FileAttributes]::Hidden)) { $di.Attributes = $di.Attributes -bor [IO.FileAttributes]::Hidden } } catch {}
+    }
+    $f = $null
+    if ($job) { foreach ($x in $job.Files) { if ($x.Id -eq $id) { $f = $x; break } } }
+    if ($f) {
+        if ($f -eq $script:curFile) { $script:curFile = $null }   # downloaded: the next video may start now
+        if ($f.State -ne "active") { Set-QFileState $job $f "active" }
+        $f.Pct = 100; $f.Info = T "conv_wait"
+    }
+    $script:convQ.Enqueue(@{ Job = $job; File = $f; Id = $id; Info = $info; Media = $media; Args = $postArgs.Replace("{INFO}", (Q $info)) })
+    Start-NextConversion
+}
+
+function Start-NextConversion {
+    if ($script:conv -or $script:convQ.Count -eq 0) { return }
+    $c = $script:convQ.Dequeue()
+    $c.Runner = New-Object ProcRunner
+    $c.Runner.Start($YtDlp, $c.Args)
+    $script:conv = $c
+    if ($c.File) { $c.File.Info = T "extracting" }
+    Show-ConvLeft
+    $convTimer.Start()
+}
+
+$convTimer.Add_Tick({
+    $c = $script:conv; if (-not $c) { $convTimer.Stop(); return }
+    $line = $null
+    while ($c.Runner.Lines.TryDequeue([ref]$line)) {
+        if ($line -match '^\[MoveFiles\] Moving file ".+" to "(.+)"$') { $c.Final = $Matches[1] }
+        elseif ($line -match '^\[(EmbedThumbnail|Metadata)\]' -and $c.File) { $c.File.Info = T "embedding" }
+        elseif ($line -match '^ERROR: (?:\[[\w:]+\] )?(?:[\w-]{11}: )?(.+)$') { $c.Error = $Matches[1] }
+    }
+    if ($c.Runner.Running) { return }
+    $convTimer.Stop(); $script:conv = $null
+    $f = $c.File
+    if ($c.Runner.ExitCode -eq 0) {
+        foreach ($p in $c.Info, [IO.Path]::ChangeExtension($c.Media, ".convert.txt")) { Remove-Item -LiteralPath $p -Force -ErrorAction SilentlyContinue }
+        if ($f) {
+            # the duplicate-name step may have renamed it (the map knows the new name)
+            if ($c.Final) { $f.Path = Get-LivePath $c.Final $c.Id }
+            $f.Info = $(try { "{0:0.0} MB" -f ((Get-Item -LiteralPath $f.Path -ErrorAction Stop).Length / 1MB) } catch { "" })
+            Set-QFileState $c.Job $f "done"
+        }
+    } else {
+        $why = $(if ($c.Error) { $c.Error } else { T "conv_fail" })
+        if ($f) { $f.Info = $(if ($why.Length -gt 60) { $why.Substring(0, 57) + "…" } else { $why }); $f.Pct = 0; Set-QFileState $c.Job $f "failed" }
+        Write-Log ("[convert] " + $why)
+    }
+    Start-NextConversion
+    # the queue had nothing left but conversions: now it's really finished
+    if (-not $script:conv -and -not $script:busy) { Start-NextJob }
+    Update-QueueUi
+})
+
+# Conversions cut short last time (the app was closed): finish them now
+function Resume-Conversions {
+    $sd = Join-Path $ui.LblFolder.Text $ConvDirName
+    if (-not (Test-Path -LiteralPath $sd)) { return }
+    foreach ($note in @(Get-ChildItem -LiteralPath $sd -Recurse -Force -File -Filter *.convert.txt -ErrorAction SilentlyContinue)) {
+        $stem = $note.FullName.Substring(0, $note.FullName.Length - ".convert.txt".Length)
+        $media = Get-ChildItem -LiteralPath $note.DirectoryName -Force -File -ErrorAction SilentlyContinue |
+            Where-Object { $_.FullName.StartsWith($stem + ".") -and $_.Name -notmatch '\.(info\.json|convert\.txt|part|ytdl|webp|jpg|png)$' } | Select-Object -First 1
+        if ($media) { Add-Conversion $null "" $media.FullName ([IO.File]::ReadAllText($note.FullName)) }
+    }
+}
 
 # Quiet "yt-dlp -U" on start, in its own runner so it can never collide with a download
 $updTimer = New-Object Windows.Threading.DispatcherTimer
@@ -2844,6 +2978,7 @@ function Start-Download {
     # Snapshot everything into a job — later setting changes don't affect it
     $job = New-Object QJob
     $job.Args = Build-Args $urls
+    $job.PostArgs = $script:lastPostArgs
     $job.Keep = $filterIds
     $job.Folder = $ui.LblFolder.Text
     $job.Total = $total
@@ -2971,11 +3106,11 @@ $relTimer.Add_Tick({
 })
 $relTimer.Start()
 
-$updTimer = New-Object Windows.Threading.DispatcherTimer
-$updTimer.Interval = [TimeSpan]::FromMilliseconds(300)
+$appUpdTimer = New-Object Windows.Threading.DispatcherTimer
+$appUpdTimer.Interval = [TimeSpan]::FromMilliseconds(300)
 
 function Stop-AppUpdate([string]$why) {
-    $updTimer.Stop(); $script:updDl = $null
+    $appUpdTimer.Stop(); $script:updDl = $null
     $ui.AppUpdText.Text = T "app_upd_fail"
     if ($script:rel) { Start-Process $script:rel.Page }
 }
@@ -2985,7 +3120,7 @@ function Start-AppUpdate {
     if (-not $r -or $script:updDl) { return }
     # only an installed copy updates itself (the setup puts uninstall.exe next to the app)
     if (-not $r.Url -or -not (Test-Path (Join-Path $Root "uninstall.exe"))) { Start-Process $r.Page; return }
-    if ($script:busy) { $ui.AppUpdText.Text = T "app_upd_busy"; return }
+    if ($script:busy -or (Get-ConvPending)) { $ui.AppUpdText.Text = T "app_upd_busy"; return }
     $dst = Join-Path $env:TEMP ("YTDownloader2027-Setup-" + $r.Version + ".exe")
     Remove-Item -LiteralPath $dst -Force -ErrorAction SilentlyContinue
     $wc = New-Object Net.WebClient
@@ -2993,17 +3128,17 @@ function Start-AppUpdate {
     try { $task = $wc.DownloadFileTaskAsync([Uri]$r.Url, $dst) } catch { Stop-AppUpdate $_.Exception.Message; return }
     $script:updDl = @{ Task = $task; Path = $dst }
     $ui.AppUpdText.Text = T "app_upd_dl" 0
-    $updTimer.Start()
+    $appUpdTimer.Start()
 }
 
-$updTimer.Add_Tick({
-    $d = $script:updDl; if (-not $d) { $updTimer.Stop(); return }
+$appUpdTimer.Add_Tick({
+    $d = $script:updDl; if (-not $d) { $appUpdTimer.Stop(); return }
     if (-not $d.Task.IsCompleted) {
         $got = $(try { (Get-Item -LiteralPath $d.Path -ErrorAction Stop).Length } catch { 0 })
         $ui.AppUpdText.Text = T "app_upd_dl" ([math]::Min(99, [int](100 * $got / [math]::Max(1, $script:rel.Size))))
         return
     }
-    $updTimer.Stop()
+    $appUpdTimer.Stop()
     if ($d.Task.Status -ne "RanToCompletion") { Stop-AppUpdate "download failed"; return }
     # never run a setup that isn't byte for byte the one published on GitHub
     if ($script:rel.Digest -match '^sha256:([0-9a-fA-F]{64})$') {
@@ -3012,7 +3147,7 @@ $updTimer.Add_Tick({
             Stop-AppUpdate "checksum mismatch"; return
         }
     }
-    if ($script:busy) { $script:updDl = $null; $ui.AppUpdText.Text = T "app_upd_busy"; return }
+    if ($script:busy -or (Get-ConvPending)) { $script:updDl = $null; $ui.AppUpdText.Text = T "app_upd_busy"; return }
     $ui.AppUpdText.Text = T "app_upd_inst"
     try { Start-Process -FilePath $d.Path -ArgumentList "/quiet /launch" } catch { Stop-AppUpdate $_.Exception.Message; return }
     $win.Close()
@@ -3087,6 +3222,7 @@ $win.Add_Closing({
     if ($script:updRunner) { $script:updRunner.Kill() }
     if ($script:plRunner) { $script:plRunner.Kill() }
     if ($script:si) { Close-SignInWindow }
+    if ($script:conv) { $script:conv.Runner.Kill() }
 })
 
 $win.Add_ContentRendered({
@@ -3097,6 +3233,7 @@ $win.Add_ContentRendered({
     else {
         Start-SilentUpdate   # quiet self-update on every start (own process, never blocks downloads)
         Start-AccountCheck
+        Resume-Conversions
     }
 })
 

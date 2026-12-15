@@ -14,6 +14,7 @@ Built on <a href="https://github.com/yt-dlp/yt-dlp">yt-dlp</a>. Free and open so
 - **Video or audio**: MP4, MKV and WebM video up to 4K, or MP3, M4A, Opus, FLAC and WAV audio, with quality presets.
 - **Playlists, albums, mixes and channels**: paste the link, then tick exactly the songs you want.
 - **Queue**: keep adding links while something is downloading; progress also shows on the taskbar button.
+- **Download and convert at the same time**: for audio, the next song is already being read and downloaded while the previous one is converted in the background. A conversion cut short by closing the app finishes on the next start.
 - **Downloaded library**: search your downloads (accents are ignored), play them, open their folder or delete them.
 - **File names your way**: one pattern such as `{artist} - {title}` or `{index} - {title}`, with a live preview. When a name is already taken, add a number, add the video ID, or skip the download.
 - **Playlist folders**: optionally put each playlist in its own folder, named by playlist, channel or date.
