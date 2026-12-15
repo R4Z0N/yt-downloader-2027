@@ -75,7 +75,7 @@ en = @{
     pl_loading = "Loading list…"; pl_info = "{0} videos · {1} selected"; pl_all = "All"; pl_none = "None"
     pl_many = "{0} playlists"; pl_fail = "Couldn't load this list"; pl_wait = "The list is still loading. Wait a moment, then choose what to download."; pl_none_sel = "Tick at least one video in the list."
     h_name = "FILE NAME"; n_pattern = "Name"; n_auto = "Automatic"; n_at = "Artist - Title"; n_t = "Title"; n_ta = "Title - Artist"; n_ct = "Channel - Title"; n_custom = "Custom"
-    n_fields = "Add a field where the cursor is"; n_presets = "Ready-made patterns"; n_dat = "Date Title"; n_ti = "No. - Title"; o_sb = "SponsorBlock"; o_sb_d = "Cuts parts that viewers marked on sponsor.ajay.app. Ads: sponsors and self-promotion. Music only: also intros, outros and talking in music videos."; sb_off = "Off"; sb_ads = "Ads"; sb_music = "Music only"; notice_done = "Downloads finished"; app_new = "Version {0} is out"; n_folder_name = "Folder name"; fk_playlist = "{playlist} Playlist name"; fk_channel = "{channel} Channel"; fk_today = "{today} Download date"; n_dup = "If another file already has this name"; dup_num = "Add a number: Name (2)"; dup_id = "Add the ID: Name [ID]"; dup_skip = "Skip it"; n_pv_dup = "If that name is already taken"; dup_skipped = "not downloaded, skipped"; n_folder = "Each playlist in its own folder"; si_title = "Sign in to YouTube"; si_desc = "Opens a Google sign-in window. Once you're signed in it closes by itself and downloads use that account."; si_btn = "Sign in"; si_again = "Sign in again"; si_wait = "Sign in in the window that opened. It closes by itself when you're done."; si_done = "Signed in. The sign-in window has been closed."; si_closed = "The sign-in window was closed before you signed in."; si_timeout = "Sign-in took too long, so the window was closed. Try again."; si_nobrowser = "The sign-in window needs Microsoft Edge or Google Chrome."; si_fail = "Couldn't read the sign-in: {0}"; si_out = "Sign out"; si_signed_out = "Signed out. The app now downloads as a guest."; app_upd_tip = "Download and install the new version. The app restarts by itself."; app_upd_dl = "Downloading update… {0}%"; app_upd_inst = "Installing update…"; app_upd_busy = "Update when the downloads finish"; app_upd_fail = "Update failed, opening the download page"; conv_wait = "Downloaded, waiting to convert"; conv_left = "Converting the last files… {0} left"; conv_fail = "Conversion failed"
+    n_fields = "Add a field where the cursor is"; n_presets = "Ready-made patterns"; n_dat = "Date Title"; n_ti = "No. - Title"; o_sb = "SponsorBlock"; o_sb_d = "Cuts parts that viewers marked on sponsor.ajay.app. Ads: sponsors and self-promotion. Music only: also intros, outros and talking in music videos."; sb_off = "Off"; sb_ads = "Ads"; sb_music = "Music only"; notice_done = "Downloads finished"; app_new = "Version {0} is out"; n_folder_name = "Folder name"; fk_playlist = "{playlist} Playlist name"; fk_channel = "{channel} Channel"; fk_today = "{today} Download date"; n_dup = "If another file already has this name"; dup_num = "Add a number: Name (2)"; dup_id = "Add the ID: Name [ID]"; dup_skip = "Skip it"; n_pv_dup = "If that name is already taken"; dup_skipped = "not downloaded, skipped"; n_folder = "Each playlist in its own folder"; si_title = "Sign in to YouTube"; si_desc = "Opens a Google sign-in window. Once you're signed in it closes by itself and downloads use that account."; si_btn = "Sign in"; si_again = "Sign in again"; si_wait = "Sign in in the window that opened. It closes by itself when you're done."; si_done = "Signed in. The sign-in window has been closed."; si_closed = "The sign-in window was closed before you signed in."; si_timeout = "Sign-in took too long, so the window was closed. Try again."; si_nobrowser = "The sign-in window needs Microsoft Edge or Google Chrome."; si_fail = "Couldn't read the sign-in: {0}"; si_out = "Sign out"; si_signed_out = "Signed out. The app now downloads as a guest."; app_upd_tip = "Download and install the new version. The app restarts by itself."; app_upd_dl = "Downloading update… {0}%"; app_upd_inst = "Installing update…"; app_upd_busy = "Update when the downloads finish"; app_upd_fail = "Update failed, opening the download page"; conv_wait = "Downloaded, waiting to convert"; conv_left = "Converting the last files… {0} left"; conv_fail = "Conversion failed"; lib_all = "All"; lib_del_pl = "Delete playlist"; del_pl_title = "Delete the whole playlist?"; del_pl_text = "All its files go to the Recycle Bin and are taken out of the download history, so if you add the playlist again it downloads from the start."; lib_del_busy = "Wait until the downloads finish."; hist_sync = "Download history: {0} deleted file(s) will download again"
     n_preview = "HOW IT WILL LOOK"; n_pv_list = "From a playlist"; n_pv_single = "Single video"; sample_pl = "My playlist"; sample_title = "Artist - Song Title"; sample_artist = "Artist"; sample_album = "Greatest Hits"
     n_auto_d = "Automatic: audio is named Artist - Title, video by its title."; n_noid = "Two videos with the same name: the second one is skipped."; n_applies = "{index} appears only for playlists, together with the separator after it. Applies to new downloads; downloaded files keep their names."
     tk_title = "{title} Title"; tk_artist = "{artist} Artist"; tk_channel = "{channel} Channel"; tk_album = "{album} Album"; tk_date = "{date} Date"; tk_index = "{index} Playlist no."; tk_id = "{id} YouTube ID"
@@ -165,7 +165,7 @@ sr = @{
     pl_loading = "Učitavam listu…"; pl_info = "{0} videa · {1} izabrano"; pl_all = "Sve"; pl_none = "Ništa"
     pl_many = "{0} plejliste"; pl_fail = "Ne mogu učitati ovu listu"; pl_wait = "Lista se još učitava. Sačekaj trenutak, pa izaberi šta preuzimaš."; pl_none_sel = "Označi bar jedan video sa liste."
     h_name = "NAZIV FAJLA"; n_pattern = "Naziv"; n_auto = "Automatski"; n_at = "Izvođač - Naslov"; n_t = "Naslov"; n_ta = "Naslov - Izvođač"; n_ct = "Kanal - Naslov"; n_custom = "Vlastiti"
-    n_fields = "Dodaj polje tamo gdje je kursor"; n_presets = "Gotovi šabloni"; n_dat = "Datum Naslov"; n_ti = "Broj - Naslov"; o_sb = "SponsorBlock"; o_sb_d = "Izbacuje dijelove koje su gledaoci označili na sponsor.ajay.app. Reklame: sponzori i samopromocija. Samo muzika: i uvodi, odjave i pričanje u muzičkim spotovima."; sb_off = "Isključeno"; sb_ads = "Reklame"; sb_music = "Samo muzika"; notice_done = "Preuzimanje završeno"; app_new = "Izašla je verzija {0}"; n_folder_name = "Naziv foldera"; fk_playlist = "{playlist} Naziv plejliste"; fk_channel = "{channel} Kanal"; fk_today = "{today} Datum preuzimanja"; n_dup = "Ako neki fajl već ima to ime"; dup_num = "Dodaj broj: Ime (2)"; dup_id = "Dodaj ID: Ime [ID]"; dup_skip = "Preskoči"; n_pv_dup = "Ako je to ime već zauzeto"; dup_skipped = "ne preuzima se, preskače se"; n_folder = "Svaka plejlista u svom folderu"; si_title = "Prijava na YouTube"; si_desc = "Otvara Google prozor za prijavu. Kad se prijaviš, zatvori se sam i preuzimanje koristi taj nalog."; si_btn = "Prijavi se"; si_again = "Prijavi se ponovo"; si_wait = "Prijavi se u prozoru koji se otvorio. Zatvoriće se sam kad završiš."; si_done = "Prijavljen si. Prozor za prijavu je zatvoren."; si_closed = "Prozor za prijavu je zatvoren prije nego što si se prijavio."; si_timeout = "Prijava je trajala predugo pa je prozor zatvoren. Pokušaj ponovo."; si_nobrowser = "Za prozor za prijavu treba Microsoft Edge ili Google Chrome."; si_fail = "Ne mogu pročitati prijavu: {0}"; si_out = "Odjavi se"; si_signed_out = "Odjavljen si. Program sad preuzima kao gost."; app_upd_tip = "Preuzmi i instaliraj novu verziju. Program se sam ponovo pokrene."; app_upd_dl = "Preuzimam ažuriranje… {0}%"; app_upd_inst = "Instaliram ažuriranje…"; app_upd_busy = "Ažuriraj kad se preuzimanja završe"; app_upd_fail = "Ažuriranje nije uspjelo, otvaram stranicu za preuzimanje"; conv_wait = "Preuzeto, čeka konverziju"; conv_left = "Konvertujem zadnje fajlove… još {0}"; conv_fail = "Konverzija nije uspjela"
+    n_fields = "Dodaj polje tamo gdje je kursor"; n_presets = "Gotovi šabloni"; n_dat = "Datum Naslov"; n_ti = "Broj - Naslov"; o_sb = "SponsorBlock"; o_sb_d = "Izbacuje dijelove koje su gledaoci označili na sponsor.ajay.app. Reklame: sponzori i samopromocija. Samo muzika: i uvodi, odjave i pričanje u muzičkim spotovima."; sb_off = "Isključeno"; sb_ads = "Reklame"; sb_music = "Samo muzika"; notice_done = "Preuzimanje završeno"; app_new = "Izašla je verzija {0}"; n_folder_name = "Naziv foldera"; fk_playlist = "{playlist} Naziv plejliste"; fk_channel = "{channel} Kanal"; fk_today = "{today} Datum preuzimanja"; n_dup = "Ako neki fajl već ima to ime"; dup_num = "Dodaj broj: Ime (2)"; dup_id = "Dodaj ID: Ime [ID]"; dup_skip = "Preskoči"; n_pv_dup = "Ako je to ime već zauzeto"; dup_skipped = "ne preuzima se, preskače se"; n_folder = "Svaka plejlista u svom folderu"; si_title = "Prijava na YouTube"; si_desc = "Otvara Google prozor za prijavu. Kad se prijaviš, zatvori se sam i preuzimanje koristi taj nalog."; si_btn = "Prijavi se"; si_again = "Prijavi se ponovo"; si_wait = "Prijavi se u prozoru koji se otvorio. Zatvoriće se sam kad završiš."; si_done = "Prijavljen si. Prozor za prijavu je zatvoren."; si_closed = "Prozor za prijavu je zatvoren prije nego što si se prijavio."; si_timeout = "Prijava je trajala predugo pa je prozor zatvoren. Pokušaj ponovo."; si_nobrowser = "Za prozor za prijavu treba Microsoft Edge ili Google Chrome."; si_fail = "Ne mogu pročitati prijavu: {0}"; si_out = "Odjavi se"; si_signed_out = "Odjavljen si. Program sad preuzima kao gost."; app_upd_tip = "Preuzmi i instaliraj novu verziju. Program se sam ponovo pokrene."; app_upd_dl = "Preuzimam ažuriranje… {0}%"; app_upd_inst = "Instaliram ažuriranje…"; app_upd_busy = "Ažuriraj kad se preuzimanja završe"; app_upd_fail = "Ažuriranje nije uspjelo, otvaram stranicu za preuzimanje"; conv_wait = "Preuzeto, čeka konverziju"; conv_left = "Konvertujem zadnje fajlove… još {0}"; conv_fail = "Konverzija nije uspjela"; lib_all = "Sve"; lib_del_pl = "Obriši plejlistu"; del_pl_title = "Obrisati cijelu plejlistu?"; del_pl_text = "Svi njeni fajlovi idu u korpu za otpatke i brišu se iz istorije preuzimanja, pa se plejlista, ako je ponovo dodaš, skida od početka."; lib_del_busy = "Sačekaj da se preuzimanja završe."; hist_sync = "Istorija preuzimanja: {0} obrisanih fajlova se skida ponovo"
     n_preview = "KAKO ĆE IZGLEDATI"; n_pv_list = "Iz plejliste"; n_pv_single = "Pojedinačni video"; sample_pl = "Moja plejlista"; sample_title = "Izvođač - Naziv pjesme"; sample_artist = "Izvođač"; sample_album = "Najveći hitovi"
     n_auto_d = "Automatski: audio dobija naziv Izvođač - Naslov, video naslov videa."; n_noid = "Dva videa istog naziva: drugi se preskače."; n_applies = "{index} se pojavljuje samo kod plejlista, zajedno sa znakom iza njega. Važi za nova preuzimanja; već preuzeti fajlovi zadržavaju svoje ime."
     tk_title = "{title} Naslov"; tk_artist = "{artist} Izvođač"; tk_channel = "{channel} Kanal"; tk_album = "{album} Album"; tk_date = "{date} Datum"; tk_index = "{index} Broj u plejlisti"; tk_id = "{id} YouTube ID"
@@ -1161,6 +1161,19 @@ public class ProcRunner {
             <TextBlock Style="{StaticResource Icon}" Text="&#xE721;" FontSize="12" Foreground="#5C6290" Margin="13,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False"/>
             <TextBlock x:Name="LibSearchHint" Uid="search_lib" Foreground="#5C6290" FontSize="13" Margin="37,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False"/>
           </Grid>
+          <!-- One chip per playlist folder: filters the list; a picked folder can be deleted as a whole -->
+          <ScrollViewer x:Name="LibFoldersBox" DockPanel.Dock="Top" MaxHeight="92" VerticalScrollBarVisibility="Auto" Margin="0,0,0,6" Visibility="Collapsed">
+            <WrapPanel x:Name="PnlLibFolders"/>
+          </ScrollViewer>
+          <DockPanel x:Name="LibFolderBar" DockPanel.Dock="Top" Margin="2,0,0,10" Visibility="Collapsed">
+            <Button x:Name="BtnLibDelFolder" DockPanel.Dock="Right" Style="{StaticResource Ghost}" Padding="10,6">
+              <StackPanel Orientation="Horizontal">
+                <TextBlock Style="{StaticResource Icon}" Text="&#xE74D;" FontSize="11" Foreground="#FF6B6B" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                <TextBlock Uid="lib_del_pl" Foreground="#FF6B6B" VerticalAlignment="Center"/>
+              </StackPanel>
+            </Button>
+            <TextBlock x:Name="LibFolderInfo" Style="{StaticResource Sub}" VerticalAlignment="Center"/>
+          </DockPanel>
           <TextBlock x:Name="LibEmpty" DockPanel.Dock="Top" Uid="lib_empty" Style="{StaticResource Sub}" Margin="2,10,0,0" Visibility="Collapsed"/>
           <ListBox x:Name="LibList" Background="Transparent" BorderThickness="0"
                    ScrollViewer.HorizontalScrollBarVisibility="Disabled" VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling">
@@ -1985,7 +1998,7 @@ function Test-SearchMatch($item, $query) {
 $script:libItems = New-Object 'System.Collections.ObjectModel.ObservableCollection[QFile]'
 $ui.LibList.ItemsSource = $script:libItems
 $script:libView = [Windows.Data.CollectionViewSource]::GetDefaultView($script:libItems)
-$script:libView.Filter = [Predicate[object]]{ param($o) Test-SearchMatch $o $ui.LibSearch.Text }
+$script:libView.Filter = [Predicate[object]]{ param($o) (Test-SearchMatch $o $ui.LibSearch.Text) -and (-not $script:libSel -or $script:libFolderOf[$o.Path] -eq $script:libSel) }
 $MediaExt = @(".mp3", ".m4a", ".opus", ".flac", ".wav", ".ogg", ".aac", ".mp4", ".mkv", ".webm", ".mov")
 $VideoExt = @(".mp4", ".mkv", ".webm", ".mov")
 
@@ -1994,8 +2007,11 @@ function Format-Bytes($n) {
     return "{0:0.0} MB" -f ($n / 1MB)
 }
 
+$script:libSel = ""          # the folder picked in the library ("" = all)
+$script:libFolderOf = @{}    # file path -> its folder, relative to the download folder ("" = the folder itself)
+
 function Update-LibraryList {
-    $script:libItems.Clear()
+    $script:libItems.Clear(); $script:libFolderOf = @{}
     $root = $ui.LblFolder.Text
     $files = @()
     if (Test-Path -LiteralPath $root) {
@@ -2012,14 +2028,77 @@ function Update-LibraryList {
         $q.Title = $x.BaseName -replace '\s*\[[\w-]{11}\]$', ''
         if ($x.BaseName -match '\[([\w-]{11})\]$') { $q.Id = $Matches[1] } elseif ($ids[$x.FullName]) { $q.Id = $ids[$x.FullName] }
         $rel = $x.DirectoryName.Substring([math]::Min($root.Length, $x.DirectoryName.Length)).TrimStart('\')
+        $script:libFolderOf[$x.FullName] = $rel
         $q.Info = (@($rel, $x.Extension.TrimStart('.').ToUpper(), (Format-Bytes $x.Length), $x.LastWriteTime.ToString("d.M.yyyy HH:mm")) | Where-Object { $_ }) -join "  ·  "
         $q.Path = $x.FullName; $q.State = "done"
         $q.Num = $(if ($VideoExt -contains $x.Extension.ToLower()) { "video" } else { "audio" })
         $script:libItems.Add($q); $sum += $x.Length
     }
     $ui.LibSum.Text = T "lib_sum" $files.Count (Format-Bytes $sum)
+    Update-LibFolders
     Update-LibraryFilter
 }
+
+# Chips: All + one per folder that holds files (playlist folders)
+function Update-LibFolders {
+    $count = @{}
+    foreach ($q in $script:libItems) { $r = $script:libFolderOf[$q.Path]; if ($r) { $count[$r] = 1 + [int]$count[$r] } }
+    $ui.PnlLibFolders.Children.Clear()
+    if ($script:libSel -and -not $count.ContainsKey($script:libSel)) { $script:libSel = "" }
+    if ($count.Count -eq 0) { $ui.LibFoldersBox.Visibility = "Collapsed"; Update-LibFolderBar; return }
+    foreach ($name in @("") + @($count.Keys | Sort-Object)) {
+        $rb = New-Object Windows.Controls.RadioButton
+        $rb.Style = $ChipStyle; $rb.GroupName = "libfolders"; $rb.Tag = $name
+        $rb.Content = $(if ($name) { "$name  ($($count[$name]))" } else { T "lib_all" })
+        $rb.IsChecked = ($name -eq $script:libSel)
+        $rb.Add_Checked({ param($s) $script:libSel = [string]$s.Tag; Update-LibraryFilter; Update-LibFolderBar })
+        [void]$ui.PnlLibFolders.Children.Add($rb)
+    }
+    $ui.LibFoldersBox.Visibility = "Visible"
+    Update-LibFolderBar
+}
+
+function Get-LibFolderItems([string]$rel) {
+    @($script:libItems | Where-Object { $_.State -ne "deleted" -and $script:libFolderOf[$_.Path] -eq $rel })
+}
+
+function Update-LibFolderBar {
+    if (-not $script:libSel) { $ui.LibFolderBar.Visibility = "Collapsed"; return }
+    $items = Get-LibFolderItems $script:libSel
+    $size = 0; foreach ($q in $items) { try { $size += (Get-Item -LiteralPath $q.Path -ErrorAction Stop).Length } catch {} }
+    $ui.LibFolderInfo.Text = T "lib_sum" $items.Count (Format-Bytes $size); $ui.LibFolderInfo.Foreground = $Gray
+    $ui.BtnLibDelFolder.Visibility = $(if ($items.Count) { "Visible" } else { "Collapsed" })
+    $ui.LibFolderBar.Visibility = "Visible"
+}
+
+# Delete a whole playlist folder: to the Recycle Bin, and out of the download history
+function Remove-LibFolder([string]$rel) {
+    if (-not $rel) { return }
+    if ($script:busy -or (Get-ConvPending)) { $ui.LibFolderInfo.Text = T "lib_del_busy"; $ui.LibFolderInfo.Foreground = $Amber; return }
+    $dir = Join-Path $ui.LblFolder.Text $rel
+    $items = Get-LibFolderItems $rel
+    if (-not $items.Count -or -not (Test-Path -LiteralPath $dir)) { return }
+    if (-not (Show-DeleteDialog $null -Folder -FolderName $rel -FolderSub $ui.LibFolderInfo.Text)) { return }
+    # every video of the folder: the IDs the library found, plus everything the map saved into it
+    $ids = New-Object System.Collections.Generic.List[string]
+    foreach ($q in $items) { if ($q.Id) { $ids.Add($q.Id) } }
+    $map = Get-MapPaths
+    $prefix = $dir.TrimEnd('\') + '\'
+    foreach ($k in $map.Keys) { if (@($map[$k] | Where-Object { $_.StartsWith($prefix, [StringComparison]::OrdinalIgnoreCase) }).Count) { $ids.Add($k) } }
+    Add-Type -AssemblyName Microsoft.VisualBasic
+    $paths = @($items | ForEach-Object { $_.Path })
+    $other = @(Get-ChildItem -LiteralPath $dir -Recurse -Force -File -ErrorAction SilentlyContinue | Where-Object { $paths -notcontains $_.FullName -and $_.Extension -notin @(".jpg", ".webp", ".png", ".part", ".ytdl", ".json") })
+    if ($other.Count -eq 0) {
+        # nothing else of the user's in it: the folder goes to the Recycle Bin as one item
+        [Microsoft.VisualBasic.FileIO.FileSystem]::DeleteDirectory($dir, "OnlyErrorDialogs", "SendToRecycleBin")
+    } else {
+        foreach ($p in $paths) { if (Test-Path -LiteralPath $p) { [Microsoft.VisualBasic.FileIO.FileSystem]::DeleteFile($p, "OnlyErrorDialogs", "SendToRecycleBin") } }
+    }
+    [void](Remove-FromArchive $ids)
+    $script:libSel = ""
+    Update-LibraryList
+}
+$ui.BtnLibDelFolder.Add_Click({ Remove-LibFolder $script:libSel })
 
 function Update-LibraryFilter {
     $script:libView.Refresh()
@@ -2442,6 +2521,7 @@ function Start-NextJob {
     Show-JobFiles $job
     New-Item -ItemType Directory -Force $job.Folder | Out-Null
     $ui.TxtLog.Clear()
+    try { Sync-Archive } catch {}
     Show-Progress $job.Title (T "connecting")
     Write-Log "yt-dlp $(Get-JobArgs $job)`r`n"
     Start-Runner $YtDlp (Get-JobArgs $job) "download" $null
@@ -2605,15 +2685,20 @@ function Remove-QueuedFile($job, $f) {
 
 # Delete a downloaded file (to the Recycle Bin) and forget it in the archive so it can be fetched again
 # Themed "delete this file?" dialog (replaces the grey system message box). Returns $true on Delete.
-function Show-DeleteDialog($path) {
-    $fi = Get-Item -LiteralPath $path -ErrorAction SilentlyContinue
-    $title = [IO.Path]::GetFileNameWithoutExtension($path) -replace '\s*\[[\w-]{11}\]$', ''
-    $sub = (@(
-        $(if ($fi) { $fi.Directory.Name }),
-        [IO.Path]::GetExtension($path).TrimStart('.').ToUpper(),
-        $(if ($fi) { Format-Bytes $fi.Length })
-    ) | Where-Object { $_ }) -join "  ·  "
-    $isVideo = $VideoExt -contains [IO.Path]::GetExtension($path).ToLower()
+# One file (path), or a whole playlist folder (-Folder with its name and summary)
+function Show-DeleteDialog($path, [switch]$Folder, [string]$FolderName, [string]$FolderSub) {
+    if ($Folder) {
+        $title = $FolderName; $sub = $FolderSub; $isVideo = $false
+    } else {
+        $fi = Get-Item -LiteralPath $path -ErrorAction SilentlyContinue
+        $title = [IO.Path]::GetFileNameWithoutExtension($path) -replace '\s*\[[\w-]{11}\]$', ''
+        $sub = (@(
+            $(if ($fi) { $fi.Directory.Name }),
+            [IO.Path]::GetExtension($path).TrimStart('.').ToUpper(),
+            $(if ($fi) { Format-Bytes $fi.Length })
+        ) | Where-Object { $_ }) -join "  ·  "
+        $isVideo = $VideoExt -contains [IO.Path]::GetExtension($path).ToLower()
+    }
     [xml]$dx = @"
 <Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         WindowStyle="None" AllowsTransparency="True" Background="Transparent" ResizeMode="NoResize"
@@ -2667,12 +2752,13 @@ function Show-DeleteDialog($path) {
 "@
     $dlg = [Windows.Markup.XamlReader]::Load((New-Object System.Xml.XmlNodeReader $dx))
     $dlg.Owner = $win
-    $dlg.FindName("DTitle").Text = T "del_title"
+    $dlg.FindName("DTitle").Text = $(if ($Folder) { T "del_pl_title" } else { T "del_title" })
     $dlg.FindName("DName").Text = $title
     $dlg.FindName("DSub").Text = $sub
-    $dlg.FindName("DText").Text = T "del_text"
+    $dlg.FindName("DText").Text = $(if ($Folder) { T "del_pl_text" } else { T "del_text" })
     if ($isVideo) { $dlg.FindName("DIcon").Text = [string][char]0xE714 }
-    $ok = $dlg.FindName("DOk"); $ok.Content = T "del_ok"
+    if ($Folder) { $dlg.FindName("DIcon").Text = [string][char]0xE8B7 }
+    $ok = $dlg.FindName("DOk"); $ok.Content = $(if ($Folder) { T "lib_del_pl" } else { T "del_ok" })
     $dlg.FindName("DCancel").Content = T "cancel"
     $ok.Add_Click({ $dlg.DialogResult = $true })
     $dlg.Add_ContentRendered({ [void]$dlg.FindName("DCancel").Focus() })   # safe default: Enter/Space won't delete by accident
@@ -2694,6 +2780,43 @@ function Remove-DownloadedFile($path, $id) {
         Set-Content $Archive $keep -Encoding ascii
     }
     return $true
+}
+
+# "id -> every path it was saved under", from the ID map (ordinal keys: YouTube IDs are case-sensitive)
+function Get-MapPaths {
+    $map = New-Object 'System.Collections.Generic.Dictionary[string,System.Collections.Generic.List[string]]' ([StringComparer]::Ordinal)
+    if (Test-Path -LiteralPath $FileMap) {
+        foreach ($ln in [IO.File]::ReadAllLines($FileMap, [Text.Encoding]::UTF8)) {
+            $p = $ln -split "`t", 2
+            if ($p.Count -eq 2) { if (-not $map.ContainsKey($p[0])) { $map[$p[0]] = New-Object System.Collections.Generic.List[string] }; $map[$p[0]].Add($p[1]) }
+        }
+    }
+    return ,$map
+}
+
+# Takes videos out of the download history (archive lines are "youtube <id>")
+function Remove-FromArchive($ids) {
+    if (-not $ids -or -not (Test-Path -LiteralPath $Archive)) { return 0 }
+    $drop = New-Object 'System.Collections.Generic.HashSet[string]' ([StringComparer]::Ordinal)
+    foreach ($i in $ids) { if ($i) { [void]$drop.Add([string]$i) } }
+    $lines = [IO.File]::ReadAllLines($Archive, [Text.Encoding]::UTF8)
+    $keep = @($lines | Where-Object { -not $drop.Contains(($_ -split ' ', 2)[-1]) })
+    if ($keep.Count -ne $lines.Count) { [IO.File]::WriteAllLines($Archive, [string[]]$keep) }
+    return ($lines.Count - $keep.Count)
+}
+
+# Files deleted outside the app (one song or a whole playlist folder) must not stay "already downloaded":
+# before each run, history entries whose saved files are all gone are dropped, so they download again.
+# Videos the map doesn't know (or still being converted) are left alone.
+function Sync-Archive {
+    if (-not (Test-Path -LiteralPath $Archive)) { return }
+    $map = Get-MapPaths
+    $gone = foreach ($ln in [IO.File]::ReadAllLines($Archive, [Text.Encoding]::UTF8)) {
+        $id = ($ln -split ' ', 2)[-1]
+        if ($map.ContainsKey($id) -and -not @($map[$id] | Where-Object { Test-Path -LiteralPath $_ }).Count) { $id }
+    }
+    $n = Remove-FromArchive @($gone)
+    if ($n) { Write-Log (T "hist_sync" $n) }
 }
 
 # The path a row remembers can change when rename-dup.ps1 renames the file; the ID map knows the new one
