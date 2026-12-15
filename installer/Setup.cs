@@ -4,6 +4,7 @@
 //
 //   Setup.exe                      install wizard
 //   Setup.exe /quiet               install or update without a window (keeps the current install's scope)
+//   Setup.exe /quiet /launch       the same, then start the app (the app's own update uses this)
 //   uninstall.exe /uninstall       uninstall wizard (the setup copies itself into the program folder as uninstall.exe)
 //   uninstall.exe /uninstall /quiet
 //
@@ -616,8 +617,16 @@ static class Setup {
             string desktopDir = Environment.GetFolderPath(allUsers ? Environment.SpecialFolder.CommonDesktopDirectory : Environment.SpecialFolder.DesktopDirectory);
             bool desktop = existing == null || File.Exists(Path.Combine(desktopDir, Runner.App + ".lnk"));
             string a = Runner.InstallArgs(target, allUsers, desktop, false), error;
-            try { return allUsers && !Runner.IsAdmin() ? Runner.RunElevated("install.ps1", a, null, out error) : Runner.RunScript("install.ps1", a, null, out error); }
-            catch { return 1; }
+            int rc;
+            try { rc = allUsers && !Runner.IsAdmin() ? Runner.RunElevated("install.ps1", a, null, out error) : Runner.RunScript("install.ps1", a, null, out error); }
+            catch { rc = 1; }   // includes a declined administrator prompt
+            // /launch (used by the app's own update): start the app again, the new version or, if that failed, the old one.
+            // This process is not elevated, so neither is the app.
+            if (Has(args, "/launch")) {
+                string exe = Path.Combine(target, Runner.App + ".exe");
+                try { if (File.Exists(exe)) Process.Start(new ProcessStartInfo(exe) { WorkingDirectory = target }); } catch { }
+            }
+            return rc;
         }
 
         Application.EnableVisualStyles();

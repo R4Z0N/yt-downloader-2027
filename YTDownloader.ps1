@@ -74,7 +74,7 @@ en = @{
     pl_loading = "Loading list…"; pl_info = "{0} videos · {1} selected"; pl_all = "All"; pl_none = "None"
     pl_many = "{0} playlists"; pl_fail = "Couldn't load this list"; pl_wait = "The list is still loading. Wait a moment, then choose what to download."; pl_none_sel = "Tick at least one video in the list."
     h_name = "FILE NAME"; n_pattern = "Name"; n_auto = "Automatic"; n_at = "Artist - Title"; n_t = "Title"; n_ta = "Title - Artist"; n_ct = "Channel - Title"; n_custom = "Custom"
-    n_fields = "Add a field where the cursor is"; n_presets = "Ready-made patterns"; n_dat = "Date Title"; n_ti = "No. - Title"; o_sb = "SponsorBlock"; o_sb_d = "Cuts parts that viewers marked on sponsor.ajay.app. Ads: sponsors and self-promotion. Music only: also intros, outros and talking in music videos."; sb_off = "Off"; sb_ads = "Ads"; sb_music = "Music only"; notice_done = "Downloads finished"; app_new = "Version {0} is out"; n_folder_name = "Folder name"; fk_playlist = "{playlist} Playlist name"; fk_channel = "{channel} Channel"; fk_today = "{today} Download date"; n_dup = "If another file already has this name"; dup_num = "Add a number: Name (2)"; dup_id = "Add the ID: Name [ID]"; dup_skip = "Skip it"; n_pv_dup = "If that name is already taken"; dup_skipped = "not downloaded, skipped"; n_folder = "Each playlist in its own folder"; si_title = "Sign in to YouTube"; si_desc = "Opens a Google sign-in window. Once you're signed in it closes by itself and downloads use that account."; si_btn = "Sign in"; si_again = "Sign in again"; si_wait = "Sign in in the window that opened. It closes by itself when you're done."; si_done = "Signed in. The sign-in window has been closed."; si_closed = "The sign-in window was closed before you signed in."; si_timeout = "Sign-in took too long, so the window was closed. Try again."; si_nobrowser = "The sign-in window needs Microsoft Edge or Google Chrome."; si_fail = "Couldn't read the sign-in: {0}"; si_out = "Sign out"; si_signed_out = "Signed out. The app now downloads as a guest."
+    n_fields = "Add a field where the cursor is"; n_presets = "Ready-made patterns"; n_dat = "Date Title"; n_ti = "No. - Title"; o_sb = "SponsorBlock"; o_sb_d = "Cuts parts that viewers marked on sponsor.ajay.app. Ads: sponsors and self-promotion. Music only: also intros, outros and talking in music videos."; sb_off = "Off"; sb_ads = "Ads"; sb_music = "Music only"; notice_done = "Downloads finished"; app_new = "Version {0} is out"; n_folder_name = "Folder name"; fk_playlist = "{playlist} Playlist name"; fk_channel = "{channel} Channel"; fk_today = "{today} Download date"; n_dup = "If another file already has this name"; dup_num = "Add a number: Name (2)"; dup_id = "Add the ID: Name [ID]"; dup_skip = "Skip it"; n_pv_dup = "If that name is already taken"; dup_skipped = "not downloaded, skipped"; n_folder = "Each playlist in its own folder"; si_title = "Sign in to YouTube"; si_desc = "Opens a Google sign-in window. Once you're signed in it closes by itself and downloads use that account."; si_btn = "Sign in"; si_again = "Sign in again"; si_wait = "Sign in in the window that opened. It closes by itself when you're done."; si_done = "Signed in. The sign-in window has been closed."; si_closed = "The sign-in window was closed before you signed in."; si_timeout = "Sign-in took too long, so the window was closed. Try again."; si_nobrowser = "The sign-in window needs Microsoft Edge or Google Chrome."; si_fail = "Couldn't read the sign-in: {0}"; si_out = "Sign out"; si_signed_out = "Signed out. The app now downloads as a guest."; app_upd_tip = "Download and install the new version. The app restarts by itself."; app_upd_dl = "Downloading update… {0}%"; app_upd_inst = "Installing update…"; app_upd_busy = "Update when the downloads finish"; app_upd_fail = "Update failed, opening the download page"
     n_preview = "HOW IT WILL LOOK"; n_pv_list = "From a playlist"; n_pv_single = "Single video"; sample_pl = "My playlist"; sample_title = "Artist - Song Title"; sample_artist = "Artist"; sample_album = "Greatest Hits"
     n_auto_d = "Automatic: audio is named Artist - Title, video by its title."; n_noid = "Two videos with the same name: the second one is skipped."; n_applies = "{index} appears only for playlists, together with the separator after it. Applies to new downloads; downloaded files keep their names."
     tk_title = "{title} Title"; tk_artist = "{artist} Artist"; tk_channel = "{channel} Channel"; tk_album = "{album} Album"; tk_date = "{date} Date"; tk_index = "{index} Playlist no."; tk_id = "{id} YouTube ID"
@@ -163,7 +163,7 @@ sr = @{
     pl_loading = "Učitavam listu…"; pl_info = "{0} videa · {1} izabrano"; pl_all = "Sve"; pl_none = "Ništa"
     pl_many = "{0} plejliste"; pl_fail = "Ne mogu učitati ovu listu"; pl_wait = "Lista se još učitava. Sačekaj trenutak, pa izaberi šta preuzimaš."; pl_none_sel = "Označi bar jedan video sa liste."
     h_name = "NAZIV FAJLA"; n_pattern = "Naziv"; n_auto = "Automatski"; n_at = "Izvođač - Naslov"; n_t = "Naslov"; n_ta = "Naslov - Izvođač"; n_ct = "Kanal - Naslov"; n_custom = "Vlastiti"
-    n_fields = "Dodaj polje tamo gdje je kursor"; n_presets = "Gotovi šabloni"; n_dat = "Datum Naslov"; n_ti = "Broj - Naslov"; o_sb = "SponsorBlock"; o_sb_d = "Izbacuje dijelove koje su gledaoci označili na sponsor.ajay.app. Reklame: sponzori i samopromocija. Samo muzika: i uvodi, odjave i pričanje u muzičkim spotovima."; sb_off = "Isključeno"; sb_ads = "Reklame"; sb_music = "Samo muzika"; notice_done = "Preuzimanje završeno"; app_new = "Izašla je verzija {0}"; n_folder_name = "Naziv foldera"; fk_playlist = "{playlist} Naziv plejliste"; fk_channel = "{channel} Kanal"; fk_today = "{today} Datum preuzimanja"; n_dup = "Ako neki fajl već ima to ime"; dup_num = "Dodaj broj: Ime (2)"; dup_id = "Dodaj ID: Ime [ID]"; dup_skip = "Preskoči"; n_pv_dup = "Ako je to ime već zauzeto"; dup_skipped = "ne preuzima se, preskače se"; n_folder = "Svaka plejlista u svom folderu"; si_title = "Prijava na YouTube"; si_desc = "Otvara Google prozor za prijavu. Kad se prijaviš, zatvori se sam i preuzimanje koristi taj nalog."; si_btn = "Prijavi se"; si_again = "Prijavi se ponovo"; si_wait = "Prijavi se u prozoru koji se otvorio. Zatvoriće se sam kad završiš."; si_done = "Prijavljen si. Prozor za prijavu je zatvoren."; si_closed = "Prozor za prijavu je zatvoren prije nego što si se prijavio."; si_timeout = "Prijava je trajala predugo pa je prozor zatvoren. Pokušaj ponovo."; si_nobrowser = "Za prozor za prijavu treba Microsoft Edge ili Google Chrome."; si_fail = "Ne mogu pročitati prijavu: {0}"; si_out = "Odjavi se"; si_signed_out = "Odjavljen si. Program sad preuzima kao gost."
+    n_fields = "Dodaj polje tamo gdje je kursor"; n_presets = "Gotovi šabloni"; n_dat = "Datum Naslov"; n_ti = "Broj - Naslov"; o_sb = "SponsorBlock"; o_sb_d = "Izbacuje dijelove koje su gledaoci označili na sponsor.ajay.app. Reklame: sponzori i samopromocija. Samo muzika: i uvodi, odjave i pričanje u muzičkim spotovima."; sb_off = "Isključeno"; sb_ads = "Reklame"; sb_music = "Samo muzika"; notice_done = "Preuzimanje završeno"; app_new = "Izašla je verzija {0}"; n_folder_name = "Naziv foldera"; fk_playlist = "{playlist} Naziv plejliste"; fk_channel = "{channel} Kanal"; fk_today = "{today} Datum preuzimanja"; n_dup = "Ako neki fajl već ima to ime"; dup_num = "Dodaj broj: Ime (2)"; dup_id = "Dodaj ID: Ime [ID]"; dup_skip = "Preskoči"; n_pv_dup = "Ako je to ime već zauzeto"; dup_skipped = "ne preuzima se, preskače se"; n_folder = "Svaka plejlista u svom folderu"; si_title = "Prijava na YouTube"; si_desc = "Otvara Google prozor za prijavu. Kad se prijaviš, zatvori se sam i preuzimanje koristi taj nalog."; si_btn = "Prijavi se"; si_again = "Prijavi se ponovo"; si_wait = "Prijavi se u prozoru koji se otvorio. Zatvoriće se sam kad završiš."; si_done = "Prijavljen si. Prozor za prijavu je zatvoren."; si_closed = "Prozor za prijavu je zatvoren prije nego što si se prijavio."; si_timeout = "Prijava je trajala predugo pa je prozor zatvoren. Pokušaj ponovo."; si_nobrowser = "Za prozor za prijavu treba Microsoft Edge ili Google Chrome."; si_fail = "Ne mogu pročitati prijavu: {0}"; si_out = "Odjavi se"; si_signed_out = "Odjavljen si. Program sad preuzima kao gost."; app_upd_tip = "Preuzmi i instaliraj novu verziju. Program se sam ponovo pokrene."; app_upd_dl = "Preuzimam ažuriranje… {0}%"; app_upd_inst = "Instaliram ažuriranje…"; app_upd_busy = "Ažuriraj kad se preuzimanja završe"; app_upd_fail = "Ažuriranje nije uspjelo, otvaram stranicu za preuzimanje"
     n_preview = "KAKO ĆE IZGLEDATI"; n_pv_list = "Iz plejliste"; n_pv_single = "Pojedinačni video"; sample_pl = "Moja plejlista"; sample_title = "Izvođač - Naziv pjesme"; sample_artist = "Izvođač"; sample_album = "Najveći hitovi"
     n_auto_d = "Automatski: audio dobija naziv Izvođač - Naslov, video naslov videa."; n_noid = "Dva videa istog naziva: drugi se preskače."; n_applies = "{index} se pojavljuje samo kod plejlista, zajedno sa znakom iza njega. Važi za nova preuzimanja; već preuzeti fajlovi zadržavaju svoje ime."
     tk_title = "{title} Naslov"; tk_artist = "{artist} Izvođač"; tk_channel = "{channel} Kanal"; tk_album = "{album} Album"; tk_date = "{date} Datum"; tk_index = "{index} Broj u plejlisti"; tk_id = "{id} YouTube ID"
@@ -2939,8 +2939,11 @@ function Show-Notice([string]$title, [string]$text) {
 }
 
 # ---------- New app version on GitHub ----------
-# Asked once at start, in the background; the pill in the title bar opens the release page
-$script:relTask = $null
+# Asked once at start, in the background. Clicking the pill downloads the new setup, checks its SHA-256 against the
+# digest GitHub publishes for it, runs it quietly (it keeps the install's place, scope and settings; an install for
+# everyone asks for administrator permission) and the setup starts the new version. A portable or source copy only
+# opens the release page.
+$script:relTask = $null; $script:rel = $null; $script:updDl = $null
 if ($RepoSlug -notmatch '@') {
     try {
         $wc = New-Object Net.WebClient
@@ -2958,14 +2961,63 @@ $relTimer.Add_Tick({
         $r = $script:relTask.Result | ConvertFrom-Json
         $latest = ([string]$r.tag_name).TrimStart("v")
         if ([version]$latest -gt [version]$AppVersion) {
-            $script:relUrl = [string]$r.html_url
+            $asset = @($r.assets) | Where-Object { $_.name -like "*Setup.exe" } | Select-Object -First 1
+            $script:rel = @{ Version = $latest; Page = [string]$r.html_url; Url = [string]$asset.browser_download_url; Size = [long]$asset.size; Digest = [string]$asset.digest }
             $ui.AppUpdText.Text = T "app_new" $latest
+            $ui.BtnAppUpd.ToolTip = T "app_upd_tip"
             $ui.BtnAppUpd.Visibility = "Visible"
         }
     } catch {}
 })
 $relTimer.Start()
-$ui.BtnAppUpd.Add_Click({ if ($script:relUrl) { Start-Process $script:relUrl } })
+
+$updTimer = New-Object Windows.Threading.DispatcherTimer
+$updTimer.Interval = [TimeSpan]::FromMilliseconds(300)
+
+function Stop-AppUpdate([string]$why) {
+    $updTimer.Stop(); $script:updDl = $null
+    $ui.AppUpdText.Text = T "app_upd_fail"
+    if ($script:rel) { Start-Process $script:rel.Page }
+}
+
+function Start-AppUpdate {
+    $r = $script:rel
+    if (-not $r -or $script:updDl) { return }
+    # only an installed copy updates itself (the setup puts uninstall.exe next to the app)
+    if (-not $r.Url -or -not (Test-Path (Join-Path $Root "uninstall.exe"))) { Start-Process $r.Page; return }
+    if ($script:busy) { $ui.AppUpdText.Text = T "app_upd_busy"; return }
+    $dst = Join-Path $env:TEMP ("YTDownloader2027-Setup-" + $r.Version + ".exe")
+    Remove-Item -LiteralPath $dst -Force -ErrorAction SilentlyContinue
+    $wc = New-Object Net.WebClient
+    $wc.Headers.Add("User-Agent", "YT-Downloader-2027")
+    try { $task = $wc.DownloadFileTaskAsync([Uri]$r.Url, $dst) } catch { Stop-AppUpdate $_.Exception.Message; return }
+    $script:updDl = @{ Task = $task; Path = $dst }
+    $ui.AppUpdText.Text = T "app_upd_dl" 0
+    $updTimer.Start()
+}
+
+$updTimer.Add_Tick({
+    $d = $script:updDl; if (-not $d) { $updTimer.Stop(); return }
+    if (-not $d.Task.IsCompleted) {
+        $got = $(try { (Get-Item -LiteralPath $d.Path -ErrorAction Stop).Length } catch { 0 })
+        $ui.AppUpdText.Text = T "app_upd_dl" ([math]::Min(99, [int](100 * $got / [math]::Max(1, $script:rel.Size))))
+        return
+    }
+    $updTimer.Stop()
+    if ($d.Task.Status -ne "RanToCompletion") { Stop-AppUpdate "download failed"; return }
+    # never run a setup that isn't byte for byte the one published on GitHub
+    if ($script:rel.Digest -match '^sha256:([0-9a-fA-F]{64})$') {
+        if ((Get-FileHash -LiteralPath $d.Path -Algorithm SHA256).Hash -ne $Matches[1]) {
+            Remove-Item -LiteralPath $d.Path -Force -ErrorAction SilentlyContinue
+            Stop-AppUpdate "checksum mismatch"; return
+        }
+    }
+    if ($script:busy) { $script:updDl = $null; $ui.AppUpdText.Text = T "app_upd_busy"; return }
+    $ui.AppUpdText.Text = T "app_upd_inst"
+    try { Start-Process -FilePath $d.Path -ArgumentList "/quiet /launch" } catch { Stop-AppUpdate $_.Exception.Message; return }
+    $win.Close()
+})
+$ui.BtnAppUpd.Add_Click({ Start-AppUpdate })
 $ui.BtnBrowse.Add_Click({
     $d = New-Object System.Windows.Forms.FolderBrowserDialog
     $d.SelectedPath = $ui.LblFolder.Text; $d.Description = T "pick_folder"

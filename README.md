@@ -24,7 +24,7 @@ Built on <a href="https://github.com/yt-dlp/yt-dlp">yt-dlp</a>. Free and open so
 - **Optional sign-in**: click **Sign in** and a Google sign-in window opens; when you're signed in it closes by itself and downloads use that account (needs Microsoft Edge or Google Chrome). A browser's session or a `cookies.txt` file work too. Guest mode is the default.
 - **Drag and drop** links onto the window, or copy a link and it is filled in for you.
 - **English and Serbian** interface.
-- **Updates**: yt-dlp updates with one click; the app tells you when a new version is out.
+- **Updates**: yt-dlp updates with one click. When a new version of the app is out, click the green pill in the title bar: the app downloads it, checks its SHA-256 against the one GitHub publishes, installs it and restarts.
 
 ![Settings](docs/settings.png)
 
