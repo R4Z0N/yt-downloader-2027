@@ -12,7 +12,7 @@ Built on <a href="https://github.com/yt-dlp/yt-dlp">yt-dlp</a>. Free and open so
 ## Features
 
 - **Video or audio**: MP4, MKV and WebM video up to 4K, or MP3, M4A, Opus, FLAC and WAV audio, with quality presets.
-- **Playlists, albums, mixes and channels**: paste the link and the songs show up right away while the list is read. Tick exactly the ones you want, search inside the list, Shift+click to tick a range, and read the list again at any time. Songs you already have are marked and left unticked. Click Download while the list is still loading and it starts as soon as the list is read.
+- **Playlists, albums, mixes and channels**: paste the link and the songs show up right away while the list is read. While songs download, the next few are already being prepared, so each one starts the moment the previous is done. Tick exactly the ones you want, search inside the list, Shift+click to tick a range, and read the list again at any time. Songs you already have are marked and left unticked; songs whose files you deleted show as new again. Click Download while the list is still loading and it starts as soon as the list is read.
 - **Queue**: keep adding links while something is downloading; progress also shows on the taskbar button, and a Windows notification tells you when everything is done.
 - **Several downloads at once (optional, at your own risk)**: download up to 10 songs or videos of a playlist at the same time, and click the lightning button on any waiting file to start it right away. Type any number up to 50 if 10 is not enough. More downloads at once make it more likely that YouTube slows you down or asks you to sign in.
 - **Download and convert at the same time**: for audio, downloading never waits for converting. The next songs download while finished ones are converted in the background, several at once. A conversion cut short by closing the app finishes on the next start.
@@ -26,6 +26,7 @@ Built on <a href="https://github.com/yt-dlp/yt-dlp">yt-dlp</a>. Free and open so
 - **Optional sign-in**: click **Sign in** and a Google sign-in window opens; when you're signed in it closes by itself and downloads use that account (needs Microsoft Edge or Google Chrome). A browser's session or a `cookies.txt` file work too. Guest mode is the default.
 - **Try again**: failed files get a retry button, and one click retries every failed file of a list. Errors are explained in plain words (sign-in needed, video removed, network problem…), with the full yt-dlp output in the details log.
 - **Safe closing**: closing the window while downloads run asks first.
+- **Report a problem**: the link at the bottom of the sidebar opens a new GitHub issue filled in with the app version, the main settings, recent errors and the end of the details log, with your folder and account names taken out. Nothing is sent until you submit it. The link turns amber when the app has run into an error, and the app keeps running instead of stopping.
 - **Keyboard**: Ctrl+V adds links from anywhere, Ctrl+Enter downloads, Ctrl+1–4 switch tabs, Ctrl+F searches the page you're on.
 - **Drag and drop** links onto the window, or copy a link and it is filled in for you.
 - **English and Serbian** interface.
@@ -60,7 +61,7 @@ YTDownloader2027-Setup.exe /quiet
 | What | Where |
 | --- | --- |
 | Program | `C:\Program Files\YT Downloader 2027` or `%LOCALAPPDATA%\Programs\YT Downloader 2027` |
-| Settings, download history, yt-dlp and FFmpeg | `%LOCALAPPDATA%\YT Downloader 2027` |
+| Settings, download history, error log (`errors.log`), yt-dlp and FFmpeg | `%LOCALAPPDATA%\YT Downloader 2027` |
 | Your downloads | `Downloads\YT Downloader 2027` by default (change it in Settings) |
 
 **Portable mode**: put an empty file named `portable` next to `YTDownloader.ps1` and everything is kept in that folder instead.
@@ -101,6 +102,8 @@ YT Downloader 2027 has no accounts, ads, analytics or telemetry. It only connect
 - YouTube, through yt-dlp, to download what you ask for;
 - GitHub, to download and update yt-dlp and FFmpeg and to check for a new version of this app;
 - sponsor.ajay.app, only when SponsorBlock is turned on.
+
+Errors are written only to `errors.log` on your computer. **Report a problem** opens a pre-filled GitHub issue in your browser; you see the whole text and decide whether to submit it.
 
 If you choose to sign in, you type your password into Google's own sign-in page; the app never sees it. Afterwards the app keeps your YouTube cookies in `%LOCALAPPDATA%\YT Downloader 2027` and only yt-dlp uses them, to talk to YouTube. **Sign out** deletes them.
 
