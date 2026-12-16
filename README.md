@@ -12,10 +12,10 @@ Built on <a href="https://github.com/yt-dlp/yt-dlp">yt-dlp</a>. Free and open so
 ## Features
 
 - **Video or audio**: MP4, MKV and WebM video up to 4K, or MP3, M4A, Opus, FLAC and WAV audio, with quality presets.
-- **Playlists, albums, mixes and channels**: paste the link, then tick exactly the songs you want.
+- **Playlists, albums, mixes and channels**: paste the link and the songs show up right away while the list is read. Tick exactly the ones you want, search inside the list, Shift+click to tick a range, and read the list again at any time. Songs you already have are marked and left unticked. Click Download while the list is still loading and it starts as soon as the list is read.
 - **Queue**: keep adding links while something is downloading; progress also shows on the taskbar button, and a Windows notification tells you when everything is done.
-- **Several downloads at once (optional, at your own risk)**: download up to 10 songs or videos of a playlist at the same time, and click the lightning button on any waiting file to start it right away. More downloads at once make it more likely that YouTube slows you down or asks you to sign in.
-- **Download and convert at the same time**: for audio, the next song is already being read and downloaded while the previous one is converted in the background. A conversion cut short by closing the app finishes on the next start.
+- **Several downloads at once (optional, at your own risk)**: download up to 10 songs or videos of a playlist at the same time, and click the lightning button on any waiting file to start it right away. Type any number up to 50 if 10 is not enough. More downloads at once make it more likely that YouTube slows you down or asks you to sign in.
+- **Download and convert at the same time**: for audio, downloading never waits for converting. The next songs download while finished ones are converted in the background, several at once. A conversion cut short by closing the app finishes on the next start.
 - **Downloaded library**: search your downloads (accents are ignored), filter by playlist folder, play them, open their folder, delete them one by one or delete a whole playlist. Deleted songs, even ones deleted outside the app, download again from the start when you add the playlist again.
 - **File names your way**: one pattern such as `{artist} - {title}` or `{index} - {title}`, with a live preview. When a name is already taken, add a number, add the video ID, or skip the download.
 - **Playlist folders**: optionally put each playlist in its own folder, named by playlist, channel or date.
@@ -24,6 +24,9 @@ Built on <a href="https://github.com/yt-dlp/yt-dlp">yt-dlp</a>. Free and open so
 - **SponsorBlock**: optionally cut sponsor segments, or everything that is not music.
 - **Protection from blocks**: request pacing presets keep you well under YouTube's rate limits.
 - **Optional sign-in**: click **Sign in** and a Google sign-in window opens; when you're signed in it closes by itself and downloads use that account (needs Microsoft Edge or Google Chrome). A browser's session or a `cookies.txt` file work too. Guest mode is the default.
+- **Try again**: failed files get a retry button, and one click retries every failed file of a list. Errors are explained in plain words (sign-in needed, video removed, network problem…), with the full yt-dlp output in the details log.
+- **Safe closing**: closing the window while downloads run asks first.
+- **Keyboard**: Ctrl+V adds links from anywhere, Ctrl+Enter downloads, Ctrl+1–4 switch tabs, Ctrl+F searches the page you're on.
 - **Drag and drop** links onto the window, or copy a link and it is filled in for you.
 - **English and Serbian** interface.
 - **Updates**: yt-dlp updates with one click. When a new version of the app is out, click the green pill in the title bar: the app downloads it, checks its SHA-256 against the one GitHub publishes, installs it and restarts.

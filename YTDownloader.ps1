@@ -84,7 +84,7 @@ en = @{
     pl_loading = "Loading list…"; pl_info = "{0} videos · {1} selected"; pl_all = "All"; pl_none = "None"
     pl_many = "{0} playlists"; pl_fail = "Couldn't load this list"; pl_wait = "The list is still loading. Wait a moment, then choose what to download."; pl_none_sel = "Tick at least one video in the list."
     h_name = "FILE NAME"; n_pattern = "Name"; n_auto = "Automatic"; n_at = "Artist - Title"; n_t = "Title"; n_ta = "Title - Artist"; n_ct = "Channel - Title"; n_custom = "Custom"
-    n_fields = "Add a field where the cursor is"; n_presets = "Ready-made patterns"; n_dat = "Date Title"; n_ti = "No. - Title"; o_sb = "SponsorBlock"; o_sb_d = "Cuts parts that viewers marked on sponsor.ajay.app. Ads: sponsors and self-promotion. Music only: also intros, outros and talking in music videos."; sb_off = "Off"; sb_ads = "Ads"; sb_music = "Music only"; notice_done = "Downloads finished"; notice_body = "{0} file(s) saved to {1}"; notice_fail = "{0} failed"; o_par = "At once"; o_par_d = "How many songs or videos download at the same time. Works for a playlist opened in the preview; other links go one at a time."; par_warn = "At your own risk: several downloads at once make it more likely that YouTube slows you down, asks you to sign in or blocks you for a while."; par_status = "{0} downloading at once"; par_log = "Parallel downloads: up to {0} at once"; par_cant = "Only files of a playlist opened in the preview can start on their own"; f_start = "Start now"; f_gone = "Not found in the list"; app_new = "Version {0} is out"; n_folder_name = "Folder name"; fk_playlist = "{playlist} Playlist name"; fk_channel = "{channel} Channel"; fk_today = "{today} Download date"; n_dup = "If another file already has this name"; dup_num = "Add a number: Name (2)"; dup_id = "Add the ID: Name [ID]"; dup_skip = "Skip it"; n_pv_dup = "If that name is already taken"; dup_skipped = "not downloaded, skipped"; n_folder = "Each playlist in its own folder"; si_title = "Sign in to YouTube"; si_desc = "Opens a Google sign-in window. Once you're signed in it closes by itself and downloads use that account."; si_btn = "Sign in"; si_again = "Sign in again"; si_wait = "Sign in in the window that opened. It closes by itself when you're done."; si_done = "Signed in. The sign-in window has been closed."; si_closed = "The sign-in window was closed before you signed in."; si_timeout = "Sign-in took too long, so the window was closed. Try again."; si_nobrowser = "The sign-in window needs Microsoft Edge or Google Chrome."; si_fail = "Couldn't read the sign-in: {0}"; si_out = "Sign out"; si_signed_out = "Signed out. The app now downloads as a guest."; app_upd_tip = "Download and install the new version. The app restarts by itself."; app_upd_dl = "Downloading update… {0}%"; app_upd_inst = "Installing update…"; app_upd_busy = "Will update when the downloads finish"; app_upd_fail = "Update failed, opening the download page"; conv_wait = "Downloaded, waiting to convert"; conv_left = "Converting the last files… {0} left"; conv_fail = "Conversion failed"; lib_all = "All"; lib_del_pl = "Delete playlist"; del_pl_title = "Delete the whole playlist?"; del_pl_text = "All its files go to the Recycle Bin and are taken out of the download history, so if you add the playlist again it downloads from the start."; lib_del_busy = "Wait until the downloads finish."; hist_sync = "Download history: {0} deleted file(s) will download again"
+    n_fields = "Add a field where the cursor is"; n_presets = "Ready-made patterns"; n_dat = "Date Title"; n_ti = "No. - Title"; o_sb = "SponsorBlock"; o_sb_d = "Cuts parts that viewers marked on sponsor.ajay.app. Ads: sponsors and self-promotion. Music only: also intros, outros and talking in music videos."; sb_off = "Off"; sb_ads = "Ads"; sb_music = "Music only"; notice_done = "Downloads finished"; notice_body = "{0} file(s) saved to {1}"; notice_fail = "{0} failed"; o_par = "At once"; o_par_d = "How many songs or videos download at the same time. Works for a playlist opened in the preview; other links go one at a time."; par_warn = "At your own risk: several downloads at once make it more likely that YouTube slows you down, asks you to sign in or blocks you for a while."; par_status = "{0} downloading at once"; par_log = "Parallel downloads: up to {0} at once"; par_cant = "Only files of a playlist opened in the preview can start on their own"; f_start = "Start now"; f_gone = "Not found in the list"; pl_read = "Read list"; pl_reread = "Read again"; pl_retry = "Try again"; pl_link = "Playlist link"; pl_read_hint = "Read the list to see its songs and pick which ones to download."; par_tip = "Or type any number from 1 to 50"; pl_go_when = "Download when the list is read"; pl_have = "{0} already downloaded"; pl_tag = "downloaded"; pl_search = "Search this list…"; f_retry = "Try again"; retry_all = "Try failed again ({0})"; e_403 = "YouTube refused the download. Update yt-dlp, then try again"; e_gone = "This video is no longer available"; e_geo = "Not available in your country"; e_net = "Network problem. Check the connection and try again"; close_title = "Downloads are still running"; close_text = "Closing now stops them. Files that were half-way continue next time you download the same list."; close_ok = "Stop and close"; close_keep = "Keep downloading"; close_run = "{0} downloading · {1} converting"; pl_autogo = "Starts as soon as the list is read · click to cancel"; app_new = "Version {0} is out"; n_folder_name = "Folder name"; fk_playlist = "{playlist} Playlist name"; fk_channel = "{channel} Channel"; fk_today = "{today} Download date"; n_dup = "If another file already has this name"; dup_num = "Add a number: Name (2)"; dup_id = "Add the ID: Name [ID]"; dup_skip = "Skip it"; n_pv_dup = "If that name is already taken"; dup_skipped = "not downloaded, skipped"; n_folder = "Each playlist in its own folder"; si_title = "Sign in to YouTube"; si_desc = "Opens a Google sign-in window. Once you're signed in it closes by itself and downloads use that account."; si_btn = "Sign in"; si_again = "Sign in again"; si_wait = "Sign in in the window that opened. It closes by itself when you're done."; si_done = "Signed in. The sign-in window has been closed."; si_closed = "The sign-in window was closed before you signed in."; si_timeout = "Sign-in took too long, so the window was closed. Try again."; si_nobrowser = "The sign-in window needs Microsoft Edge or Google Chrome."; si_fail = "Couldn't read the sign-in: {0}"; si_out = "Sign out"; si_signed_out = "Signed out. The app now downloads as a guest."; app_upd_tip = "Download and install the new version. The app restarts by itself."; app_upd_dl = "Downloading update… {0}%"; app_upd_inst = "Installing update…"; app_upd_busy = "Will update when the downloads finish"; app_upd_fail = "Update failed, opening the download page"; conv_wait = "Downloaded, waiting to convert"; conv_left = "Converting the last files… {0} left"; conv_fail = "Conversion failed"; lib_all = "All"; lib_del_pl = "Delete playlist"; del_pl_title = "Delete the whole playlist?"; del_pl_text = "All its files go to the Recycle Bin and are taken out of the download history, so if you add the playlist again it downloads from the start."; lib_del_busy = "Wait until the downloads finish."; hist_sync = "Download history: {0} deleted file(s) will download again"
     n_preview = "HOW IT WILL LOOK"; n_pv_list = "From a playlist"; n_pv_single = "Single video"; sample_pl = "My playlist"; sample_title = "Artist - Song Title"; sample_artist = "Artist"; sample_album = "Greatest Hits"
     n_auto_d = "Automatic: audio is named Artist - Title, video by its title."; n_noid = "Two videos with the same name: the second one is skipped."; n_applies = "{index} appears only for playlists, together with the separator after it. Applies to new downloads; downloaded files keep their names."
     tk_title = "{title} Title"; tk_artist = "{artist} Artist"; tk_channel = "{channel} Channel"; tk_album = "{album} Album"; tk_date = "{date} Date"; tk_index = "{index} Playlist no."; tk_id = "{id} YouTube ID"
@@ -174,7 +174,7 @@ sr = @{
     pl_loading = "Učitavam listu…"; pl_info = "{0} videa · {1} izabrano"; pl_all = "Sve"; pl_none = "Ništa"
     pl_many = "{0} plejliste"; pl_fail = "Ne mogu učitati ovu listu"; pl_wait = "Lista se još učitava. Sačekaj trenutak, pa izaberi šta preuzimaš."; pl_none_sel = "Označi bar jedan video sa liste."
     h_name = "NAZIV FAJLA"; n_pattern = "Naziv"; n_auto = "Automatski"; n_at = "Izvođač - Naslov"; n_t = "Naslov"; n_ta = "Naslov - Izvođač"; n_ct = "Kanal - Naslov"; n_custom = "Vlastiti"
-    n_fields = "Dodaj polje tamo gdje je kursor"; n_presets = "Gotovi šabloni"; n_dat = "Datum Naslov"; n_ti = "Broj - Naslov"; o_sb = "SponsorBlock"; o_sb_d = "Izbacuje dijelove koje su gledaoci označili na sponsor.ajay.app. Reklame: sponzori i samopromocija. Samo muzika: i uvodi, odjave i pričanje u muzičkim spotovima."; sb_off = "Isključeno"; sb_ads = "Reklame"; sb_music = "Samo muzika"; notice_done = "Preuzimanje završeno"; notice_body = "{0} fajl(ova) sačuvano u {1}"; notice_fail = "{0} nije uspjelo"; o_par = "Istovremeno"; o_par_d = "Koliko pjesama ili videa se skida u isto vrijeme. Radi za plejlistu otvorenu u pregledu; ostali linkovi idu jedan po jedan."; par_warn = "Na tvoju odgovornost: više preuzimanja odjednom povećava šansu da te YouTube uspori, traži prijavu ili privremeno blokira."; par_status = "{0} se skida istovremeno"; par_log = "Paralelno preuzimanje: do {0} odjednom"; par_cant = "Posebno mogu krenuti samo fajlovi plejliste otvorene u pregledu"; f_start = "Pokreni odmah"; f_gone = "Nije pronađen u listi"; app_new = "Izašla je verzija {0}"; n_folder_name = "Naziv foldera"; fk_playlist = "{playlist} Naziv plejliste"; fk_channel = "{channel} Kanal"; fk_today = "{today} Datum preuzimanja"; n_dup = "Ako neki fajl već ima to ime"; dup_num = "Dodaj broj: Ime (2)"; dup_id = "Dodaj ID: Ime [ID]"; dup_skip = "Preskoči"; n_pv_dup = "Ako je to ime već zauzeto"; dup_skipped = "ne preuzima se, preskače se"; n_folder = "Svaka plejlista u svom folderu"; si_title = "Prijava na YouTube"; si_desc = "Otvara Google prozor za prijavu. Kad se prijaviš, zatvori se sam i preuzimanje koristi taj nalog."; si_btn = "Prijavi se"; si_again = "Prijavi se ponovo"; si_wait = "Prijavi se u prozoru koji se otvorio. Zatvoriće se sam kad završiš."; si_done = "Prijavljen si. Prozor za prijavu je zatvoren."; si_closed = "Prozor za prijavu je zatvoren prije nego što si se prijavio."; si_timeout = "Prijava je trajala predugo pa je prozor zatvoren. Pokušaj ponovo."; si_nobrowser = "Za prozor za prijavu treba Microsoft Edge ili Google Chrome."; si_fail = "Ne mogu pročitati prijavu: {0}"; si_out = "Odjavi se"; si_signed_out = "Odjavljen si. Program sad preuzima kao gost."; app_upd_tip = "Preuzmi i instaliraj novu verziju. Program se sam ponovo pokrene."; app_upd_dl = "Preuzimam ažuriranje… {0}%"; app_upd_inst = "Instaliram ažuriranje…"; app_upd_busy = "Ažuriraće se kad se preuzimanja završe"; app_upd_fail = "Ažuriranje nije uspjelo, otvaram stranicu za preuzimanje"; conv_wait = "Preuzeto, čeka konverziju"; conv_left = "Konvertujem zadnje fajlove… još {0}"; conv_fail = "Konverzija nije uspjela"; lib_all = "Sve"; lib_del_pl = "Obriši plejlistu"; del_pl_title = "Obrisati cijelu plejlistu?"; del_pl_text = "Svi njeni fajlovi idu u korpu za otpatke i brišu se iz istorije preuzimanja, pa se plejlista, ako je ponovo dodaš, skida od početka."; lib_del_busy = "Sačekaj da se preuzimanja završe."; hist_sync = "Istorija preuzimanja: {0} obrisanih fajlova se skida ponovo"
+    n_fields = "Dodaj polje tamo gdje je kursor"; n_presets = "Gotovi šabloni"; n_dat = "Datum Naslov"; n_ti = "Broj - Naslov"; o_sb = "SponsorBlock"; o_sb_d = "Izbacuje dijelove koje su gledaoci označili na sponsor.ajay.app. Reklame: sponzori i samopromocija. Samo muzika: i uvodi, odjave i pričanje u muzičkim spotovima."; sb_off = "Isključeno"; sb_ads = "Reklame"; sb_music = "Samo muzika"; notice_done = "Preuzimanje završeno"; notice_body = "{0} fajl(ova) sačuvano u {1}"; notice_fail = "{0} nije uspjelo"; o_par = "Istovremeno"; o_par_d = "Koliko pjesama ili videa se skida u isto vrijeme. Radi za plejlistu otvorenu u pregledu; ostali linkovi idu jedan po jedan."; par_warn = "Na tvoju odgovornost: više preuzimanja odjednom povećava šansu da te YouTube uspori, traži prijavu ili privremeno blokira."; par_status = "{0} se skida istovremeno"; par_log = "Paralelno preuzimanje: do {0} odjednom"; par_cant = "Posebno mogu krenuti samo fajlovi plejliste otvorene u pregledu"; f_start = "Pokreni odmah"; f_gone = "Nije pronađen u listi"; pl_read = "Očitaj listu"; pl_reread = "Očitaj ponovo"; pl_retry = "Pokušaj ponovo"; pl_link = "Link liste"; pl_read_hint = "Očitaj listu da vidiš pjesme i izabereš koje preuzimaš."; par_tip = "Ili upiši bilo koji broj od 1 do 50"; pl_go_when = "Preuzmi kad se lista učita"; pl_have = "{0} već preuzeto"; pl_tag = "preuzeto"; pl_search = "Traži u ovoj listi…"; f_retry = "Pokušaj ponovo"; retry_all = "Ponovo neuspjele ({0})"; e_403 = "YouTube je odbio preuzimanje. Ažuriraj yt-dlp pa pokušaj ponovo"; e_gone = "Ovaj video više nije dostupan"; e_geo = "Nije dostupno u tvojoj zemlji"; e_net = "Problem sa mrežom. Provjeri vezu i pokušaj ponovo"; close_title = "Preuzimanje je još u toku"; close_text = "Ako sada zatvoriš, preuzimanje staje. Započeti fajlovi se nastavljaju kad sljedeći put preuzimaš istu listu."; close_ok = "Zaustavi i zatvori"; close_keep = "Nastavi preuzimanje"; close_run = "{0} se skida · {1} se konvertuje"; pl_autogo = "Kreće čim se lista učita · klik za otkazivanje"; app_new = "Izašla je verzija {0}"; n_folder_name = "Naziv foldera"; fk_playlist = "{playlist} Naziv plejliste"; fk_channel = "{channel} Kanal"; fk_today = "{today} Datum preuzimanja"; n_dup = "Ako neki fajl već ima to ime"; dup_num = "Dodaj broj: Ime (2)"; dup_id = "Dodaj ID: Ime [ID]"; dup_skip = "Preskoči"; n_pv_dup = "Ako je to ime već zauzeto"; dup_skipped = "ne preuzima se, preskače se"; n_folder = "Svaka plejlista u svom folderu"; si_title = "Prijava na YouTube"; si_desc = "Otvara Google prozor za prijavu. Kad se prijaviš, zatvori se sam i preuzimanje koristi taj nalog."; si_btn = "Prijavi se"; si_again = "Prijavi se ponovo"; si_wait = "Prijavi se u prozoru koji se otvorio. Zatvoriće se sam kad završiš."; si_done = "Prijavljen si. Prozor za prijavu je zatvoren."; si_closed = "Prozor za prijavu je zatvoren prije nego što si se prijavio."; si_timeout = "Prijava je trajala predugo pa je prozor zatvoren. Pokušaj ponovo."; si_nobrowser = "Za prozor za prijavu treba Microsoft Edge ili Google Chrome."; si_fail = "Ne mogu pročitati prijavu: {0}"; si_out = "Odjavi se"; si_signed_out = "Odjavljen si. Program sad preuzima kao gost."; app_upd_tip = "Preuzmi i instaliraj novu verziju. Program se sam ponovo pokrene."; app_upd_dl = "Preuzimam ažuriranje… {0}%"; app_upd_inst = "Instaliram ažuriranje…"; app_upd_busy = "Ažuriraće se kad se preuzimanja završe"; app_upd_fail = "Ažuriranje nije uspjelo, otvaram stranicu za preuzimanje"; conv_wait = "Preuzeto, čeka konverziju"; conv_left = "Konvertujem zadnje fajlove… još {0}"; conv_fail = "Konverzija nije uspjela"; lib_all = "Sve"; lib_del_pl = "Obriši plejlistu"; del_pl_title = "Obrisati cijelu plejlistu?"; del_pl_text = "Svi njeni fajlovi idu u korpu za otpatke i brišu se iz istorije preuzimanja, pa se plejlista, ako je ponovo dodaš, skida od početka."; lib_del_busy = "Sačekaj da se preuzimanja završe."; hist_sync = "Istorija preuzimanja: {0} obrisanih fajlova se skida ponovo"
     n_preview = "KAKO ĆE IZGLEDATI"; n_pv_list = "Iz plejliste"; n_pv_single = "Pojedinačni video"; sample_pl = "Moja plejlista"; sample_title = "Izvođač - Naziv pjesme"; sample_artist = "Izvođač"; sample_album = "Najveći hitovi"
     n_auto_d = "Automatski: audio dobija naziv Izvođač - Naslov, video naslov videa."; n_noid = "Dva videa istog naziva: drugi se preskače."; n_applies = "{index} se pojavljuje samo kod plejlista, zajedno sa znakom iza njega. Važi za nova preuzimanja; već preuzeti fajlovi zadržavaju svoje ime."
     tk_title = "{title} Naslov"; tk_artist = "{artist} Izvođač"; tk_channel = "{channel} Kanal"; tk_album = "{album} Album"; tk_date = "{date} Datum"; tk_index = "{index} Broj u plejlisti"; tk_id = "{id} YouTube ID"
@@ -259,6 +259,7 @@ public class PlItem : System.ComponentModel.INotifyPropertyChanged {
     public string Channel { get; set; }
     public string Duration { get; set; }
     public string Playlist { get; set; }
+    public bool Have { get; set; }   // already in the download history
 }
 public class QJob : System.ComponentModel.INotifyPropertyChanged {
     public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
@@ -268,6 +269,7 @@ public class QJob : System.ComponentModel.INotifyPropertyChanged {
     public string Detail { get { return _detail; } set { _detail = value; N("Detail"); } }
     public string State  { get { return _state; }  set { _state = value; N("State"); } }
     public string Args { get; set; }
+    public string ListTitle { get; set; }  // its title from the preview (a file fetched on its own keeps the playlist folder)
     public string ListUrl { get; set; }    // the one playlist link of a job opened in the preview (null = can't run one yt-dlp per file)
     public string PostArgs { get; set; }   // audio jobs: the background conversion run, with {INFO} for the info json (null = no pipeline)
     public string Folder { get; set; }
@@ -903,6 +905,9 @@ public class ProcRunner {
           <StackPanel>
             <DockPanel Margin="0,0,0,10">
               <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                <Button x:Name="BtnPlReload" Style="{StaticResource Ghost}" Padding="10,5" Visibility="Collapsed">
+                  <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xE72C;" FontSize="11" Margin="0,0,6,0" VerticalAlignment="Center"/><TextBlock Uid="pl_reread"/></StackPanel>
+                </Button>
                 <Button x:Name="BtnPlAll" Style="{StaticResource Ghost}" Padding="10,5"><TextBlock Uid="pl_all"/></Button>
                 <Button x:Name="BtnPlNone" Style="{StaticResource Ghost}" Padding="10,5"><TextBlock Uid="pl_none"/></Button>
               </StackPanel>
@@ -911,6 +916,17 @@ public class ProcRunner {
                 <TextBlock x:Name="PlInfo" Style="{StaticResource Sub}" Margin="0,2,0,0"/>
               </StackPanel>
             </DockPanel>
+            <Button x:Name="BtnPlRead" Style="{StaticResource Primary}" Height="42" MinWidth="170" HorizontalAlignment="Left" Margin="0,2,0,4" Visibility="Collapsed">
+              <StackPanel Orientation="Horizontal" Margin="22,0">
+                <TextBlock Style="{StaticResource Icon}" Text="&#xE8FD;" FontSize="14" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                <TextBlock x:Name="PlReadText" VerticalAlignment="Center"/>
+              </StackPanel>
+            </Button>
+            <Grid x:Name="PlSearchBox" Margin="0,0,0,8" Visibility="Collapsed">
+              <TextBox x:Name="PlSearch" Style="{StaticResource Input}" Padding="34,7,10,7" FontSize="13"/>
+              <TextBlock Style="{StaticResource Icon}" Text="&#xE721;" FontSize="12" Foreground="#5C6290" Margin="13,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False"/>
+              <TextBlock x:Name="PlSearchHint" Uid="pl_search" Foreground="#5C6290" FontSize="13" Margin="37,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False"/>
+            </Grid>
             <ListBox x:Name="PlList" Height="230" Background="Transparent" BorderThickness="0"
                      ScrollViewer.HorizontalScrollBarVisibility="Disabled" VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling">
               <ListBox.ItemContainerStyle>
@@ -935,6 +951,9 @@ public class ProcRunner {
                     <CheckBox DockPanel.Dock="Left" Style="{StaticResource Tick}" IsChecked="{Binding Selected, Mode=TwoWay}" VerticalAlignment="Center" Margin="0,0,12,0"/>
                     <TextBlock DockPanel.Dock="Left" Text="{Binding Num}" Foreground="#5C6290" Width="30" VerticalAlignment="Center" FontSize="12"/>
                     <TextBlock DockPanel.Dock="Right" Text="{Binding Duration}" Foreground="#8E94B8" FontSize="12" VerticalAlignment="Center" Margin="10,0,4,0"/>
+                    <Border x:Name="have" DockPanel.Dock="Right" Background="#16304A" CornerRadius="6" Padding="7,2" Margin="8,0,0,0" VerticalAlignment="Center" Visibility="Collapsed">
+                      <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xE73E;" FontSize="9" Foreground="#2FBF71" Margin="0,0,5,0" VerticalAlignment="Center"/><TextBlock Text="{DynamicResource tipHave}" Foreground="#8EC9A8" FontSize="11"/></StackPanel>
+                    </Border>
                     <StackPanel x:Name="rowText">
                       <TextBlock Text="{Binding Title}" TextTrimming="CharacterEllipsis" Foreground="#E8EAED"/>
                       <TextBlock Text="{Binding Channel}" Foreground="#8E94B8" FontSize="11" TextTrimming="CharacterEllipsis"/>
@@ -942,6 +961,7 @@ public class ProcRunner {
                   </DockPanel>
                   <DataTemplate.Triggers>
                     <DataTrigger Binding="{Binding Selected}" Value="False"><Setter TargetName="rowText" Property="Opacity" Value="0.4"/></DataTrigger>
+                    <DataTrigger Binding="{Binding Have}" Value="True"><Setter TargetName="have" Property="Visibility" Value="Visible"/></DataTrigger>
                   </DataTemplate.Triggers>
                 </DataTemplate>
               </ListBox.ItemTemplate>
@@ -1058,6 +1078,9 @@ public class ProcRunner {
             <DockPanel x:Name="FilesBox" Grid.Row="1" Grid.Column="2" Visibility="Collapsed">
               <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
                 <TextBlock x:Name="FilesSum" DockPanel.Dock="Right" Foreground="#8E94B8" FontSize="12" VerticalAlignment="Center"/>
+                <Button x:Name="BtnRetryAll" DockPanel.Dock="Right" Style="{StaticResource Ghost}" Padding="10,4" Margin="0,0,12,0" Visibility="Collapsed">
+                  <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xE72C;" FontSize="11" Foreground="#F5B971" Margin="0,0,6,0" VerticalAlignment="Center"/><TextBlock x:Name="RetryAllText" Foreground="#F5B971" FontSize="12"/></StackPanel>
+                </Button>
                 <TextBlock Style="{StaticResource H}" Uid="h_files" Margin="0" VerticalAlignment="Center"/>
               </DockPanel>
               <Grid DockPanel.Dock="Top" Margin="0,0,0,8">
@@ -1094,6 +1117,7 @@ public class ProcRunner {
                           <TextBlock x:Name="ico" DockPanel.Dock="Left" Style="{StaticResource Icon}" Text="&#xE823;" Foreground="#5C6290" FontSize="12" Margin="0,0,10,0" VerticalAlignment="Center"/>
                           <TextBlock DockPanel.Dock="Left" Text="{Binding Num}" Foreground="#5C6290" FontSize="11" Width="30" VerticalAlignment="Center"/>
                           <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="6,0,0,0">
+                            <Button x:Name="fretry" Style="{StaticResource Ghost}" Padding="6,4" Tag="{Binding}" Visibility="Collapsed" ToolTip="{DynamicResource tipRetry}"><TextBlock Style="{StaticResource Icon}" Text="&#xE72C;" FontSize="11" Foreground="#F5B971"/></Button>
                             <Button x:Name="fgo" Style="{StaticResource Ghost}" Padding="6,4" Tag="{Binding}" Visibility="Collapsed" ToolTip="{DynamicResource tipStart}"><TextBlock Style="{StaticResource Icon}" Text="&#xE945;" FontSize="11" Foreground="#00A8FF"/></Button>
                             <Button x:Name="fplay" Style="{StaticResource Ghost}" Padding="6,4" Tag="{Binding}" Visibility="Collapsed"><TextBlock Style="{StaticResource Icon}" Text="&#xE768;" FontSize="10"/></Button>
                             <Button x:Name="fdir" Style="{StaticResource Ghost}" Padding="6,4" Tag="{Binding}" Visibility="Collapsed"><TextBlock Style="{StaticResource Icon}" Text="&#xED25;" FontSize="11"/></Button>
@@ -1109,6 +1133,9 @@ public class ProcRunner {
                     <DataTemplate.Triggers>
                       <DataTrigger Binding="{Binding State}" Value="waiting">
                         <Setter TargetName="fgo" Property="Visibility" Value="Visible"/>
+                      </DataTrigger>
+                      <DataTrigger Binding="{Binding State}" Value="failed">
+                        <Setter TargetName="fretry" Property="Visibility" Value="Visible"/>
                       </DataTrigger>
                       <DataTrigger Binding="{Binding State}" Value="active">
                         <Setter TargetName="row" Property="Background" Value="#14204A"/>
@@ -1286,7 +1313,10 @@ public class ProcRunner {
               <TextBlock x:Name="LblSb" Grid.Row="2" Uid="o_sb" Foreground="#C8CCE4" Margin="0,9,18,0" Cursor="Help" VerticalAlignment="Top" HorizontalAlignment="Left"/>
               <WrapPanel x:Name="PnlSb" Grid.Row="2" Grid.Column="1" Margin="0,0,0,6"/>
               <TextBlock x:Name="LblPar" Grid.Row="3" Uid="o_par" Foreground="#C8CCE4" Margin="0,9,18,0" Cursor="Help" VerticalAlignment="Top" HorizontalAlignment="Left"/>
-              <WrapPanel x:Name="PnlPar" Grid.Row="3" Grid.Column="1"/>
+              <WrapPanel Grid.Row="3" Grid.Column="1">
+                <WrapPanel x:Name="PnlPar"/>
+                <TextBox x:Name="TxtPar" Style="{StaticResource Input}" Width="64" Padding="10,6" FontSize="13" MaxLength="2" VerticalAlignment="Center" HorizontalContentAlignment="Center" Margin="2,0,0,6"/>
+              </WrapPanel>
               <TextBlock x:Name="ParWarn" Grid.Row="4" Grid.Column="1" Uid="par_warn" Foreground="#F5B971" FontSize="11" TextWrapping="Wrap" Margin="2,6,0,8" Visibility="Collapsed"/>
             </Grid>
           </StackPanel>
@@ -1509,8 +1539,8 @@ function Apply-Lang {
     & $walk $win
     # Option descriptions live in hover tooltips to keep the card compact
     $ui.ChkPl.ToolTip = T "o_pl_d"; $ui.ChkArch.ToolTip = T "o_arch_d"; $ui.ChkThumb.ToolTip = T "o_thumb_d"; $ui.ChkSubs.ToolTip = T "o_subs_d"
-    $ui.LblMax.ToolTip = T "o_max_d"; $ui.LblLimit.ToolTip = T "o_limit_d"; $ui.LblSb.ToolTip = T "o_sb_d"; $ui.LblPar.ToolTip = T "o_par_d"
-    $ui.FList.Resources["tipStart"] = T "f_start"
+    $ui.LblMax.ToolTip = T "o_max_d"; $ui.LblLimit.ToolTip = T "o_limit_d"; $ui.LblSb.ToolTip = T "o_sb_d"; $ui.LblPar.ToolTip = T "o_par_d"; $ui.TxtPar.ToolTip = T "par_tip"
+    $ui.FList.Resources["tipStart"] = T "f_start"; $ui.FList.Resources["tipRetry"] = T "f_retry"; $ui.PlList.Resources["tipHave"] = T "pl_tag"
     $ui.LogToggleText.Text = $(if ($ui.TxtLog.Visibility -eq "Visible") { T "hide_log" } else { T "show_log" })
     Update-Ui; Update-Protection; Update-CookieHint; Render-Account; Update-PlInfo
 }
@@ -1778,8 +1808,24 @@ Add-Chips $ui.PnlProt  @("fast|@p_fast", "balanced|@p_balanced", "safe|@p_safe",
 Add-Chips $ui.PnlMax   @("|@unlimited", "25|25", "50|50", "100|100", "250|250") $cfg.MaxDl $null
 Add-Chips $ui.PnlLimit @("|@nolimit", "10M|10", "5M|5", "2M|2", "1M|1") $cfg.Limit $null
 Add-Chips $ui.PnlSb    @("|@sb_off", "ads|@sb_ads", "music|@sb_music") $cfg.Sb $null
-Add-Chips $ui.PnlPar   @("1|1", "2|2", "3|3", "5|5", "10|10") $cfg.Parallel { $ui.ParWarn.Visibility = $(if ((Get-Chip $ui.PnlPar) -ne "1") { "Visible" } else { "Collapsed" }) }
-$ui.ParWarn.Visibility = $(if ((Get-Chip $ui.PnlPar) -ne "1") { "Visible" } else { "Collapsed" })
+# How many at once: a chip, or any number typed in the box next to them (the box always shows the value in use)
+function Get-ParValue { $n = 0; if ([int]::TryParse($ui.TxtPar.Text.Trim(), [ref]$n) -and $n -ge 1) { [math]::Min(50, $n) } else { 1 } }
+function Update-ParWarn { $ui.ParWarn.Visibility = $(if ((Get-ParValue) -gt 1) { "Visible" } else { "Collapsed" }) }
+$script:parSync = $false
+Add-Chips $ui.PnlPar   @("1|1", "2|2", "3|3", "5|5", "10|10") $cfg.Parallel { if (-not $script:parSync) { $script:parSync = $true; $ui.TxtPar.Text = Get-Chip $ui.PnlPar; $script:parSync = $false }; Update-ParWarn }
+$ui.TxtPar.Text = $(if ($cfg.Parallel) { [string]$cfg.Parallel } else { "1" })
+$ui.TxtPar.Add_PreviewTextInput({ param($s, $e) if ($e.Text -notmatch '^\d+$') { $e.Handled = $true } })
+$ui.TxtPar.Add_TextChanged({
+    if ($script:parSync) { return }
+    $script:parSync = $true
+    $v = [string](Get-ParValue)
+    foreach ($c in $ui.PnlPar.Children) { $c.IsChecked = ([string]$c.Tag -eq $v -and $ui.TxtPar.Text.Trim()) }
+    $script:parSync = $false
+    Update-ParWarn
+})
+$ui.TxtPar.Add_LostFocus({ $ui.TxtPar.Text = [string](Get-ParValue) })
+foreach ($c in $ui.PnlPar.Children) { $c.IsChecked = ([string]$c.Tag -eq [string](Get-ParValue)) }
+Update-ParWarn
 Add-Chips $ui.PnlNameDup @("num|@dup_num", "id|@dup_id", "skip|@dup_skip") $cfg.NameDup { Update-NameUi }
 # Field buttons insert at the caret; ready-made patterns replace the whole text
 function New-NameButton([string]$tag, [string]$uid, $onClick) {
@@ -2159,6 +2205,7 @@ $ui.FList.AddHandler([Windows.Controls.Button]::ClickEvent, [Windows.RoutedEvent
     switch ($b.Name) {
         "frm"   { $job = $script:queue | Where-Object { $_.Files.Contains($f) } | Select-Object -First 1; if ($job) { Remove-QueuedFile $job $f } }
         "fgo"   { Start-FileNow $f }
+        "fretry" { $job = $script:queue | Where-Object { $_.Files.Contains($f) } | Select-Object -First 1; if ($job) { Restart-Failed $job @($f) } }
         "fplay" { Open-Media (Get-LivePath $f.Path $f.Id) }
         "fdir"  { Show-InFolder (Get-LivePath $f.Path $f.Id) }
         "fdel"  { if (Remove-DownloadedFile (Get-LivePath $f.Path $f.Id) $f.Id) { $f.Info = T "f_deleted"; Set-FileState $f "deleted" } }
@@ -2245,6 +2292,11 @@ $script:plKey = ""          # which links the current list belongs to
 $script:plRunner = $null
 $script:plLoading = $false
 $script:plFocus = @{}; $script:plBulk = $false
+$script:plFailed = $false   # the last read of this link found nothing
+$script:plUnticked = @{}    # ids left unticked before "Read again", kept unticked after it
+$script:plHave = New-Object 'System.Collections.Generic.HashSet[string]'
+$script:plLast = $null      # the row clicked last (Shift+click ticks or unticks everything between)
+$script:plAutoGo = $false   # Download was clicked while the list was loading: start as soon as it is read
 
 function Test-ListUrl($u) { $u -match 'list=|/playlist|/channel/|/@|/c/|/user/|music\.youtube\.com/browse' }
 
@@ -2258,44 +2310,87 @@ function Normalize-Url($u) {
 
 function Get-Urls { @($ui.TxtUrls.Text -split "`r?`n" | ForEach-Object { $_.Trim() } | Where-Object { $_ -match '^https?://' } | ForEach-Object { Normalize-Url $_ }) }
 
+# The list links in the box, and whether they are all songs opened inside a list (watch?v=X&list=Y): those
+# download just that song without reading the list first
+function Get-ListLinks { @(Get-Urls | Where-Object { Test-ListUrl $_ }) }
+function Test-AllFocus($lists) { $lists.Count -gt 0 -and -not @($lists | Where-Object { $_ -notmatch '[?&]v=[\w-]{11}' }).Count }
+function Test-PlUnread { $l = Get-ListLinks; $l.Count -gt 0 -and -not $script:plLoading -and ($script:plItems.Count -eq 0 -or $script:plKey -ne ($l -join "|")) }
+
 function Update-PlInfo {
     $total = $script:plItems.Count
     $sel = @($script:plItems | Where-Object { $_.Selected }).Count
-    if ($script:plLoading) { $ui.PlInfo.Text = (T "pl_loading") + "  ($total)" }
-    else { $ui.PlInfo.Text = T "pl_info" $total $sel }
-    $lists = @($script:plItems | ForEach-Object { $_.Playlist } | Select-Object -Unique)
-    $ui.PlTitle.Text = $(if ($lists.Count -gt 1) { T "pl_many" $lists.Count } elseif ($lists.Count -eq 1 -and $lists[0]) { $lists[0] } else { T "pl_loading" })
+    $unread = Test-PlUnread
     $ui.PlInfo.Foreground = $bc.ConvertFrom("#8E94B8")
+    if ($unread) {
+        # a list link that hasn't been read yet (or couldn't be): the card only offers to read it
+        $ui.PlTitle.Text = $(if ($script:plFailed) { T "pl_fail" } else { T "pl_link" })
+        $ui.PlInfo.Text = T "pl_read_hint"
+        $ui.PlReadText.Text = $(if ($script:plFailed) { T "pl_retry" } else { T "pl_read" })
+        $ui.BtnPlRead.Visibility = "Visible"; $ui.PlList.Visibility = "Collapsed"; $ui.PlSearchBox.Visibility = "Collapsed"
+        $ui.BtnPlAll.Visibility = "Collapsed"; $ui.BtnPlNone.Visibility = "Collapsed"; $ui.BtnPlReload.Visibility = "Collapsed"
+    } else {
+        if ($script:plLoading) { $ui.PlInfo.Text = (T "pl_loading") + "  ($total)" } else { $ui.PlInfo.Text = T "pl_info" $total $sel }
+        $nh = @($script:plItems | Where-Object { $_.Have }).Count
+        if ($nh) { $ui.PlInfo.Text += "  ·  " + (T "pl_have" $nh) }
+        $lists = @($script:plItems | ForEach-Object { $_.Playlist } | Select-Object -Unique)
+        $ui.PlTitle.Text = $(if ($lists.Count -gt 1) { T "pl_many" $lists.Count } elseif ($lists.Count -eq 1 -and $lists[0]) { $lists[0] } else { T "pl_link" })
+        $ui.BtnPlRead.Visibility = "Collapsed"; $ui.PlList.Visibility = "Visible"
+        $ui.PlSearchBox.Visibility = $(if ($total -gt 8) { "Visible" } else { "Collapsed" })
+        $ui.BtnPlAll.Visibility = "Visible"; $ui.BtnPlNone.Visibility = "Visible"
+        $ui.BtnPlReload.Visibility = $(if ($script:plLoading) { "Collapsed" } else { "Visible" })
+    }
     $partial = $total -gt 0 -and -not $script:plLoading -and $sel -lt $total
-    # While something is downloading, the main button adds to the queue instead
-    $ui.GoText.Text = $(if ($script:busy) { if ($partial) { T "add_queue_sel" $sel $total } else { T "add_queue" } }
+    $lists = Get-ListLinks
+    # The main button reads a list link first; once the list is read it downloads (or adds to the queue)
+    $ui.GoText.Text = $(if ($lists.Count -and -not (Test-AllFocus $lists) -and $unread) { T "pl_read" }
+                        elseif ($lists.Count -and -not (Test-AllFocus $lists) -and $script:plLoading) { if ($script:plAutoGo) { T "pl_autogo" } else { T "pl_go_when" } }
+                        elseif ($script:busy) { if ($partial) { T "add_queue_sel" $sel $total } else { T "add_queue" } }
                         elseif ($partial) { T "download_sel" $sel $total } else { T "download" })
+}
+
+# The text changed: a new list link waits for "Read list" (nothing is fetched until then)
+function Update-PlPending {
+    $lists = Get-ListLinks
+    if (-not $lists) { Clear-Playlist; return }
+    if ($script:plLoading -and $script:plKey -eq ($lists -join "|")) { return }
+    if ($script:plItems.Count -and $script:plKey -eq ($lists -join "|")) { Update-PlInfo; return }
+    Clear-Playlist
+    $ui.PlCard.Visibility = "Visible"
+    Update-PlInfo
 }
 
 function Clear-Playlist {
     $plTimer.Stop()   # a half-loaded list must not refill the card afterwards
     if ($script:plRunner -and $script:plRunner.Running) { $script:plRunner.Kill() }
-    $script:plItems.Clear(); $script:plKey = ""; $script:plLoading = $false
+    $script:plItems.Clear(); $script:plKey = ""; $script:plLoading = $false; $script:plFailed = $false; $script:plAutoGo = $false; $script:plLast = $null
+    if ($ui.PlSearch.Text) { $ui.PlSearch.Text = "" }
     $ui.PlCard.Visibility = "Collapsed"; Update-PlInfo
 }
 
 $plTimer = New-Object Windows.Threading.DispatcherTimer
 $plTimer.Interval = [TimeSpan]::FromMilliseconds(150)
 
-function Start-PlaylistLoad {
-    $lists = @(Get-Urls | Where-Object { Test-ListUrl $_ })
+function Start-PlaylistLoad([switch]$Again, [switch]$Auto) {
+    $lists = Get-ListLinks
     $key = $lists -join "|"
     if (-not $lists) { Clear-Playlist; return }
-    if ($key -eq $script:plKey) { return }
-    if (-not (Test-Path $YtDlp)) { return }
+    if ($key -eq $script:plKey -and -not $Again) { return }
+    if (-not (Test-Path $YtDlp)) { if ($Auto) { Update-PlPending } else { Start-Setup { Start-PlaylistLoad } }; return }
+    # reading again keeps what was unticked (and doesn't go back to ticking only the opened song)
+    $off = @{}; if ($Again) { foreach ($i in $script:plItems) { if (-not $i.Selected) { $off[$i.Id] = $true } } }
     Clear-Playlist
-    $script:plKey = $key; $script:plLoading = $true
+    $script:plKey = $key; $script:plLoading = $true; $script:plUnticked = $off; $script:plFailed = $false
+    # what the download history already has (marked in the list and left unticked)
+    $script:plHave = New-Object 'System.Collections.Generic.HashSet[string]'
+    if ($ui.ChkArch.IsChecked -and (Test-Path -LiteralPath $Archive)) {
+        try { foreach ($ln in [IO.File]::ReadAllLines($Archive)) { $sp2 = $ln.IndexOf(" "); if ($sp2 -gt 0) { [void]$script:plHave.Add($ln.Substring($sp2 + 1).Trim()) } } } catch {}
+    }
     # A song opened from inside a playlist/mix (watch?v=X&list=Y): show the list, but tick only that song
     $script:plFocus = @{}
-    foreach ($u in $lists) { if ($u -match '[?&]v=([\w-]{11})') { $script:plFocus[$Matches[1]] = $true } }
+    if (-not $Again) { foreach ($u in $lists) { if ($u -match '[?&]v=([\w-]{11})') { $script:plFocus[$Matches[1]] = $true } } }
     $ui.PlCard.Visibility = "Visible"; $ui.ChkPl.IsChecked = $true
     Update-PlInfo
-    $a = "--ignore-config --flat-playlist --yes-playlist --no-warnings --encoding utf-8 --sleep-requests 0.5 "
+    $a = "--ignore-config --flat-playlist --yes-playlist --lazy-playlist --no-warnings --encoding utf-8 "
     if ($script:hasNode -and -not $script:hasDeno) { $a += "--js-runtimes node " }
     $a += (Get-CookieArgs) + " "
     $a += "--print " + (Q "%(playlist_title|)s`t%(playlist_index|)s`t%(id)s`t%(title)s`t%(duration_string|)s`t%(channel,uploader|)s") + " -- "
@@ -2311,9 +2406,12 @@ $plTimer.Add_Tick({
         $p = $line -split "`t"
         if ($p.Count -lt 6 -or $p[2] -notmatch '^[\w-]{11}$') { continue }
         $it = New-Object PlItem
-        $it.Playlist = $p[0]; $it.Num = $p[1]; $it.Id = $p[2]; $it.Title = $p[3]; $it.Duration = $p[4]; $it.Channel = $p[5]
+        $it.Playlist = $p[0]; $it.Id = $p[2]; $it.Title = $p[3]; $it.Duration = $p[4]; $it.Channel = $p[5]
+        $nn = 0; $it.Num = $(if ([int]::TryParse($p[1], [ref]$nn)) { "{0:D3}" -f $nn } else { $p[1] })
+        $it.Have = $script:plHave.Contains($it.Id)
         if ($it.Duration -eq "NA") { $it.Duration = "" }; if ($it.Channel -eq "NA") { $it.Channel = "" }
         if ($script:plFocus.Count) { $it.Selected = $script:plFocus.ContainsKey($it.Id) }
+        if ($script:plUnticked.ContainsKey($it.Id) -or $it.Have) { $it.Selected = $false }   # already downloaded: unticked, still shown
         $it.add_PropertyChanged({ if (-not $script:plBulk) { Update-PlInfo } })
         $script:plItems.Add($it)
     }
@@ -2323,13 +2421,15 @@ $plTimer.Add_Tick({
     if ($script:plItems.Count -eq 0 -and -not $script:plRetried -and (Get-Chip $ui.PnlCook)) {
         $script:plRetried = $true; $script:noCookies = $true; $script:plKey = ""; Start-PlaylistLoad; $script:noCookies = $false; return
     }
-    if ($script:plItems.Count -eq 0) { $ui.PlTitle.Text = T "pl_fail"; $ui.PlInfo.Text = ""; $script:plKey = "" }
+    if ($script:plItems.Count -eq 0) { $script:plKey = ""; $script:plFailed = $true; $script:plAutoGo = $false; Update-PlInfo }
     else {
         # the focused song wasn't in the list after all: fall back to everything ticked
         if ($script:plFocus.Count -and -not @($script:plItems | Where-Object { $_.Selected }).Count) { Set-AllPlItems $true }
         Update-PlInfo
         $first = @($script:plItems | Where-Object { $_.Selected } | Select-Object -First 1)
         $ui.PlList.ScrollIntoView($(if ($first.Count) { $first[0] } else { $script:plItems[0] }))
+        # Download was clicked while it loaded: go now, with whatever is ticked
+        if ($script:plAutoGo) { $script:plAutoGo = $false; Start-Download }
     }
 })
 
@@ -2346,28 +2446,48 @@ $ui.PlCard.Add_IsVisibleChanged({ Request-PlResize })
 $ui.ProgCard.Add_IsVisibleChanged({ $ui.QEmpty.Visibility = $(if ($ui.ProgCard.Visibility -eq "Visible") { "Collapsed" } else { "Visible" }) })
 
 
-# Clicking anywhere on a row toggles it
+# Search inside the list: All / None then work on the rows found
+$script:plView = [Windows.Data.CollectionViewSource]::GetDefaultView($script:plItems)
+$script:plView.Filter = [Predicate[object]]{ param($o) Test-SearchMatch $o $ui.PlSearch.Text }
+$ui.PlSearch.Add_TextChanged({
+    $ui.PlSearchHint.Visibility = $(if ($ui.PlSearch.Text) { "Collapsed" } else { "Visible" })
+    $script:plView.Refresh()
+})
+
+# Clicking anywhere on a row toggles it; Shift+click sets every row from the last one clicked to the same state
 $ui.PlList.Add_PreviewMouseLeftButtonUp({
     param($s, $e)
-    $src = $e.OriginalSource
+    $src = $e.OriginalSource; $box = $false
     while ($src -and -not ($src -is [Windows.Controls.ListBoxItem])) {
-        if ($src -is [Windows.Controls.CheckBox]) { return }
+        if ($src -is [Windows.Controls.CheckBox]) { $box = $true }
         $src = [Windows.Media.VisualTreeHelper]::GetParent($src)
     }
-    if ($src) { $src.DataContext.Selected = -not $src.DataContext.Selected }
+    if (-not $src) { return }
+    $it = $src.DataContext
+    $shift = [Windows.Input.Keyboard]::Modifiers -band [Windows.Input.ModifierKeys]::Shift
+    if ($shift -and $script:plLast -and $script:plItems.Contains($script:plLast)) {
+        $want = $(if ($box) { $it.Selected } else { -not $it.Selected })
+        $a = $script:plItems.IndexOf($script:plLast); $b = $script:plItems.IndexOf($it)
+        $script:plBulk = $true
+        foreach ($k in [math]::Min($a, $b)..[math]::Max($a, $b)) { $x = $script:plItems[$k]; if ($script:plView.PassesFilter($x)) { $x.Selected = $want } }
+        $script:plBulk = $false; Update-PlInfo
+    } elseif (-not $box) { $it.Selected = -not $it.Selected }
+    $script:plLast = $it
 })
-# Bulk select without recounting once per row (keeps big lists snappy)
+# Bulk select without recounting once per row (keeps big lists snappy); with a search, only the rows found
 function Set-AllPlItems($value) {
     $script:plBulk = $true
-    foreach ($i in $script:plItems) { $i.Selected = $value }
+    foreach ($i in @($script:plView)) { $i.Selected = $value }
     $script:plBulk = $false; Update-PlInfo
 }
 $ui.BtnPlAll.Add_Click({ Set-AllPlItems $true })
 $ui.BtnPlNone.Add_Click({ Set-AllPlItems $false })
 
 $plDebounce = New-Object Windows.Threading.DispatcherTimer
-$plDebounce.Interval = [TimeSpan]::FromMilliseconds(700)
-$plDebounce.Add_Tick({ $plDebounce.Stop(); $script:plRetried = $false; Start-PlaylistLoad })
+$plDebounce.Interval = [TimeSpan]::FromMilliseconds(350)
+$plDebounce.Add_Tick({ $plDebounce.Stop(); $script:plRetried = $false; Update-PlPending; Start-PlaylistLoad -Auto })
+$ui.BtnPlRead.Add_Click({ $script:plRetried = $false; Start-PlaylistLoad })
+$ui.BtnPlReload.Add_Click({ $script:plRetried = $false; Start-PlaylistLoad -Again })
 
 function Get-CookieArgs {
     $ck = Get-Chip $ui.PnlCook
@@ -2546,6 +2666,11 @@ function Start-NextJob {
         if ($script:curJob) {
             $sd = Join-Path $script:curJob.Folder $ConvDirName
             Remove-Item -LiteralPath (Join-Path $sd $HandoverName) -Force -ErrorAction SilentlyContinue
+            # empty playlist folders inside it go too (deepest first), so the hidden folder itself can go
+            if (Test-Path -LiteralPath $sd) {
+                Get-ChildItem -LiteralPath $sd -Directory -Recurse -Force -ErrorAction SilentlyContinue | Sort-Object { $_.FullName.Length } -Descending |
+                    Where-Object { -not (Get-ChildItem -LiteralPath $_.FullName -Force -ErrorAction SilentlyContinue) } | Remove-Item -Force -ErrorAction SilentlyContinue
+            }
             if ((Test-Path -LiteralPath $sd) -and -not (Get-ChildItem -LiteralPath $sd -Force -ErrorAction SilentlyContinue)) { Remove-Item -LiteralPath $sd -Force -ErrorAction SilentlyContinue }
         }
         $done = @($script:queue | Where-Object { $_.State -eq "done" }).Count
@@ -2606,13 +2731,18 @@ function Finish-Job($code) {
         $ui.LblTitle.Text = T "failed"; $ui.LblStatus.Text = $msg
         $ui.TxtLog.Visibility = "Visible"; $ui.LogToggleText.Text = T "hide_log"
     }
+    # files tried again while it ran: the list goes once more (finished files are skipped)
+    if ($script:retryJobs.Contains($job)) {
+        $script:retryJobs.Remove($job)
+        if (-not $script:stopped -and @($job.Files | Where-Object { $_.State -eq "waiting" }).Count) { $job.State = "waiting"; $job.Detail = $job.Format }
+    }
 }
 
 # Remove a queued item (the × on each row)
 $ui.QList.AddHandler([Windows.Controls.Button]::ClickEvent, [Windows.RoutedEventHandler]{
     param($s, $e)
     $job = $e.OriginalSource.Tag
-    if ($job -is [QJob] -and $job.State -ne "active") { [void]$script:queue.Remove($job); Update-QueueUi }
+    if ($job -is [QJob] -and $job.State -ne "active") { [void]$script:queue.Remove($job); Close-JobFiles $job; Update-QueueUi }
 })
 
 # Click a job row to see its files
@@ -2656,7 +2786,38 @@ function Update-FilesSum {
     $parts = @(T "files_done" $script:fCount.done $job.Count)
     if ($script:fCount.skipped) { $parts += T "files_skip" $script:fCount.skipped }
     if ($script:fCount.failed)  { $parts += T "files_fail" $script:fCount.failed }
+    $ui.BtnRetryAll.Visibility = $(if ($script:fCount.failed) { "Visible" } else { "Collapsed" })
+    $ui.RetryAllText.Text = T "retry_all" $script:fCount.failed
     $ui.FilesSum.Text = $parts -join "  ·  "
+}
+
+# "Try again" on failed files: they go back to waiting and run again (half-done parts resume)
+$script:retryJobs = New-Object System.Collections.ArrayList   # running lists that go once more when their run ends
+function Restart-Failed($job, $files) {
+    $again = @()
+    foreach ($x in @($files)) { if ($x.State -eq "failed") { $x.Pct = 0; $x.Info = ""; Set-QFileState $job $x "waiting"; $again += $x } }
+    if (-not $again.Count) { return }
+    Update-FilesSum
+    if ([object]::ReferenceEquals($script:wJob, $job)) { Fill-Workers; return }
+    if ($job.State -eq "active") {
+        # the list is running as one yt-dlp: go on per file, or run it once more at the end
+        if (Test-ParJob $job) { Start-FileNow $again[0] } elseif (-not $script:retryJobs.Contains($job)) { [void]$script:retryJobs.Add($job) }
+        return
+    }
+    $job.State = "waiting"; $job.Detail = $job.Format
+    Update-QueueUi
+    if (-not $script:busy) { $script:stopped = $false; Start-NextJob }
+}
+$ui.BtnRetryAll.Add_Click({
+    $job = $script:queue | Where-Object { [object]::ReferenceEquals($_.Files, $ui.FList.ItemsSource) } | Select-Object -First 1
+    if ($job) { Restart-Failed $job $job.Files }
+})
+
+# A job left the queue: its files go from the list too (the running job's files show instead, if there is one)
+function Close-JobFiles($job) {
+    if (-not [object]::ReferenceEquals($ui.FList.ItemsSource, $job.Files)) { return }
+    if ($script:curJob -and $script:queue.Contains($script:curJob)) { Show-JobFiles $script:curJob; return }
+    $ui.FList.ItemsSource = $null; $ui.FilesBox.Visibility = "Collapsed"; $ui.FilesSum.Text = ""
 }
 
 # Show the files of a job in the list (the running one, or one clicked in the queue)
@@ -2745,8 +2906,10 @@ function Remove-QueuedFile($job, $f) {
 # Delete a downloaded file (to the Recycle Bin) and forget it in the archive so it can be fetched again
 # Themed "delete this file?" dialog (replaces the grey system message box). Returns $true on Delete.
 # One file (path), or a whole playlist folder (-Folder with its name and summary)
-function Show-DeleteDialog($path, [switch]$Folder, [string]$FolderName, [string]$FolderSub) {
-    if ($Folder) {
+function Show-DeleteDialog($path, [switch]$Folder, [string]$FolderName, [string]$FolderSub, [switch]$Close) {
+    if ($Close) {
+        $title = $FolderName; $sub = ""; $isVideo = $false
+    } elseif ($Folder) {
         $title = $FolderName; $sub = $FolderSub; $isVideo = $false
     } else {
         $fi = Get-Item -LiteralPath $path -ErrorAction SilentlyContinue
@@ -2811,14 +2974,16 @@ function Show-DeleteDialog($path, [switch]$Folder, [string]$FolderName, [string]
 "@
     $dlg = [Windows.Markup.XamlReader]::Load((New-Object System.Xml.XmlNodeReader $dx))
     $dlg.Owner = $win
-    $dlg.FindName("DTitle").Text = $(if ($Folder) { T "del_pl_title" } else { T "del_title" })
+    $dlg.FindName("DTitle").Text = $(if ($Close) { T "close_title" } elseif ($Folder) { T "del_pl_title" } else { T "del_title" })
     $dlg.FindName("DName").Text = $title
     $dlg.FindName("DSub").Text = $sub
-    $dlg.FindName("DText").Text = $(if ($Folder) { T "del_pl_text" } else { T "del_text" })
+    $dlg.FindName("DText").Text = $(if ($Close) { T "close_text" } elseif ($Folder) { T "del_pl_text" } else { T "del_text" })
+    if ($Close) { $dlg.FindName("DSub").Visibility = "Collapsed" }
     if ($isVideo) { $dlg.FindName("DIcon").Text = [string][char]0xE714 }
     if ($Folder) { $dlg.FindName("DIcon").Text = [string][char]0xE8B7 }
-    $ok = $dlg.FindName("DOk"); $ok.Content = $(if ($Folder) { T "lib_del_pl" } else { T "del_ok" })
-    $dlg.FindName("DCancel").Content = T "cancel"
+    if ($Close) { $dlg.FindName("DIcon").Text = [string][char]0xE896 }
+    $ok = $dlg.FindName("DOk"); $ok.Content = $(if ($Close) { T "close_ok" } elseif ($Folder) { T "lib_del_pl" } else { T "del_ok" })
+    $dlg.FindName("DCancel").Content = $(if ($Close) { T "close_keep" } else { T "cancel" })
     $ok.Add_Click({ $dlg.DialogResult = $true })
     $dlg.Add_ContentRendered({ [void]$dlg.FindName("DCancel").Focus() })   # safe default: Enter/Space won't delete by accident
     $ui.DimShade.Visibility = "Visible"
@@ -2918,7 +3083,7 @@ function Handle-Line($line) {
     elseif ($line -match '^ERROR: (?:\[[\w:]+\] )?([\w-]{11}): (.+)$') {
         # one video failed; the job goes on with the rest (--ignore-errors)
         $f = $(if ($script:curFile -and $script:curFile.Id -eq $Matches[1]) { $script:curFile } else { Find-File $Matches[1] })
-        $why = $Matches[2]; if ($why.Length -gt 60) { $why = $why.Substring(0, 57) + "…" }
+        $why = Get-FriendlyError $Matches[2]
         if ($f) { $f.Info = $why; $f.Pct = 0; if ($f -eq $script:curFile) { $script:curFile = $null }; Set-FileState $f "failed" }
     }
     elseif ($line -match '^\[download\] Destination: (.+)$') {
@@ -2929,7 +3094,7 @@ function Handle-Line($line) {
         if ($script:curFile -and $script:curFile.Title -eq $script:curFile.Id) { $script:curFile.Title = $name }
         if ($script:curFile) { $script:curFile.Path = $Matches[1].Trim() }
     }
-    elseif ($line -match '^\[download\] ([\w-]{11}): has already been recorded in the archive') {
+    elseif ($line -match '^\[download\] ([\w-]{11}):.* has already been recorded in the archive') {
         $ui.LblStatus.Text = T "skip"
         $f = Find-File $Matches[1]
         if ($f -and $f.State -ne "done") { if ($f -eq $script:curFile) { $script:curFile = $null }; $f.Info = T "f_have"; $f.Pct = 0; Set-FileState $f "skipped" }
@@ -3019,6 +3184,21 @@ $timer.Add_Tick({
     }
 })
 
+# ---------- Errors in plain words (the raw yt-dlp line stays in the details log) ----------
+function Get-FriendlyError([string]$m) {
+    if     ($m -match "Sign in to confirm you.re not a bot|not a bot")                        { $s = T "f_bot" }
+    elseif ($m -match "HTTP Error 429|Too Many Requests|rate.limit")                            { $s = T "f_429" }
+    elseif ($m -match "HTTP Error 403|Forbidden")                                               { $s = T "e_403" }
+    elseif ($m -match "Private video|members-only|Join this channel|confirm your age|age-restricted|inappropriate") { $s = T "f_private" }
+    elseif ($m -match "not available in your country|blocked it in your country|geo")           { $s = T "e_geo" }
+    elseif ($m -match "Video unavailable|has been removed|no longer available|account .* terminated|This video is not available") { $s = T "e_gone" }
+    elseif ($m -match "Requested format is not available|Signature|nsig|n challenge")           { $s = T "f_sig" }
+    elseif ($m -match "timed out|getaddrinfo|Connection (reset|refused|aborted)|Unable to download webpage|Network is unreachable") { $s = T "e_net" }
+    else { $s = $m }
+    if ($s.Length -gt 70) { $s = $s.Substring(0, 67) + "…" }
+    return $s
+}
+
 # ---------- Parallel downloads ----------
 # A job with a known track list (one playlist link, opened in the preview) can run one yt-dlp per file, several at
 # once. Each gets the job's own arguments with --playlist-items <its place in the list>, so the playlist folder,
@@ -3031,7 +3211,7 @@ $script:toWorkers = $false  # the current job's single yt-dlp is being stopped t
 $wTimer = New-Object Windows.Threading.DispatcherTimer
 $wTimer.Interval = [TimeSpan]::FromMilliseconds(150)
 
-function Get-ParLimit { $n = 1; [void][int]::TryParse((Get-Chip $ui.PnlPar), [ref]$n); [math]::Max(1, $n) }
+function Get-ParLimit { Get-ParValue }
 
 function Test-ParJob($job) {
     if (-not $job -or -not $job.ListUrl -or $job.Files.Count -eq 0 -or $job.Args -match '--max-downloads') { return $false }
@@ -3044,14 +3224,27 @@ function Test-Working($f) {
     return $false
 }
 
-function Start-Worker($job, $f, [bool]$wide) {
+# A file fetched through its own link (the list changed since the preview, e.g. an automatic list): the playlist
+# title and position are written in, so it lands in the same folder with the same number as its neighbours
+function Get-DirectArgs($job, $f) {
+    $a = $job.Args; $a = $a.Substring(0, $a.LastIndexOf(" -- "))
+    $n = [int]$f.Num
+    $a = [regex]::Replace($a, '%\(playlist_index&\{:02d\}(.*?)\|\)s', { param($m) ("{0:D2}" -f $n) + $m.Groups[1].Value })
+    $a = $a.Replace((Q "playlist_index:%(track_number)s"), (Q "$n%(none|)s:%(track_number)s"))
+    if ($job.ListTitle) { $a += " --parse-metadata " + (Q (($job.ListTitle -replace '%', '%%' -replace ':', '\:') + "%(none|)s:%(playlist_title)s")) }
+    $site = $(if ($job.ListUrl -match 'music\.youtube\.com') { "https://music.youtube.com" } else { "https://www.youtube.com" })
+    return $a + " --no-playlist -- " + (Q "$site/watch?v=$($f.Id)")
+}
+
+function Start-Worker($job, $f, [string]$mode = "index") {
     $flt = "--match-filter " + (Q ("id~='^" + $f.Id + "$'"))
-    if (-not $wide) { $flt = "--playlist-items " + [int]$f.Num + " --lazy-playlist " + $flt }
-    $w = @{ Job = $job; File = $f; Runner = (New-Object ProcRunner); Wide = $wide; Got = $false; Skip = $false
+    if ($mode -eq "index") { $wargs = $job.Args.Replace("{FILTER}", "--playlist-items " + [int]$f.Num + " --lazy-playlist " + $flt) }
+    else { $wargs = (Get-DirectArgs $job $f).Replace("{FILTER}", $flt) }
+    $w = @{ Job = $job; File = $f; Runner = (New-Object ProcRunner); Mode = $mode; Got = $false; Skip = $false
             Handed = $false; Dropped = $false; Error = ""; Size = ""; Tag = "[" + $f.Num + "] " }
     if ($f.State -ne "active") { Set-QFileState $job $f "active" }
     $f.Pct = 0; $f.Info = T "reading"
-    $w.Runner.Start($YtDlp, $job.Args.Replace("{FILTER}", $flt))
+    $w.Runner.Start($YtDlp, $wargs)
     [void]$script:workers.Add($w)
     $wTimer.Start()
 }
@@ -3071,7 +3264,7 @@ function Handle-WorkerLine($w, [string]$line) {
         $w.Got = $true; $f.Path = $Matches[1].Trim()
         if ($f.Title -eq $f.Id) { $f.Title = [IO.Path]::GetFileNameWithoutExtension($f.Path) -replace '\.f\d+$', '' -replace '\s*\[[\w-]{11}\]$', '' }
     }
-    elseif ($line -match '^\[download\] [\w-]{11}: has already been recorded in the archive') { $w.Got = $true; $w.Skip = $true }
+    elseif ($line -match '^\[download\] [\w-]{11}:.* has already been recorded in the archive') { $w.Got = $true; $w.Skip = $true }
     elseif ($line -match '^\[download\] (.+) has already been downloaded') { $w.Got = $true; $w.Skip = $true; $f.Path = $Matches[1].Trim() }
     elseif ($line -match '^##PIPE "?([\w-]+)"?\s*$') { $w.Got = $true; $w.Handed = $true; Add-Handover $w.Job $Matches[1]; return }
     elseif ($line -match '^\[Exec\] Executing command: echo ##PIPE') { return }
@@ -3087,20 +3280,19 @@ function Handle-WorkerLine($w, [string]$line) {
 # A worker ended: settle its file
 function Close-Worker($w) {
     $f = $w.File; $job = $w.Job
+    Write-Log ($w.Tag + "[worker] exit " + $w.Runner.ExitCode + ", mode " + $w.Mode + $(if ($w.Got) { ", found" } else { ", not found" }) + $(if ($w.Handed) { ", handed to conversion" }) + $(if ($w.Skip) { ", already had" }))
     if ($w.Dropped) { return }                       # taken off the list while it ran
     if ($script:stopped) { $f.Pct = 0; $f.Info = ""; Set-QFileState $job $f "waiting"; return }
     if ($w.Handed) { return }                        # downloaded: the background conversion finishes it
     $code = $w.Runner.ExitCode
     if ($code -eq 0 -and $w.Got) {
         if ($w.Skip) { $f.Pct = 0; $f.Info = T "f_have"; Set-QFileState $job $f "skipped"; return }
-        $f.Path = Get-LivePath $f.Path $f.Id
-        $f.Pct = 100; $f.Info = $(try { "{0:0.0} MB" -f ((Get-Item -LiteralPath $f.Path -ErrorAction Stop).Length / 1MB) } catch { $w.Size })
+        $f.Pct = 100; Set-FileSize $f
         Set-QFileState $job $f "done"; return
     }
-    # nothing matched at its old place (the list changed since the preview): look through the whole list once
-    if ($code -eq 0 -and -not $w.Wide) { Start-Worker $job $f $true; return }
-    $why = $(if ($w.Error) { $w.Error } elseif ($code -eq 0) { T "f_gone" } else { T "see_log" })
-    if ($why.Length -gt 60) { $why = $why.Substring(0, 57) + "…" }
+    # not at its old place (the list changed since the preview): fetch it through its own link
+    if ($code -eq 0 -and $w.Mode -eq "index") { Start-Worker $job $f "direct"; return }
+    $why = $(if ($w.Error) { Get-FriendlyError $w.Error } elseif ($code -eq 0) { T "f_gone" } else { T "see_log" })
     $f.Pct = 0; $f.Info = $why; Set-QFileState $job $f "failed"
 }
 
@@ -3122,12 +3314,12 @@ function Update-ParProgress {
 function Fill-Workers {
     $job = $script:wJob; if (-not $job) { return }
     if (-not $script:stopped) {
-        foreach ($f in @($job.Files)) { if ($f.State -eq "waiting" -and $f.Forced -and -not (Test-Working $f)) { Start-Worker $job $f $false } }
+        foreach ($f in @($job.Files)) { if ($f.State -eq "waiting" -and $f.Forced -and -not (Test-Working $f)) { Start-Worker $job $f } }
         $limit = Get-ParLimit
         $regular = @($script:workers | Where-Object { -not $_.File.Forced }).Count
         foreach ($f in @($job.Files)) {
             if ($regular -ge $limit) { break }
-            if ($f.State -eq "waiting" -and -not (Test-Working $f)) { Start-Worker $job $f $false; $regular++ }
+            if ($f.State -eq "waiting" -and -not (Test-Working $f)) { Start-Worker $job $f; $regular++ }
         }
     }
     if (@($script:workers | Where-Object { [object]::ReferenceEquals($_.Job, $job) }).Count) { return }
@@ -3168,7 +3360,7 @@ function Start-FileNow($f) {
     if (-not $job -or $f.State -ne "waiting" -or (Test-Working $f)) { return }
     if (-not (Test-ParJob $job)) { $ui.LblStatus.Text = T "par_cant"; return }
     $f.Forced = $true
-    if ([object]::ReferenceEquals($script:wJob, $job)) { Start-Worker $job $f $false; return }
+    if ([object]::ReferenceEquals($script:wJob, $job)) { Start-Worker $job $f; return }
     if ([object]::ReferenceEquals($script:curJob, $job) -and $script:busy -and $script:kind -eq "download" -and $script:runner -and $script:runner.Running) {
         # one yt-dlp is going through the whole list: stop it and go on with one per file
         $script:toWorkers = $true; $ui.LblStatus.Text = T "q_applying"; $script:runner.Kill(); return
@@ -3180,17 +3372,19 @@ function Start-FileNow($f) {
         Start-NextJob; return
     }
     # another list is running: this file goes right away anyway (its own list starts per file later and skips it)
-    Start-Worker $job $f $false
+    Start-Worker $job $f
 }
 # ---------- Background conversion (pipelined audio jobs) ----------
 # For each finished download the download run prints "##PIPE <id> <file>". The files are converted one at a time
 # by a second yt-dlp that reads the saved info json, while the download run is already reading the next video.
 $script:convQ = New-Object 'System.Collections.Generic.Queue[object]'
-$script:conv = $null   # the conversion running now
+$script:convs = New-Object System.Collections.ArrayList   # the conversions running now
+# conversions are independent of the downloads and of each other: several run at once (one ffmpeg each)
+$ConvMax = [math]::Max(1, [math]::Min(4, [Environment]::ProcessorCount - 1))
 $convTimer = New-Object Windows.Threading.DispatcherTimer
 $convTimer.Interval = [TimeSpan]::FromMilliseconds(250)
 
-function Get-ConvPending { return $script:convQ.Count + $script:handWait.Count + $(if ($script:conv) { 1 } else { 0 }) }
+function Get-ConvPending { return $script:convQ.Count + $script:handWait.Count + $script:convs.Count }
 
 # The file counters belong to the job shown in the files list
 function Set-QFileState($job, $f, $state) {
@@ -3261,26 +3455,55 @@ function Add-Conversion($job, [string]$id, [string]$media, [string]$postArgs) {
 }
 
 function Start-NextConversion {
-    if ($script:conv -or $script:convQ.Count -eq 0) { return }
-    $c = $script:convQ.Dequeue()
-    $c.Runner = New-Object ProcRunner
-    $c.Runner.Start($YtDlp, $c.Args)
-    $script:conv = $c
-    if ($c.File) { $c.File.Info = T "extracting" }
+    while ($script:convs.Count -lt $ConvMax -and $script:convQ.Count -gt 0) {
+        $c = $script:convQ.Dequeue()
+        $c.Runner = New-Object ProcRunner
+        $c.Runner.Start($YtDlp, $c.Args)
+        [void]$script:convs.Add($c)
+        if ($c.File) { $c.File.Info = T "extracting" }
+    }
     Show-ConvLeft
-    $convTimer.Start()
+    if ($script:convs.Count) { $convTimer.Start() }
 }
 
 $convTimer.Add_Tick({
-    $c = $script:conv; if (-not $c) { $convTimer.Stop(); return }
-    $line = $null
-    while ($c.Runner.Lines.TryDequeue([ref]$line)) {
-        if ($line -match '^\[MoveFiles\] Moving file ".+" to "(.+)"$') { $c.Final = $Matches[1] }
-        elseif ($line -match '^\[(EmbedThumbnail|Metadata)\]' -and $c.File) { $c.File.Info = T "embedding" }
-        elseif ($line -match '^ERROR: (?:\[[\w:]+\] )?(?:[\w-]{11}: )?(.+)$') { $c.Error = $Matches[1] }
+    if ($script:convs.Count -eq 0) { $convTimer.Stop(); return }
+    $ended = $false
+    foreach ($c in @($script:convs)) {
+        $line = $null
+        while ($c.Runner.Lines.TryDequeue([ref]$line)) {
+            if ($line -match '^\[MoveFiles\] Moving file ".+" to "(.+)"$') { $c.Final = $Matches[1] }
+            elseif ($line -match '^\[(EmbedThumbnail|Metadata)\]' -and $c.File) { $c.File.Info = T "embedding" }
+            elseif ($line -match '^ERROR: (?:\[[\w:]+\] )?(?:[\w-]{11}: )?(.+)$') { $c.Error = $Matches[1] }
+        }
+        if ($c.Runner.Running) { continue }
+        $script:convs.Remove($c); $ended = $true
+        Complete-Conversion $c
     }
-    if ($c.Runner.Running) { return }
-    $convTimer.Stop(); $script:conv = $null
+    if (-not $ended) { return }
+    if ($script:convs.Count -eq 0) { $convTimer.Stop() }
+    Start-NextConversion
+    # the queue had nothing left but conversions: now it's really finished (unless the user pressed Stop)
+    if (-not (Get-ConvPending) -and -not $script:busy -and -not $script:stopped) { Start-NextJob }
+    Update-QueueUi
+})
+
+$script:sizeLater = New-Object System.Collections.ArrayList
+$sizeTimer = New-Object Windows.Threading.DispatcherTimer
+$sizeTimer.Interval = [TimeSpan]::FromSeconds(2)
+$sizeTimer.Add_Tick({
+    $sizeTimer.Stop()
+    foreach ($x in @($script:sizeLater)) { $script:sizeLater.Remove($x); Set-FileSize $x.F $x.Try }
+})
+function Set-FileSize($f, [int]$try = 0) {
+    $f.Path = Get-LivePath $f.Path $f.Id
+    $n = $(try { (Get-Item -LiteralPath $f.Path -ErrorAction Stop).Length } catch { 0 })
+    if ($n -ge 64KB -or $try -ge 3) { $f.Info = $(if ($n) { "{0:0.0} MB" -f ($n / 1MB) } else { "" }); return }
+    # still being renamed or written: look again shortly
+    [void]$script:sizeLater.Add(@{ F = $f; Try = $try + 1 }); $sizeTimer.Start()
+}
+
+function Complete-Conversion($c) {
     $f = $c.File
     if ($c.Runner.ExitCode -eq 0) {
         # the info json, the note and anything yt-dlp left behind (e.g. a file it didn't move because it already existed)
@@ -3289,13 +3512,13 @@ $convTimer.Add_Tick({
             Where-Object { $_.FullName.StartsWith($stem + ".") } | Remove-Item -Force -ErrorAction SilentlyContinue
         if ($f) {
             # the duplicate-name step may have renamed it (the map knows the new name)
-            if ($c.Final) { $f.Path = Get-LivePath $c.Final $c.Id }
-            $f.Info = $(try { "{0:0.0} MB" -f ((Get-Item -LiteralPath $f.Path -ErrorAction Stop).Length / 1MB) } catch { "" })
+            if ($c.Final) { $f.Path = $c.Final }
+            Set-FileSize $f
             Set-QFileState $c.Job $f "done"
         }
     } else {
-        $why = $(if ($c.Error) { $c.Error } else { T "conv_fail" })
-        if ($f) { $f.Info = $(if ($why.Length -gt 60) { $why.Substring(0, 57) + "…" } else { $why }); $f.Pct = 0; Set-QFileState $c.Job $f "failed" }
+        $why = $(if ($c.Error) { Get-FriendlyError $c.Error } else { T "conv_fail" })
+        if ($f) { $f.Info = $why; $f.Pct = 0; Set-QFileState $c.Job $f "failed" }
         Write-Log ("[convert] " + $why)
         # the download run already put it in the history: take it out again, so the next try downloads it
         if ($c.Id -and (Test-Path -LiteralPath $Archive)) {
@@ -3305,11 +3528,7 @@ $convTimer.Add_Tick({
             } catch {}
         }
     }
-    Start-NextConversion
-    # the queue had nothing left but conversions: now it's really finished (unless the user pressed Stop)
-    if (-not (Get-ConvPending) -and -not $script:busy -and -not $script:stopped) { Start-NextJob }
-    Update-QueueUi
-})
+}
 
 # Conversions cut short last time (the app was closed): finish them now
 function Resume-Conversions {
@@ -3371,7 +3590,12 @@ function Start-Download {
     }
     # Playlist preview: download only the ticked videos
     $filterIds = $null; $total = 0; $title = ""; $sel = @()
-    $loaded = $script:plItems.Count -gt 0 -and -not $script:plLoading
+    $lists = Get-ListLinks
+    $loaded = $script:plItems.Count -gt 0 -and -not $script:plLoading -and $script:plKey -eq ($lists -join "|")
+    $unread = $lists.Count -gt 0 -and -not $loaded -and -not $script:plLoading
+    # a list link is read first (the button says so); a song opened inside a list downloads right away
+    if ($unread -and -not (Test-AllFocus $lists)) { $script:plRetried = $false; Start-PlaylistLoad; if ($script:plLoading) { $script:plAutoGo = $true; Update-PlInfo }; return }
+    if ($unread) { $script:plFocus = @{}; foreach ($u in $lists) { if ($u -match '[?&]v=([\w-]{11})') { $script:plFocus[$Matches[1]] = $true } } }
     if ($loaded) {
         $sel = @($script:plItems | Where-Object { $_.Selected })
         if ($sel.Count -eq 0) { $ui.PlInfo.Text = T "pl_none_sel"; $ui.PlInfo.Foreground = $Red; return }
@@ -3379,10 +3603,10 @@ function Start-Download {
     # Only the pasted song(s) of a list link wanted (or the list is still loading)?
     # Then drop list= from the link: yt-dlp fetches just that video instead of paging the whole list.
     $focusOnly = $script:plFocus.Count -gt 0 -and (
-        ($script:plLoading) -or
+        ($script:plLoading) -or ($unread) -or
         ($loaded -and -not @($sel | Where-Object { -not $script:plFocus.ContainsKey($_.Id) }).Count))
     # A whole playlist still loading: wait for the list so the user sees (and can untick) what comes
-    if ($script:plLoading -and -not $focusOnly) { $ui.PlInfo.Text = T "pl_wait"; $ui.PlInfo.Foreground = $Amber; return }
+    if ($script:plLoading -and -not $focusOnly) { $script:plAutoGo = -not $script:plAutoGo; Update-PlInfo; return }
     if ($focusOnly) {
         $urls = @($urls | ForEach-Object { if ((Test-ListUrl $_) -and $_ -match '[?&]v=[\w-]{11}') { ($_ -replace '([?&])(list|index|start_radio|pp)=[^&]*', '$1' -replace '&{2,}', '&' -replace '[?&]+$', '' -replace '\?&', '?') } else { $_ } })
         $sel = @()
@@ -3403,6 +3627,7 @@ function Start-Download {
     $job.PostArgs = $script:lastPostArgs
     $job.Keep = $filterIds
     $job.ListUrl = $(if ($loaded -and -not $focusOnly -and $urls.Count -eq 1 -and (Test-ListUrl $urls[0])) { $urls[0] } else { $null })
+    $job.ListTitle = $(if ($job.ListUrl -and $sel.Count) { [string]$sel[0].Playlist } else { $null })
     $job.Folder = $ui.LblFolder.Text
     $job.Total = $total
     $job.Format = Get-FormatSummary
@@ -3430,7 +3655,7 @@ $ui.TxtUrls.Add_TextChanged({
         $ui.RbAudio.IsChecked = $true; $script:musicSwitched = $true
     }
     if ($ui.TxtUrls.Text -notmatch 'music\.youtube\.com') { $script:musicSwitched = $false }
-    $plDebounce.Stop(); $plDebounce.Start()   # (re)load the playlist preview once typing settles
+    $plDebounce.Stop(); $plDebounce.Start()   # a list link is read as soon as typing settles
 })
 $ui.BtnPaste.Add_Click({
     $t = [Windows.Clipboard]::GetText().Trim()
@@ -3607,7 +3832,7 @@ $appUpdTimer.Add_Tick({
     if ($script:busy -or (Get-ConvPending)) { $script:updDl = $null; $script:updWanted = $true; $ui.AppUpdText.Text = T "app_upd_busy"; return }
     $ui.AppUpdText.Text = T "app_upd_inst"
     try { Start-Process -FilePath $d.Path -ArgumentList "/quiet /launch" } catch { Stop-AppUpdate $_.Exception.Message; return }
-    $win.Close()
+    $script:closeOk = $true; $win.Close()
 })
 $ui.BtnAppUpd.Add_Click({ Start-AppUpdate })
 $ui.BtnBrowse.Add_Click({
@@ -3632,7 +3857,7 @@ $ui.BtnResume.Add_Click({
     $script:stopped = $false; Start-NextJob
 })
 $ui.BtnClearDone.Add_Click({
-    foreach ($j in @($script:queue | Where-Object { $_.State -in @("done", "failed") })) { [void]$script:queue.Remove($j) }
+    foreach ($j in @($script:queue | Where-Object { $_.State -in @("done", "failed") })) { [void]$script:queue.Remove($j); Close-JobFiles $j }
     Update-QueueUi
 })
 $ui.BtnUpdate.Add_Click({
@@ -3673,17 +3898,56 @@ function Save-Cfg {
         Playlist = [bool]$ui.ChkPl.IsChecked; Archive = [bool]$ui.ChkArch.IsChecked
         Thumb = [bool]$ui.ChkThumb.IsChecked; Subs = [bool]$ui.ChkSubs.IsChecked
         NameTpl = $ui.TxtNameTpl.Text; NameFolder = [bool]$ui.ChkNameFolder.IsChecked; NameDup = Get-Chip $ui.PnlNameDup; FolderTpl = $ui.TxtFolderTpl.Text; Sb = Get-Chip $ui.PnlSb
-        Parallel = Get-Chip $ui.PnlPar
+        Parallel = [string](Get-ParValue)
     } | ConvertTo-Json | Set-Content $Settings -Encoding UTF8
 }
+# Keyboard: Ctrl+1..4 tabs, Ctrl+Enter Download, Ctrl+V adds links from anywhere, Ctrl+F searches the page shown
+$win.Add_PreviewKeyDown({
+    param($s, $e)
+    if (-not ([Windows.Input.Keyboard]::Modifiers -band [Windows.Input.ModifierKeys]::Control)) { return }
+    $inBox = [Windows.Input.Keyboard]::FocusedElement -is [Windows.Controls.Primitives.TextBoxBase]
+    switch ([string]$e.Key) {
+        "D1" { Set-Tab "Dl"; $e.Handled = $true }
+        "D2" { Set-Tab "Queue"; $e.Handled = $true }
+        "D3" { Set-Tab "Lib"; $e.Handled = $true }
+        "D4" { Set-Tab "Set"; $e.Handled = $true }
+        "Return" {
+            if ($ui.MainScroll.Visibility -eq "Visible") { $ui.BtnGo.RaiseEvent((New-Object Windows.RoutedEventArgs ([Windows.Controls.Primitives.ButtonBase]::ClickEvent))); $e.Handled = $true }
+        }
+        "V" {
+            if (-not $inBox) {
+                $c = $(try { [Windows.Clipboard]::GetText().Trim() } catch { "" })
+                if ($c) { Set-Tab "Dl"; if ($ui.TxtUrls.Text.Trim()) { $ui.TxtUrls.AppendText("`r`n" + $c) } else { $ui.TxtUrls.Text = $c }; $e.Handled = $true }
+            }
+        }
+        "F" {
+            $box = $(if ($ui.PageLib.Visibility -eq "Visible") { $ui.LibSearch } elseif ($ui.PageQueue.Visibility -eq "Visible") { $ui.FSearch } elseif ($ui.PlSearchBox.Visibility -eq "Visible") { $ui.PlSearch } else { $null })
+            if ($box) { [void]$box.Focus(); $box.SelectAll(); $e.Handled = $true }
+        }
+    }
+})
+
+$script:closeOk = $false
 $win.Add_Closing({
+    param($s, $e)
+    # still downloading or converting: ask first (the safe answer, Keep downloading, has the focus)
+    $dl = $script:workers.Count + $(if ($script:runner -and $script:runner.Running -and $script:kind -eq "download") { 1 } else { 0 })
+    $cv = Get-ConvPending
+    if (($dl -or $cv) -and -not $script:closeOk) {
+        $e.Cancel = $true
+        if (Show-DeleteDialog "" -Close -FolderName (T "close_run" $dl $cv)) {
+            $script:closeOk = $true
+            [void]$win.Dispatcher.BeginInvoke([Action]{ $win.Close() })
+        }
+        return
+    }
     Save-Cfg
     if ($script:runner) { $script:runner.Kill() }
     if ($script:accRunner) { $script:accRunner.Kill() }
     if ($script:updRunner) { $script:updRunner.Kill() }
     if ($script:plRunner) { $script:plRunner.Kill() }
     if ($script:si) { Close-SignInWindow }
-    if ($script:conv) { $script:conv.Runner.Kill() }
+    foreach ($c in @($script:convs)) { $c.Runner.Kill() }
     foreach ($w in @($script:workers)) { $w.Runner.Kill() }
     if ($script:notice) { $script:notice.Dispose() }
 })
