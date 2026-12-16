@@ -84,7 +84,7 @@ en = @{
     pl_loading = "Loading list…"; pl_info = "{0} videos · {1} selected"; pl_all = "All"; pl_none = "None"
     pl_many = "{0} playlists"; pl_fail = "Couldn't load this list"; pl_wait = "The list is still loading. Wait a moment, then choose what to download."; pl_none_sel = "Tick at least one video in the list."
     h_name = "FILE NAME"; n_pattern = "Name"; n_auto = "Automatic"; n_at = "Artist - Title"; n_t = "Title"; n_ta = "Title - Artist"; n_ct = "Channel - Title"; n_custom = "Custom"
-    n_fields = "Add a field where the cursor is"; n_presets = "Ready-made patterns"; n_dat = "Date Title"; n_ti = "No. - Title"; o_sb = "SponsorBlock"; o_sb_d = "Cuts parts that viewers marked on sponsor.ajay.app. Ads: sponsors and self-promotion. Music only: also intros, outros and talking in music videos."; sb_off = "Off"; sb_ads = "Ads"; sb_music = "Music only"; notice_done = "Downloads finished"; notice_body = "{0} file(s) saved to {1}"; notice_fail = "{0} failed"; app_new = "Version {0} is out"; n_folder_name = "Folder name"; fk_playlist = "{playlist} Playlist name"; fk_channel = "{channel} Channel"; fk_today = "{today} Download date"; n_dup = "If another file already has this name"; dup_num = "Add a number: Name (2)"; dup_id = "Add the ID: Name [ID]"; dup_skip = "Skip it"; n_pv_dup = "If that name is already taken"; dup_skipped = "not downloaded, skipped"; n_folder = "Each playlist in its own folder"; si_title = "Sign in to YouTube"; si_desc = "Opens a Google sign-in window. Once you're signed in it closes by itself and downloads use that account."; si_btn = "Sign in"; si_again = "Sign in again"; si_wait = "Sign in in the window that opened. It closes by itself when you're done."; si_done = "Signed in. The sign-in window has been closed."; si_closed = "The sign-in window was closed before you signed in."; si_timeout = "Sign-in took too long, so the window was closed. Try again."; si_nobrowser = "The sign-in window needs Microsoft Edge or Google Chrome."; si_fail = "Couldn't read the sign-in: {0}"; si_out = "Sign out"; si_signed_out = "Signed out. The app now downloads as a guest."; app_upd_tip = "Download and install the new version. The app restarts by itself."; app_upd_dl = "Downloading update… {0}%"; app_upd_inst = "Installing update…"; app_upd_busy = "Will update when the downloads finish"; app_upd_fail = "Update failed, opening the download page"; conv_wait = "Downloaded, waiting to convert"; conv_left = "Converting the last files… {0} left"; conv_fail = "Conversion failed"; lib_all = "All"; lib_del_pl = "Delete playlist"; del_pl_title = "Delete the whole playlist?"; del_pl_text = "All its files go to the Recycle Bin and are taken out of the download history, so if you add the playlist again it downloads from the start."; lib_del_busy = "Wait until the downloads finish."; hist_sync = "Download history: {0} deleted file(s) will download again"
+    n_fields = "Add a field where the cursor is"; n_presets = "Ready-made patterns"; n_dat = "Date Title"; n_ti = "No. - Title"; o_sb = "SponsorBlock"; o_sb_d = "Cuts parts that viewers marked on sponsor.ajay.app. Ads: sponsors and self-promotion. Music only: also intros, outros and talking in music videos."; sb_off = "Off"; sb_ads = "Ads"; sb_music = "Music only"; notice_done = "Downloads finished"; notice_body = "{0} file(s) saved to {1}"; notice_fail = "{0} failed"; o_par = "At once"; o_par_d = "How many songs or videos download at the same time. Works for a playlist opened in the preview; other links go one at a time."; par_warn = "At your own risk: several downloads at once make it more likely that YouTube slows you down, asks you to sign in or blocks you for a while."; par_status = "{0} downloading at once"; par_log = "Parallel downloads: up to {0} at once"; par_cant = "Only files of a playlist opened in the preview can start on their own"; f_start = "Start now"; f_gone = "Not found in the list"; app_new = "Version {0} is out"; n_folder_name = "Folder name"; fk_playlist = "{playlist} Playlist name"; fk_channel = "{channel} Channel"; fk_today = "{today} Download date"; n_dup = "If another file already has this name"; dup_num = "Add a number: Name (2)"; dup_id = "Add the ID: Name [ID]"; dup_skip = "Skip it"; n_pv_dup = "If that name is already taken"; dup_skipped = "not downloaded, skipped"; n_folder = "Each playlist in its own folder"; si_title = "Sign in to YouTube"; si_desc = "Opens a Google sign-in window. Once you're signed in it closes by itself and downloads use that account."; si_btn = "Sign in"; si_again = "Sign in again"; si_wait = "Sign in in the window that opened. It closes by itself when you're done."; si_done = "Signed in. The sign-in window has been closed."; si_closed = "The sign-in window was closed before you signed in."; si_timeout = "Sign-in took too long, so the window was closed. Try again."; si_nobrowser = "The sign-in window needs Microsoft Edge or Google Chrome."; si_fail = "Couldn't read the sign-in: {0}"; si_out = "Sign out"; si_signed_out = "Signed out. The app now downloads as a guest."; app_upd_tip = "Download and install the new version. The app restarts by itself."; app_upd_dl = "Downloading update… {0}%"; app_upd_inst = "Installing update…"; app_upd_busy = "Will update when the downloads finish"; app_upd_fail = "Update failed, opening the download page"; conv_wait = "Downloaded, waiting to convert"; conv_left = "Converting the last files… {0} left"; conv_fail = "Conversion failed"; lib_all = "All"; lib_del_pl = "Delete playlist"; del_pl_title = "Delete the whole playlist?"; del_pl_text = "All its files go to the Recycle Bin and are taken out of the download history, so if you add the playlist again it downloads from the start."; lib_del_busy = "Wait until the downloads finish."; hist_sync = "Download history: {0} deleted file(s) will download again"
     n_preview = "HOW IT WILL LOOK"; n_pv_list = "From a playlist"; n_pv_single = "Single video"; sample_pl = "My playlist"; sample_title = "Artist - Song Title"; sample_artist = "Artist"; sample_album = "Greatest Hits"
     n_auto_d = "Automatic: audio is named Artist - Title, video by its title."; n_noid = "Two videos with the same name: the second one is skipped."; n_applies = "{index} appears only for playlists, together with the separator after it. Applies to new downloads; downloaded files keep their names."
     tk_title = "{title} Title"; tk_artist = "{artist} Artist"; tk_channel = "{channel} Channel"; tk_album = "{album} Album"; tk_date = "{date} Date"; tk_index = "{index} Playlist no."; tk_id = "{id} YouTube ID"
@@ -174,7 +174,7 @@ sr = @{
     pl_loading = "Učitavam listu…"; pl_info = "{0} videa · {1} izabrano"; pl_all = "Sve"; pl_none = "Ništa"
     pl_many = "{0} plejliste"; pl_fail = "Ne mogu učitati ovu listu"; pl_wait = "Lista se još učitava. Sačekaj trenutak, pa izaberi šta preuzimaš."; pl_none_sel = "Označi bar jedan video sa liste."
     h_name = "NAZIV FAJLA"; n_pattern = "Naziv"; n_auto = "Automatski"; n_at = "Izvođač - Naslov"; n_t = "Naslov"; n_ta = "Naslov - Izvođač"; n_ct = "Kanal - Naslov"; n_custom = "Vlastiti"
-    n_fields = "Dodaj polje tamo gdje je kursor"; n_presets = "Gotovi šabloni"; n_dat = "Datum Naslov"; n_ti = "Broj - Naslov"; o_sb = "SponsorBlock"; o_sb_d = "Izbacuje dijelove koje su gledaoci označili na sponsor.ajay.app. Reklame: sponzori i samopromocija. Samo muzika: i uvodi, odjave i pričanje u muzičkim spotovima."; sb_off = "Isključeno"; sb_ads = "Reklame"; sb_music = "Samo muzika"; notice_done = "Preuzimanje završeno"; notice_body = "{0} fajl(ova) sačuvano u {1}"; notice_fail = "{0} nije uspjelo"; app_new = "Izašla je verzija {0}"; n_folder_name = "Naziv foldera"; fk_playlist = "{playlist} Naziv plejliste"; fk_channel = "{channel} Kanal"; fk_today = "{today} Datum preuzimanja"; n_dup = "Ako neki fajl već ima to ime"; dup_num = "Dodaj broj: Ime (2)"; dup_id = "Dodaj ID: Ime [ID]"; dup_skip = "Preskoči"; n_pv_dup = "Ako je to ime već zauzeto"; dup_skipped = "ne preuzima se, preskače se"; n_folder = "Svaka plejlista u svom folderu"; si_title = "Prijava na YouTube"; si_desc = "Otvara Google prozor za prijavu. Kad se prijaviš, zatvori se sam i preuzimanje koristi taj nalog."; si_btn = "Prijavi se"; si_again = "Prijavi se ponovo"; si_wait = "Prijavi se u prozoru koji se otvorio. Zatvoriće se sam kad završiš."; si_done = "Prijavljen si. Prozor za prijavu je zatvoren."; si_closed = "Prozor za prijavu je zatvoren prije nego što si se prijavio."; si_timeout = "Prijava je trajala predugo pa je prozor zatvoren. Pokušaj ponovo."; si_nobrowser = "Za prozor za prijavu treba Microsoft Edge ili Google Chrome."; si_fail = "Ne mogu pročitati prijavu: {0}"; si_out = "Odjavi se"; si_signed_out = "Odjavljen si. Program sad preuzima kao gost."; app_upd_tip = "Preuzmi i instaliraj novu verziju. Program se sam ponovo pokrene."; app_upd_dl = "Preuzimam ažuriranje… {0}%"; app_upd_inst = "Instaliram ažuriranje…"; app_upd_busy = "Ažuriraće se kad se preuzimanja završe"; app_upd_fail = "Ažuriranje nije uspjelo, otvaram stranicu za preuzimanje"; conv_wait = "Preuzeto, čeka konverziju"; conv_left = "Konvertujem zadnje fajlove… još {0}"; conv_fail = "Konverzija nije uspjela"; lib_all = "Sve"; lib_del_pl = "Obriši plejlistu"; del_pl_title = "Obrisati cijelu plejlistu?"; del_pl_text = "Svi njeni fajlovi idu u korpu za otpatke i brišu se iz istorije preuzimanja, pa se plejlista, ako je ponovo dodaš, skida od početka."; lib_del_busy = "Sačekaj da se preuzimanja završe."; hist_sync = "Istorija preuzimanja: {0} obrisanih fajlova se skida ponovo"
+    n_fields = "Dodaj polje tamo gdje je kursor"; n_presets = "Gotovi šabloni"; n_dat = "Datum Naslov"; n_ti = "Broj - Naslov"; o_sb = "SponsorBlock"; o_sb_d = "Izbacuje dijelove koje su gledaoci označili na sponsor.ajay.app. Reklame: sponzori i samopromocija. Samo muzika: i uvodi, odjave i pričanje u muzičkim spotovima."; sb_off = "Isključeno"; sb_ads = "Reklame"; sb_music = "Samo muzika"; notice_done = "Preuzimanje završeno"; notice_body = "{0} fajl(ova) sačuvano u {1}"; notice_fail = "{0} nije uspjelo"; o_par = "Istovremeno"; o_par_d = "Koliko pjesama ili videa se skida u isto vrijeme. Radi za plejlistu otvorenu u pregledu; ostali linkovi idu jedan po jedan."; par_warn = "Na tvoju odgovornost: više preuzimanja odjednom povećava šansu da te YouTube uspori, traži prijavu ili privremeno blokira."; par_status = "{0} se skida istovremeno"; par_log = "Paralelno preuzimanje: do {0} odjednom"; par_cant = "Posebno mogu krenuti samo fajlovi plejliste otvorene u pregledu"; f_start = "Pokreni odmah"; f_gone = "Nije pronađen u listi"; app_new = "Izašla je verzija {0}"; n_folder_name = "Naziv foldera"; fk_playlist = "{playlist} Naziv plejliste"; fk_channel = "{channel} Kanal"; fk_today = "{today} Datum preuzimanja"; n_dup = "Ako neki fajl već ima to ime"; dup_num = "Dodaj broj: Ime (2)"; dup_id = "Dodaj ID: Ime [ID]"; dup_skip = "Preskoči"; n_pv_dup = "Ako je to ime već zauzeto"; dup_skipped = "ne preuzima se, preskače se"; n_folder = "Svaka plejlista u svom folderu"; si_title = "Prijava na YouTube"; si_desc = "Otvara Google prozor za prijavu. Kad se prijaviš, zatvori se sam i preuzimanje koristi taj nalog."; si_btn = "Prijavi se"; si_again = "Prijavi se ponovo"; si_wait = "Prijavi se u prozoru koji se otvorio. Zatvoriće se sam kad završiš."; si_done = "Prijavljen si. Prozor za prijavu je zatvoren."; si_closed = "Prozor za prijavu je zatvoren prije nego što si se prijavio."; si_timeout = "Prijava je trajala predugo pa je prozor zatvoren. Pokušaj ponovo."; si_nobrowser = "Za prozor za prijavu treba Microsoft Edge ili Google Chrome."; si_fail = "Ne mogu pročitati prijavu: {0}"; si_out = "Odjavi se"; si_signed_out = "Odjavljen si. Program sad preuzima kao gost."; app_upd_tip = "Preuzmi i instaliraj novu verziju. Program se sam ponovo pokrene."; app_upd_dl = "Preuzimam ažuriranje… {0}%"; app_upd_inst = "Instaliram ažuriranje…"; app_upd_busy = "Ažuriraće se kad se preuzimanja završe"; app_upd_fail = "Ažuriranje nije uspjelo, otvaram stranicu za preuzimanje"; conv_wait = "Preuzeto, čeka konverziju"; conv_left = "Konvertujem zadnje fajlove… još {0}"; conv_fail = "Konverzija nije uspjela"; lib_all = "Sve"; lib_del_pl = "Obriši plejlistu"; del_pl_title = "Obrisati cijelu plejlistu?"; del_pl_text = "Svi njeni fajlovi idu u korpu za otpatke i brišu se iz istorije preuzimanja, pa se plejlista, ako je ponovo dodaš, skida od početka."; lib_del_busy = "Sačekaj da se preuzimanja završe."; hist_sync = "Istorija preuzimanja: {0} obrisanih fajlova se skida ponovo"
     n_preview = "KAKO ĆE IZGLEDATI"; n_pv_list = "Iz plejliste"; n_pv_single = "Pojedinačni video"; sample_pl = "Moja plejlista"; sample_title = "Izvođač - Naziv pjesme"; sample_artist = "Izvođač"; sample_album = "Najveći hitovi"
     n_auto_d = "Automatski: audio dobija naziv Izvođač - Naslov, video naslov videa."; n_noid = "Dva videa istog naziva: drugi se preskače."; n_applies = "{index} se pojavljuje samo kod plejlista, zajedno sa znakom iza njega. Važi za nova preuzimanja; već preuzeti fajlovi zadržavaju svoje ime."
     tk_title = "{title} Naslov"; tk_artist = "{artist} Izvođač"; tk_channel = "{channel} Kanal"; tk_album = "{album} Album"; tk_date = "{date} Datum"; tk_index = "{index} Broj u plejlisti"; tk_id = "{id} YouTube ID"
@@ -268,6 +268,7 @@ public class QJob : System.ComponentModel.INotifyPropertyChanged {
     public string Detail { get { return _detail; } set { _detail = value; N("Detail"); } }
     public string State  { get { return _state; }  set { _state = value; N("State"); } }
     public string Args { get; set; }
+    public string ListUrl { get; set; }    // the one playlist link of a job opened in the preview (null = can't run one yt-dlp per file)
     public string PostArgs { get; set; }   // audio jobs: the background conversion run, with {INFO} for the info json (null = no pipeline)
     public string Folder { get; set; }
     public string Format { get; set; }
@@ -291,6 +292,7 @@ public class QFile : System.ComponentModel.INotifyPropertyChanged {
     public string Num { get; set; }
     public string Id { get; set; }
     public string Path { get; set; }
+    public bool Forced { get; set; }   // "start now": runs right away, beyond the parallel limit
 }
 // Keeps Windows awake while something downloads
 public static class Power {
@@ -1092,6 +1094,7 @@ public class ProcRunner {
                           <TextBlock x:Name="ico" DockPanel.Dock="Left" Style="{StaticResource Icon}" Text="&#xE823;" Foreground="#5C6290" FontSize="12" Margin="0,0,10,0" VerticalAlignment="Center"/>
                           <TextBlock DockPanel.Dock="Left" Text="{Binding Num}" Foreground="#5C6290" FontSize="11" Width="30" VerticalAlignment="Center"/>
                           <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="6,0,0,0">
+                            <Button x:Name="fgo" Style="{StaticResource Ghost}" Padding="6,4" Tag="{Binding}" Visibility="Collapsed" ToolTip="{DynamicResource tipStart}"><TextBlock Style="{StaticResource Icon}" Text="&#xE945;" FontSize="11" Foreground="#00A8FF"/></Button>
                             <Button x:Name="fplay" Style="{StaticResource Ghost}" Padding="6,4" Tag="{Binding}" Visibility="Collapsed"><TextBlock Style="{StaticResource Icon}" Text="&#xE768;" FontSize="10"/></Button>
                             <Button x:Name="fdir" Style="{StaticResource Ghost}" Padding="6,4" Tag="{Binding}" Visibility="Collapsed"><TextBlock Style="{StaticResource Icon}" Text="&#xED25;" FontSize="11"/></Button>
                             <Button x:Name="fdel" Style="{StaticResource Ghost}" Padding="6,4" Tag="{Binding}" Visibility="Collapsed"><TextBlock Style="{StaticResource Icon}" Text="&#xE74D;" FontSize="11"/></Button>
@@ -1104,6 +1107,9 @@ public class ProcRunner {
                       </StackPanel>
                     </Border>
                     <DataTemplate.Triggers>
+                      <DataTrigger Binding="{Binding State}" Value="waiting">
+                        <Setter TargetName="fgo" Property="Visibility" Value="Visible"/>
+                      </DataTrigger>
                       <DataTrigger Binding="{Binding State}" Value="active">
                         <Setter TargetName="row" Property="Background" Value="#14204A"/>
                         <Setter TargetName="ico" Property="Text" Value="&#xE896;"/>
@@ -1272,13 +1278,16 @@ public class ProcRunner {
             </UniformGrid>
             <Grid Margin="0,4,0,-6">
               <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-              <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+              <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
               <TextBlock x:Name="LblMax" Uid="o_max" Foreground="#C8CCE4" Margin="0,9,18,0" Cursor="Help" VerticalAlignment="Top" HorizontalAlignment="Left"/>
               <WrapPanel x:Name="PnlMax" Grid.Column="1" Margin="0,0,0,6"/>
               <TextBlock x:Name="LblLimit" Grid.Row="1" Uid="o_limit" Foreground="#C8CCE4" Margin="0,9,18,0" Cursor="Help" VerticalAlignment="Top" HorizontalAlignment="Left"/>
               <WrapPanel x:Name="PnlLimit" Grid.Row="1" Grid.Column="1" Margin="0,0,0,6"/>
               <TextBlock x:Name="LblSb" Grid.Row="2" Uid="o_sb" Foreground="#C8CCE4" Margin="0,9,18,0" Cursor="Help" VerticalAlignment="Top" HorizontalAlignment="Left"/>
-              <WrapPanel x:Name="PnlSb" Grid.Row="2" Grid.Column="1"/>
+              <WrapPanel x:Name="PnlSb" Grid.Row="2" Grid.Column="1" Margin="0,0,0,6"/>
+              <TextBlock x:Name="LblPar" Grid.Row="3" Uid="o_par" Foreground="#C8CCE4" Margin="0,9,18,0" Cursor="Help" VerticalAlignment="Top" HorizontalAlignment="Left"/>
+              <WrapPanel x:Name="PnlPar" Grid.Row="3" Grid.Column="1"/>
+              <TextBlock x:Name="ParWarn" Grid.Row="4" Grid.Column="1" Uid="par_warn" Foreground="#F5B971" FontSize="11" TextWrapping="Wrap" Margin="2,6,0,8" Visibility="Collapsed"/>
             </Grid>
           </StackPanel>
         </Border>
@@ -1460,7 +1469,7 @@ $cfg = @{
     Mode = "video"; VideoFmt = "mp4"; VideoQ = "1080"; AudioFmt = "mp3"; AudioQ = "0"
     Cookies = ""; CookieFile = ""; Protection = "safe"; MaxDl = ""; Limit = ""
     Playlist = $false; Subs = $false; Thumb = $true; Archive = $true
-    NameTpl = ""; NameFolder = $true; NameDup = "num"; FolderTpl = ""; Sb = ""
+    NameTpl = ""; NameFolder = $true; NameDup = "num"; FolderTpl = ""; Sb = ""; Parallel = "1"
 }
 if (Test-Path $Settings) {
     try { (Get-Content $Settings -Raw -Encoding UTF8 | ConvertFrom-Json).PSObject.Properties | ForEach-Object { $cfg[$_.Name] = $_.Value } } catch {}
@@ -1500,7 +1509,8 @@ function Apply-Lang {
     & $walk $win
     # Option descriptions live in hover tooltips to keep the card compact
     $ui.ChkPl.ToolTip = T "o_pl_d"; $ui.ChkArch.ToolTip = T "o_arch_d"; $ui.ChkThumb.ToolTip = T "o_thumb_d"; $ui.ChkSubs.ToolTip = T "o_subs_d"
-    $ui.LblMax.ToolTip = T "o_max_d"; $ui.LblLimit.ToolTip = T "o_limit_d"; $ui.LblSb.ToolTip = T "o_sb_d"
+    $ui.LblMax.ToolTip = T "o_max_d"; $ui.LblLimit.ToolTip = T "o_limit_d"; $ui.LblSb.ToolTip = T "o_sb_d"; $ui.LblPar.ToolTip = T "o_par_d"
+    $ui.FList.Resources["tipStart"] = T "f_start"
     $ui.LogToggleText.Text = $(if ($ui.TxtLog.Visibility -eq "Visible") { T "hide_log" } else { T "show_log" })
     Update-Ui; Update-Protection; Update-CookieHint; Render-Account; Update-PlInfo
 }
@@ -1768,6 +1778,8 @@ Add-Chips $ui.PnlProt  @("fast|@p_fast", "balanced|@p_balanced", "safe|@p_safe",
 Add-Chips $ui.PnlMax   @("|@unlimited", "25|25", "50|50", "100|100", "250|250") $cfg.MaxDl $null
 Add-Chips $ui.PnlLimit @("|@nolimit", "10M|10", "5M|5", "2M|2", "1M|1") $cfg.Limit $null
 Add-Chips $ui.PnlSb    @("|@sb_off", "ads|@sb_ads", "music|@sb_music") $cfg.Sb $null
+Add-Chips $ui.PnlPar   @("1|1", "2|2", "3|3", "5|5", "10|10") $cfg.Parallel { $ui.ParWarn.Visibility = $(if ((Get-Chip $ui.PnlPar) -ne "1") { "Visible" } else { "Collapsed" }) }
+$ui.ParWarn.Visibility = $(if ((Get-Chip $ui.PnlPar) -ne "1") { "Visible" } else { "Collapsed" })
 Add-Chips $ui.PnlNameDup @("num|@dup_num", "id|@dup_id", "skip|@dup_skip") $cfg.NameDup { Update-NameUi }
 # Field buttons insert at the caret; ready-made patterns replace the whole text
 function New-NameButton([string]$tag, [string]$uid, $onClick) {
@@ -2146,6 +2158,7 @@ $ui.FList.AddHandler([Windows.Controls.Button]::ClickEvent, [Windows.RoutedEvent
     if ($f -isnot [QFile]) { return }
     switch ($b.Name) {
         "frm"   { $job = $script:queue | Where-Object { $_.Files.Contains($f) } | Select-Object -First 1; if ($job) { Remove-QueuedFile $job $f } }
+        "fgo"   { Start-FileNow $f }
         "fplay" { Open-Media (Get-LivePath $f.Path $f.Id) }
         "fdir"  { Show-InFolder (Get-LivePath $f.Path $f.Id) }
         "fdel"  { if (Remove-DownloadedFile (Get-LivePath $f.Path $f.Id) $f.Id) { $f.Info = T "f_deleted"; Set-FileState $f "deleted" } }
@@ -2547,7 +2560,7 @@ function Start-NextJob {
                 foreach ($j in $script:queue) { foreach ($x in $j.Files) { if ($x.State -eq "done") { $nf++ } elseif ($x.State -eq "failed") { $nx++ } } }
                 $body = T "notice_body" $nf (Split-Path $script:curJob.Folder -Leaf)
                 if ($nx) { $body += "`n" + (T "notice_fail" $nx) }
-                Show-Notice (T "notice_done") $body
+                Show-Notice (T "notice_done") $body $script:curJob.Folder
             }
         }
         $script:curJob = $null; Update-QueueUi
@@ -2559,13 +2572,15 @@ function Start-NextJob {
     $job.State = "active"
     $script:dlTotal = $job.Total; $script:dlIndex = 0; $script:dlSeen = @{}
     # a resumed job keeps its finished files; anything left half-way starts over
-    foreach ($x in $job.Files) { if ($x.State -eq "active") { $x.State = "waiting"; $x.Pct = 0; $x.Info = "" } }
+    foreach ($x in $job.Files) { if ($x.State -eq "active" -and -not (Test-Working $x)) { $x.State = "waiting"; $x.Pct = 0; $x.Info = "" } }
     $script:curFile = $null
     Show-JobFiles $job
     New-Item -ItemType Directory -Force $job.Folder | Out-Null
     $ui.TxtLog.Clear()
     try { Sync-Archive } catch {}
     Show-Progress $job.Title (T "connecting")
+    # several at once, or a file of it was started on its own: one yt-dlp per file
+    if ((Test-ParJob $job) -and ((Get-ParLimit) -gt 1 -or @($job.Files | Where-Object { $_.Forced -or (Test-Working $_) }).Count)) { Start-ParJob $job; return }
     Write-Log "yt-dlp $(Get-JobArgs $job)`r`n"
     Start-Runner $YtDlp (Get-JobArgs $job) "download" $null
 }
@@ -2723,7 +2738,8 @@ function Remove-QueuedFile($job, $f) {
     if ($job.Total -gt 1) { $job.Detail = $job.Format + "  ·  " + (T "q_videos" $job.Total) } else { $job.Detail = $job.Format }
     if ($job -eq $script:curJob) { $script:dlTotal = $job.Files.Count }
     Update-FilesSum
-    if ($pending -and $job.State -eq "active") { $script:restartPending = $true; $rmTimer.Stop(); $rmTimer.Start() }
+    foreach ($w in @($script:workers)) { if ([object]::ReferenceEquals($w.File, $f)) { $w.Dropped = $true; $w.Runner.Kill() } }
+    if ($pending -and $job.State -eq "active" -and -not [object]::ReferenceEquals($script:wJob, $job)) { $script:restartPending = $true; $rmTimer.Stop(); $rmTimer.Start() }
 }
 
 # Delete a downloaded file (to the Recycle Bin) and forget it in the archive so it can be fetched again
@@ -2962,6 +2978,13 @@ $timer.Add_Tick({
 
     switch ($kind) {
         "download" {
+            if ($script:toWorkers) {
+                # a file was started on its own: the job goes on as one yt-dlp per file (half-done files resume)
+                $script:toWorkers = $false; $script:restarting = $false; $script:restartPending = $false
+                Close-CurFile "waiting"
+                if ($script:curJob) { Start-ParJob $script:curJob } else { Start-NextJob }
+                return
+            }
             if ($script:restarting) {
                 # files were removed from the running job: start it again with the new filter
                 $script:restarting = $false
@@ -2996,6 +3019,169 @@ $timer.Add_Tick({
     }
 })
 
+# ---------- Parallel downloads ----------
+# A job with a known track list (one playlist link, opened in the preview) can run one yt-dlp per file, several at
+# once. Each gets the job's own arguments with --playlist-items <its place in the list>, so the playlist folder,
+# numbering and tags stay exactly as in a normal run, plus a filter on its id in case the list moved since the
+# preview (then it tries once more over the whole list). With "1 at once" a job runs as one yt-dlp, as before,
+# until one of its files is started on its own. A file started on its own runs right away, beyond the limit.
+$script:workers = New-Object System.Collections.ArrayList
+$script:wJob = $null        # the current job, while it runs one yt-dlp per file
+$script:toWorkers = $false  # the current job's single yt-dlp is being stopped to go on per file
+$wTimer = New-Object Windows.Threading.DispatcherTimer
+$wTimer.Interval = [TimeSpan]::FromMilliseconds(150)
+
+function Get-ParLimit { $n = 1; [void][int]::TryParse((Get-Chip $ui.PnlPar), [ref]$n); [math]::Max(1, $n) }
+
+function Test-ParJob($job) {
+    if (-not $job -or -not $job.ListUrl -or $job.Files.Count -eq 0 -or $job.Args -match '--max-downloads') { return $false }
+    foreach ($x in $job.Files) { $n = 0; if (-not [int]::TryParse([string]$x.Num, [ref]$n) -or $n -lt 1) { return $false } }
+    return $true
+}
+
+function Test-Working($f) {
+    foreach ($w in $script:workers) { if ([object]::ReferenceEquals($w.File, $f)) { return $true } }
+    return $false
+}
+
+function Start-Worker($job, $f, [bool]$wide) {
+    $flt = "--match-filter " + (Q ("id~='^" + $f.Id + "$'"))
+    if (-not $wide) { $flt = "--playlist-items " + [int]$f.Num + " --lazy-playlist " + $flt }
+    $w = @{ Job = $job; File = $f; Runner = (New-Object ProcRunner); Wide = $wide; Got = $false; Skip = $false
+            Handed = $false; Dropped = $false; Error = ""; Size = ""; Tag = "[" + $f.Num + "] " }
+    if ($f.State -ne "active") { Set-QFileState $job $f "active" }
+    $f.Pct = 0; $f.Info = T "reading"
+    $w.Runner.Start($YtDlp, $job.Args.Replace("{FILTER}", $flt))
+    [void]$script:workers.Add($w)
+    $wTimer.Start()
+}
+
+function Handle-WorkerLine($w, [string]$line) {
+    $f = $w.File
+    if ($line -match '^\[download\]\s+([\d\.]+)% of\s+~?\s*(\S+)(?:\s+at\s+(\S+))?') {
+        $pct = [double]::Parse($Matches[1], [Globalization.CultureInfo]::InvariantCulture)
+        $w.Size = Format-Size $Matches[2]; $w.Got = $true
+        $fi = "{0:0}%" -f $pct
+        if ($Matches[3] -and $Matches[3] -notmatch "Unknown") { $fi += "  ·  " + (Format-Size $Matches[3]) }
+        $f.Pct = $pct; $f.Info = $fi
+        return   # progress of several files at once would flood the log
+    }
+    if ($line -match '^ERROR: (?:\[[\w:]+\] )?(?:[\w-]{11}: )?(.+)$') { $w.Error = $Matches[1] }
+    elseif ($line -match '^\[download\] Destination: (.+)$') {
+        $w.Got = $true; $f.Path = $Matches[1].Trim()
+        if ($f.Title -eq $f.Id) { $f.Title = [IO.Path]::GetFileNameWithoutExtension($f.Path) -replace '\.f\d+$', '' -replace '\s*\[[\w-]{11}\]$', '' }
+    }
+    elseif ($line -match '^\[download\] [\w-]{11}: has already been recorded in the archive') { $w.Got = $true; $w.Skip = $true }
+    elseif ($line -match '^\[download\] (.+) has already been downloaded') { $w.Got = $true; $w.Skip = $true; $f.Path = $Matches[1].Trim() }
+    elseif ($line -match '^##PIPE "?([\w-]+)"?\s*$') { $w.Got = $true; $w.Handed = $true; Add-Handover $w.Job $Matches[1]; return }
+    elseif ($line -match '^\[Exec\] Executing command: echo ##PIPE') { return }
+    elseif ($line -match 'Sleeping ([\d\.]+) seconds') { $f.Info = T "pause" ([double]::Parse($Matches[1], [Globalization.CultureInfo]::InvariantCulture)) }
+    elseif ($line -match '^\[Merger\] Merging formats into "(.+)"$' -or $line -match '^\[(?:ExtractAudio|VideoRemuxer)\].*Destination: (.+)$' -or $line -match '^\[ExtractAudio\] Not converting audio (.+); file is already') {
+        $w.Got = $true; $f.Path = $Matches[1].Trim()
+        $f.Info = $(if ($line -match '^\[ExtractAudio\]') { T "extracting" } else { T "merging" })
+    }
+    elseif ($line -match '^\[(EmbedThumbnail|Metadata)\]') { $f.Info = T "embedding" }
+    Write-Log ($w.Tag + $line)
+}
+
+# A worker ended: settle its file
+function Close-Worker($w) {
+    $f = $w.File; $job = $w.Job
+    if ($w.Dropped) { return }                       # taken off the list while it ran
+    if ($script:stopped) { $f.Pct = 0; $f.Info = ""; Set-QFileState $job $f "waiting"; return }
+    if ($w.Handed) { return }                        # downloaded: the background conversion finishes it
+    $code = $w.Runner.ExitCode
+    if ($code -eq 0 -and $w.Got) {
+        if ($w.Skip) { $f.Pct = 0; $f.Info = T "f_have"; Set-QFileState $job $f "skipped"; return }
+        $f.Path = Get-LivePath $f.Path $f.Id
+        $f.Pct = 100; $f.Info = $(try { "{0:0.0} MB" -f ((Get-Item -LiteralPath $f.Path -ErrorAction Stop).Length / 1MB) } catch { $w.Size })
+        Set-QFileState $job $f "done"; return
+    }
+    # nothing matched at its old place (the list changed since the preview): look through the whole list once
+    if ($code -eq 0 -and -not $w.Wide) { Start-Worker $job $f $true; return }
+    $why = $(if ($w.Error) { $w.Error } elseif ($code -eq 0) { T "f_gone" } else { T "see_log" })
+    if ($why.Length -gt 60) { $why = $why.Substring(0, 57) + "…" }
+    $f.Pct = 0; $f.Info = $why; Set-QFileState $job $f "failed"
+}
+
+function Update-ParProgress {
+    $job = $script:wJob; if (-not $job -or $job.Files.Count -eq 0) { return }
+    $fin = 0; $part = 0.0
+    foreach ($x in $job.Files) {
+        if ($x.State -in @("done", "skipped", "failed", "deleted")) { $fin++ } elseif ($x.State -eq "active") { $part += $x.Pct / 100 }
+    }
+    $n = $job.Files.Count
+    $ui.Prog.Value = [math]::Min(100, 100 * ($fin + $part) / $n)
+    $ui.LblCount.Text = "$fin / $n"
+    $run = @($script:workers | Where-Object { [object]::ReferenceEquals($_.Job, $job) }).Count
+    $ui.LblTitle.Text = $job.Title
+    $ui.LblStatus.Text = $(if ($run) { T "par_status" $run } elseif (Get-ConvPending) { T "conv_left" (Get-ConvPending) } else { T "reading" })
+}
+
+# Start more workers for the current job (files started on their own first), and finish the job when it's done
+function Fill-Workers {
+    $job = $script:wJob; if (-not $job) { return }
+    if (-not $script:stopped) {
+        foreach ($f in @($job.Files)) { if ($f.State -eq "waiting" -and $f.Forced -and -not (Test-Working $f)) { Start-Worker $job $f $false } }
+        $limit = Get-ParLimit
+        $regular = @($script:workers | Where-Object { -not $_.File.Forced }).Count
+        foreach ($f in @($job.Files)) {
+            if ($regular -ge $limit) { break }
+            if ($f.State -eq "waiting" -and -not (Test-Working $f)) { Start-Worker $job $f $false; $regular++ }
+        }
+    }
+    if (@($script:workers | Where-Object { [object]::ReferenceEquals($_.Job, $job) }).Count) { return }
+    if (-not $script:stopped -and @($job.Files | Where-Object { $_.State -eq "waiting" }).Count) { return }
+    # all of its files are settled (some may still be converting in the background)
+    $script:wJob = $null
+    $ok = @($job.Files | Where-Object { $_.State -in @("done", "skipped", "active") }).Count
+    $bad = @($job.Files | Where-Object { $_.State -eq "failed" }).Count
+    Set-Busy $false
+    Finish-Job $(if ($bad -and -not $ok) { 1 } else { 0 })
+    if (-not $script:stopped) { Start-NextJob } else { Update-QueueUi }
+}
+
+function Start-ParJob($job) {
+    $script:wJob = $job; $script:kind = "download"; $script:curFile = $null
+    Set-Busy $true
+    Write-Log ((T "par_log" (Get-ParLimit)) + "`r`n" + "yt-dlp " + $job.Args.Replace("{FILTER}", "--playlist-items N --lazy-playlist") + "`r`n")
+    Fill-Workers
+    Update-ParProgress
+}
+
+$wTimer.Add_Tick({
+    foreach ($w in @($script:workers)) {
+        $line = $null
+        while ($w.Runner.Lines.TryDequeue([ref]$line)) { Handle-WorkerLine $w $line }
+        if ($w.Runner.Running) { continue }
+        $script:workers.Remove($w)
+        Close-Worker $w
+    }
+    Update-ParProgress
+    Fill-Workers
+    if ($script:workers.Count -eq 0) { $wTimer.Stop() }
+})
+
+# "Start now" on a waiting file
+function Start-FileNow($f) {
+    $job = $script:queue | Where-Object { $_.Files.Contains($f) } | Select-Object -First 1
+    if (-not $job -or $f.State -ne "waiting" -or (Test-Working $f)) { return }
+    if (-not (Test-ParJob $job)) { $ui.LblStatus.Text = T "par_cant"; return }
+    $f.Forced = $true
+    if ([object]::ReferenceEquals($script:wJob, $job)) { Start-Worker $job $f $false; return }
+    if ([object]::ReferenceEquals($script:curJob, $job) -and $script:busy -and $script:kind -eq "download" -and $script:runner -and $script:runner.Running) {
+        # one yt-dlp is going through the whole list: stop it and go on with one per file
+        $script:toWorkers = $true; $ui.LblStatus.Text = T "q_applying"; $script:runner.Kill(); return
+    }
+    if (-not $script:busy) {
+        # nothing running: this list goes now, starting with this file
+        $i = $script:queue.IndexOf($job); if ($i -gt 0) { $script:queue.Move($i, 0) }
+        $job.State = "waiting"; $script:stopped = $false
+        Start-NextJob; return
+    }
+    # another list is running: this file goes right away anyway (its own list starts per file later and skips it)
+    Start-Worker $job $f $false
+}
 # ---------- Background conversion (pipelined audio jobs) ----------
 # For each finished download the download run prints "##PIPE <id> <file>". The files are converted one at a time
 # by a second yt-dlp that reads the saved info json, while the download run is already reading the next video.
@@ -3216,6 +3402,7 @@ function Start-Download {
     $job.Args = Build-Args $urls
     $job.PostArgs = $script:lastPostArgs
     $job.Keep = $filterIds
+    $job.ListUrl = $(if ($loaded -and -not $focusOnly -and $urls.Count -eq 1 -and (Test-ListUrl $urls[0])) { $urls[0] } else { $null })
     $job.Folder = $ui.LblFolder.Text
     $job.Total = $total
     $job.Format = Get-FormatSummary
@@ -3296,7 +3483,27 @@ $win.Add_Activated({
 # ---------- Taskbar progress and Windows notifications ----------
 $win.TaskbarItemInfo = New-Object Windows.Shell.TaskbarItemInfo
 $ui.Prog.Add_ValueChanged({ $win.TaskbarItemInfo.ProgressValue = $ui.Prog.Value / 100 })
-function Show-Notice([string]$title, [string]$text) {
+# An installed copy shows a real Windows notification under its own name and icon (its Start menu shortcut
+# registers the app id); clicking it opens the download folder. The old tray balloon is the fallback: Windows
+# always labels that one with the process ("Windows PowerShell").
+function Show-Toast([string]$title, [string]$text, [string]$folder) {
+    if (-not (Test-Path (Join-Path $Root "uninstall.exe"))) { return $false }
+    try {
+        [void][Windows.UI.Notifications.ToastNotificationManager, Windows.UI.Notifications, ContentType = WindowsRuntime]
+        [void][Windows.Data.Xml.Dom.XmlDocument, Windows.Data.Xml.Dom.XmlDocument, ContentType = WindowsRuntime]
+        $e = { param($s) [Security.SecurityElement]::Escape([string]$s) }
+        $launch = $(if ($folder -and (Test-Path -LiteralPath $folder)) { " activationType=`"protocol`" launch=`"" + (& $e ([Uri]$folder).AbsoluteUri) + "`"" } else { "" })
+        $logo = Join-Path $Root "logo.png"
+        $img = $(if (Test-Path -LiteralPath $logo) { "<image placement=`"appLogoOverride`" src=`"" + (& $e ([Uri]$logo).AbsoluteUri) + "`"/>" } else { "" })
+        $lines = (($text -split "`n") | ForEach-Object { "<text>" + (& $e $_) + "</text>" }) -join ""
+        $x = New-Object Windows.Data.Xml.Dom.XmlDocument
+        $x.LoadXml("<toast$launch><visual><binding template=`"ToastGeneric`">$img<text>" + (& $e $title) + "</text>$lines</binding></visual></toast>")
+        [Windows.UI.Notifications.ToastNotificationManager]::CreateToastNotifier("YTDownloader2027").Show((New-Object Windows.UI.Notifications.ToastNotification $x))
+        return $true
+    } catch { return $false }
+}
+function Show-Notice([string]$title, [string]$text, [string]$folder) {
+    if (Show-Toast $title $text $folder) { return }
     try {
         if (-not $script:notice) {
             $script:notice = New-Object System.Windows.Forms.NotifyIcon
@@ -3416,7 +3623,10 @@ $ui.TglLog.Add_Click({
     $ui.LogToggleText.Text = $(if ($open) { T "hide_log" } else { T "show_log" })
 })
 $ui.BtnGo.Add_Click({ if (-not (Test-Path $YtDlp) -or -not (Test-Path $FFmpeg)) { Start-Setup { Start-Download } } else { Start-Download } })
-$ui.BtnStop.Add_Click({ if ($script:runner) { $script:stopped = $true; $script:runner.Kill() } })
+$ui.BtnStop.Add_Click({
+    if ($script:runner -and $script:runner.Running) { $script:stopped = $true; $script:runner.Kill() }
+    if ($script:workers.Count) { $script:stopped = $true; foreach ($w in @($script:workers)) { $w.Runner.Kill() } }
+})
 $ui.BtnResume.Add_Click({
     foreach ($j in $script:queue) { if ($j.State -eq "stopped") { $j.State = "waiting"; $j.Detail = $j.Format } }
     $script:stopped = $false; Start-NextJob
@@ -3463,6 +3673,7 @@ function Save-Cfg {
         Playlist = [bool]$ui.ChkPl.IsChecked; Archive = [bool]$ui.ChkArch.IsChecked
         Thumb = [bool]$ui.ChkThumb.IsChecked; Subs = [bool]$ui.ChkSubs.IsChecked
         NameTpl = $ui.TxtNameTpl.Text; NameFolder = [bool]$ui.ChkNameFolder.IsChecked; NameDup = Get-Chip $ui.PnlNameDup; FolderTpl = $ui.TxtFolderTpl.Text; Sb = Get-Chip $ui.PnlSb
+        Parallel = Get-Chip $ui.PnlPar
     } | ConvertTo-Json | Set-Content $Settings -Encoding UTF8
 }
 $win.Add_Closing({
@@ -3473,6 +3684,7 @@ $win.Add_Closing({
     if ($script:plRunner) { $script:plRunner.Kill() }
     if ($script:si) { Close-SignInWindow }
     if ($script:conv) { $script:conv.Runner.Kill() }
+    foreach ($w in @($script:workers)) { $w.Runner.Kill() }
     if ($script:notice) { $script:notice.Dispose() }
 })
 
