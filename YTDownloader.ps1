@@ -84,7 +84,7 @@ en = @{
     pl_loading = "Loading list…"; pl_info = "{0} videos · {1} selected"; pl_all = "All"; pl_none = "None"
     pl_many = "{0} playlists"; pl_fail = "Couldn't load this list"; pl_wait = "The list is still loading. Wait a moment, then choose what to download."; pl_none_sel = "Tick at least one video in the list."
     h_name = "FILE NAME"; n_pattern = "Name"; n_auto = "Automatic"; n_at = "Artist - Title"; n_t = "Title"; n_ta = "Title - Artist"; n_ct = "Channel - Title"; n_custom = "Custom"
-    n_fields = "Add a field where the cursor is"; n_presets = "Ready-made patterns"; n_dat = "Date Title"; n_ti = "No. - Title"; o_sb = "SponsorBlock"; o_sb_d = "Cuts parts that viewers marked on sponsor.ajay.app. Ads: sponsors and self-promotion. Music only: also intros, outros and talking in music videos."; sb_off = "Off"; sb_ads = "Ads"; sb_music = "Music only"; notice_done = "Downloads finished"; notice_body = "{0} file(s) saved to {1}"; notice_fail = "{0} failed"; o_par = "At once"; o_par_d = "How many songs or videos download at the same time. Works for a playlist opened in the preview; other links go one at a time."; par_warn = "At your own risk: several downloads at once make it more likely that YouTube slows you down, asks you to sign in or blocks you for a while."; par_status = "{0} downloading at once"; par_log = "Parallel downloads: up to {0} at once"; par_cant = "Only files of a playlist opened in the preview can start on their own"; f_start = "Start now"; f_gone = "Not found in the list"; pl_read = "Read list"; pl_reread = "Read again"; pl_retry = "Try again"; pl_link = "Playlist link"; pl_read_hint = "Read the list to see its songs and pick which ones to download."; par_tip = "Or type any number from 1 to 50"; pl_go_when = "Download when the list is read"; pl_have = "{0} already downloaded"; pl_tag = "downloaded"; f_ready = "Ready"; report = "Report a problem"; report_err = "Something went wrong · Report it"; report_tip = "Opens a new issue on GitHub, filled in with the app version, settings and the last errors. Personal folder and account names are taken out, and you see everything before you send it."; report_sent = "Report opened in your browser. Add a few words about what happened and submit it."; par_status2 = "{0} downloading · {1} getting ready"; pl_search = "Search this list…"; f_retry = "Try again"; retry_all = "Try failed again ({0})"; e_403 = "YouTube refused the download. Update yt-dlp, then try again"; e_gone = "This video is no longer available"; e_geo = "Not available in your country"; e_net = "Network problem. Check the connection and try again"; close_title = "Downloads are still running"; close_text = "Closing now stops them. Files that were half-way continue next time you download the same list."; close_ok = "Stop and close"; close_keep = "Keep downloading"; close_run = "{0} downloading · {1} converting"; pl_autogo = "Starts as soon as the list is read · click to cancel"; app_new = "Version {0} is out"; n_folder_name = "Folder name"; fk_playlist = "{playlist} Playlist name"; fk_channel = "{channel} Channel"; fk_today = "{today} Download date"; n_dup = "If another file already has this name"; dup_num = "Add a number: Name (2)"; dup_id = "Add the ID: Name [ID]"; dup_skip = "Skip it"; n_pv_dup = "If that name is already taken"; dup_skipped = "not downloaded, skipped"; n_folder = "Each playlist in its own folder"; si_title = "Sign in to YouTube"; si_desc = "Opens a Google sign-in window. Once you're signed in it closes by itself and downloads use that account."; si_btn = "Sign in"; si_again = "Sign in again"; si_wait = "Sign in in the window that opened. It closes by itself when you're done."; si_done = "Signed in. The sign-in window has been closed."; si_closed = "The sign-in window was closed before you signed in."; si_timeout = "Sign-in took too long, so the window was closed. Try again."; si_nobrowser = "The sign-in window needs Microsoft Edge or Google Chrome."; si_fail = "Couldn't read the sign-in: {0}"; si_out = "Sign out"; si_signed_out = "Signed out. The app now downloads as a guest."; app_upd_tip = "Download and install the new version. The app restarts by itself."; app_upd_dl = "Downloading update… {0}%"; app_upd_inst = "Installing update…"; app_upd_busy = "Will update when the downloads finish"; app_upd_fail = "Update failed, opening the download page"; conv_wait = "Downloaded, waiting to convert"; conv_left = "Converting the last files… {0} left"; conv_fail = "Conversion failed"; lib_all = "All"; lib_del_pl = "Delete playlist"; del_pl_title = "Delete the whole playlist?"; del_pl_text = "All its files go to the Recycle Bin and are taken out of the download history, so if you add the playlist again it downloads from the start."; lib_del_busy = "Wait until the downloads finish."; hist_sync = "Download history: {0} deleted file(s) will download again"
+    n_fields = "Add a field where the cursor is"; n_presets = "Ready-made patterns"; n_dat = "Date Title"; n_ti = "No. - Title"; o_sb = "SponsorBlock"; o_sb_d = "Cuts parts that viewers marked on sponsor.ajay.app. Ads: sponsors and self-promotion. Music only: also intros, outros and talking in music videos."; sb_off = "Off"; sb_ads = "Ads"; sb_music = "Music only"; notice_done = "Downloads finished"; notice_body = "{0} file(s) saved to {1}"; notice_fail = "{0} failed"; o_par = "At once"; o_par_d = "How many songs or videos download at the same time. Works for a playlist opened in the preview; other links go one at a time."; par_warn = "At your own risk: several downloads at once make it more likely that YouTube slows you down, asks you to sign in or blocks you for a while."; par_status = "{0} downloading at once"; par_log = "Parallel downloads: up to {0} at once"; par_cant = "Only files of a playlist opened in the preview can start on their own"; f_start = "Start now"; f_gone = "Not found in the list"; pl_read = "Read list"; pl_reread = "Read again"; pl_retry = "Try again"; pl_link = "Playlist link"; pl_read_hint = "Read the list to see its songs and pick which ones to download."; par_tip = "Or type any number from 1 to 50"; pl_go_when = "Download when the list is read"; pl_have = "{0} already downloaded"; pl_tag = "downloaded"; f_ready = "Ready"; report = "Report a problem"; report_err = "Something went wrong · Report it"; report_tip = "Opens a new issue on GitHub, filled in with the app version, settings and the last errors. Personal folder and account names are taken out, and you see everything before you send it."; report_sent = "Report opened in your browser. Add a few words about what happened and submit it."; flt_all = "All"; flt_active = "Downloading"; flt_waiting = "Waiting"; flt_done = "Done"; flt_skipped = "Skipped"; flt_failed = "Failed"; flt_deleted = "Deleted"; flt_sel = "Ticked"; flt_unsel = "Not ticked"; flt_new = "New"; flt_have = "Already have"; flt_audio = "Audio"; flt_video = "Video"; flt_none = "No files match this filter."; par_status2 = "{0} downloading · {1} getting ready"; pl_search = "Search this list…"; f_retry = "Try again"; retry_all = "Try failed again ({0})"; e_403 = "YouTube refused the download. Update yt-dlp, then try again"; e_gone = "This video is no longer available"; e_geo = "Not available in your country"; e_net = "Network problem. Check the connection and try again"; close_title = "Downloads are still running"; close_text = "Closing now stops them. Files that were half-way continue next time you download the same list."; close_ok = "Stop and close"; close_keep = "Keep downloading"; close_run = "{0} downloading · {1} converting"; pl_autogo = "Starts as soon as the list is read · click to cancel"; app_new = "Version {0} is out"; n_folder_name = "Folder name"; fk_playlist = "{playlist} Playlist name"; fk_channel = "{channel} Channel"; fk_today = "{today} Download date"; n_dup = "If another file already has this name"; dup_num = "Add a number: Name (2)"; dup_id = "Add the ID: Name [ID]"; dup_skip = "Skip it"; n_pv_dup = "If that name is already taken"; dup_skipped = "not downloaded, skipped"; n_folder = "Each playlist in its own folder"; si_title = "Sign in to YouTube"; si_desc = "Opens a Google sign-in window. Once you're signed in it closes by itself and downloads use that account."; si_btn = "Sign in"; si_again = "Sign in again"; si_wait = "Sign in in the window that opened. It closes by itself when you're done."; si_done = "Signed in. The sign-in window has been closed."; si_closed = "The sign-in window was closed before you signed in."; si_timeout = "Sign-in took too long, so the window was closed. Try again."; si_nobrowser = "The sign-in window needs Microsoft Edge or Google Chrome."; si_fail = "Couldn't read the sign-in: {0}"; si_out = "Sign out"; si_signed_out = "Signed out. The app now downloads as a guest."; app_upd_tip = "Download and install the new version. The app restarts by itself."; app_upd_dl = "Downloading update… {0}%"; app_upd_inst = "Installing update…"; app_upd_busy = "Will update when the downloads finish"; app_upd_fail = "Update failed, opening the download page"; conv_wait = "Downloaded, waiting to convert"; conv_left = "Converting the last files… {0} left"; conv_fail = "Conversion failed"; lib_all = "All"; lib_del_pl = "Delete playlist"; del_pl_title = "Delete the whole playlist?"; del_pl_text = "All its files go to the Recycle Bin and are taken out of the download history, so if you add the playlist again it downloads from the start."; lib_del_busy = "Wait until the downloads finish."; hist_sync = "Download history: {0} deleted file(s) will download again"
     n_preview = "HOW IT WILL LOOK"; n_pv_list = "From a playlist"; n_pv_single = "Single video"; sample_pl = "My playlist"; sample_title = "Artist - Song Title"; sample_artist = "Artist"; sample_album = "Greatest Hits"
     n_auto_d = "Automatic: audio is named Artist - Title, video by its title."; n_noid = "Two videos with the same name: the second one is skipped."; n_applies = "{index} appears only for playlists, together with the separator after it. Applies to new downloads; downloaded files keep their names."
     tk_title = "{title} Title"; tk_artist = "{artist} Artist"; tk_channel = "{channel} Channel"; tk_album = "{album} Album"; tk_date = "{date} Date"; tk_index = "{index} Playlist no."; tk_id = "{id} YouTube ID"
@@ -174,7 +174,7 @@ sr = @{
     pl_loading = "Učitavam listu…"; pl_info = "{0} videa · {1} izabrano"; pl_all = "Sve"; pl_none = "Ništa"
     pl_many = "{0} plejliste"; pl_fail = "Ne mogu učitati ovu listu"; pl_wait = "Lista se još učitava. Sačekaj trenutak, pa izaberi šta preuzimaš."; pl_none_sel = "Označi bar jedan video sa liste."
     h_name = "NAZIV FAJLA"; n_pattern = "Naziv"; n_auto = "Automatski"; n_at = "Izvođač - Naslov"; n_t = "Naslov"; n_ta = "Naslov - Izvođač"; n_ct = "Kanal - Naslov"; n_custom = "Vlastiti"
-    n_fields = "Dodaj polje tamo gdje je kursor"; n_presets = "Gotovi šabloni"; n_dat = "Datum Naslov"; n_ti = "Broj - Naslov"; o_sb = "SponsorBlock"; o_sb_d = "Izbacuje dijelove koje su gledaoci označili na sponsor.ajay.app. Reklame: sponzori i samopromocija. Samo muzika: i uvodi, odjave i pričanje u muzičkim spotovima."; sb_off = "Isključeno"; sb_ads = "Reklame"; sb_music = "Samo muzika"; notice_done = "Preuzimanje završeno"; notice_body = "{0} fajl(ova) sačuvano u {1}"; notice_fail = "{0} nije uspjelo"; o_par = "Istovremeno"; o_par_d = "Koliko pjesama ili videa se skida u isto vrijeme. Radi za plejlistu otvorenu u pregledu; ostali linkovi idu jedan po jedan."; par_warn = "Na tvoju odgovornost: više preuzimanja odjednom povećava šansu da te YouTube uspori, traži prijavu ili privremeno blokira."; par_status = "{0} se skida istovremeno"; par_log = "Paralelno preuzimanje: do {0} odjednom"; par_cant = "Posebno mogu krenuti samo fajlovi plejliste otvorene u pregledu"; f_start = "Pokreni odmah"; f_gone = "Nije pronađen u listi"; pl_read = "Očitaj listu"; pl_reread = "Očitaj ponovo"; pl_retry = "Pokušaj ponovo"; pl_link = "Link liste"; pl_read_hint = "Očitaj listu da vidiš pjesme i izabereš koje preuzimaš."; par_tip = "Ili upiši bilo koji broj od 1 do 50"; pl_go_when = "Preuzmi kad se lista učita"; pl_have = "{0} već preuzeto"; pl_tag = "preuzeto"; f_ready = "Spremno"; report = "Prijavi problem"; report_err = "Nešto nije u redu · Prijavi"; report_tip = "Otvara novu prijavu na GitHubu, popunjenu verzijom aplikacije, podešavanjima i zadnjim greškama. Lična imena foldera i naloga su uklonjena, a sve vidiš prije slanja."; report_sent = "Prijava je otvorena u pregledniku. Dopiši par riječi šta se desilo i pošalji."; par_status2 = "{0} se skida · {1} se priprema"; pl_search = "Traži u ovoj listi…"; f_retry = "Pokušaj ponovo"; retry_all = "Ponovo neuspjele ({0})"; e_403 = "YouTube je odbio preuzimanje. Ažuriraj yt-dlp pa pokušaj ponovo"; e_gone = "Ovaj video više nije dostupan"; e_geo = "Nije dostupno u tvojoj zemlji"; e_net = "Problem sa mrežom. Provjeri vezu i pokušaj ponovo"; close_title = "Preuzimanje je još u toku"; close_text = "Ako sada zatvoriš, preuzimanje staje. Započeti fajlovi se nastavljaju kad sljedeći put preuzimaš istu listu."; close_ok = "Zaustavi i zatvori"; close_keep = "Nastavi preuzimanje"; close_run = "{0} se skida · {1} se konvertuje"; pl_autogo = "Kreće čim se lista učita · klik za otkazivanje"; app_new = "Izašla je verzija {0}"; n_folder_name = "Naziv foldera"; fk_playlist = "{playlist} Naziv plejliste"; fk_channel = "{channel} Kanal"; fk_today = "{today} Datum preuzimanja"; n_dup = "Ako neki fajl već ima to ime"; dup_num = "Dodaj broj: Ime (2)"; dup_id = "Dodaj ID: Ime [ID]"; dup_skip = "Preskoči"; n_pv_dup = "Ako je to ime već zauzeto"; dup_skipped = "ne preuzima se, preskače se"; n_folder = "Svaka plejlista u svom folderu"; si_title = "Prijava na YouTube"; si_desc = "Otvara Google prozor za prijavu. Kad se prijaviš, zatvori se sam i preuzimanje koristi taj nalog."; si_btn = "Prijavi se"; si_again = "Prijavi se ponovo"; si_wait = "Prijavi se u prozoru koji se otvorio. Zatvoriće se sam kad završiš."; si_done = "Prijavljen si. Prozor za prijavu je zatvoren."; si_closed = "Prozor za prijavu je zatvoren prije nego što si se prijavio."; si_timeout = "Prijava je trajala predugo pa je prozor zatvoren. Pokušaj ponovo."; si_nobrowser = "Za prozor za prijavu treba Microsoft Edge ili Google Chrome."; si_fail = "Ne mogu pročitati prijavu: {0}"; si_out = "Odjavi se"; si_signed_out = "Odjavljen si. Program sad preuzima kao gost."; app_upd_tip = "Preuzmi i instaliraj novu verziju. Program se sam ponovo pokrene."; app_upd_dl = "Preuzimam ažuriranje… {0}%"; app_upd_inst = "Instaliram ažuriranje…"; app_upd_busy = "Ažuriraće se kad se preuzimanja završe"; app_upd_fail = "Ažuriranje nije uspjelo, otvaram stranicu za preuzimanje"; conv_wait = "Preuzeto, čeka konverziju"; conv_left = "Konvertujem zadnje fajlove… još {0}"; conv_fail = "Konverzija nije uspjela"; lib_all = "Sve"; lib_del_pl = "Obriši plejlistu"; del_pl_title = "Obrisati cijelu plejlistu?"; del_pl_text = "Svi njeni fajlovi idu u korpu za otpatke i brišu se iz istorije preuzimanja, pa se plejlista, ako je ponovo dodaš, skida od početka."; lib_del_busy = "Sačekaj da se preuzimanja završe."; hist_sync = "Istorija preuzimanja: {0} obrisanih fajlova se skida ponovo"
+    n_fields = "Dodaj polje tamo gdje je kursor"; n_presets = "Gotovi šabloni"; n_dat = "Datum Naslov"; n_ti = "Broj - Naslov"; o_sb = "SponsorBlock"; o_sb_d = "Izbacuje dijelove koje su gledaoci označili na sponsor.ajay.app. Reklame: sponzori i samopromocija. Samo muzika: i uvodi, odjave i pričanje u muzičkim spotovima."; sb_off = "Isključeno"; sb_ads = "Reklame"; sb_music = "Samo muzika"; notice_done = "Preuzimanje završeno"; notice_body = "{0} fajl(ova) sačuvano u {1}"; notice_fail = "{0} nije uspjelo"; o_par = "Istovremeno"; o_par_d = "Koliko pjesama ili videa se skida u isto vrijeme. Radi za plejlistu otvorenu u pregledu; ostali linkovi idu jedan po jedan."; par_warn = "Na tvoju odgovornost: više preuzimanja odjednom povećava šansu da te YouTube uspori, traži prijavu ili privremeno blokira."; par_status = "{0} se skida istovremeno"; par_log = "Paralelno preuzimanje: do {0} odjednom"; par_cant = "Posebno mogu krenuti samo fajlovi plejliste otvorene u pregledu"; f_start = "Pokreni odmah"; f_gone = "Nije pronađen u listi"; pl_read = "Očitaj listu"; pl_reread = "Očitaj ponovo"; pl_retry = "Pokušaj ponovo"; pl_link = "Link liste"; pl_read_hint = "Očitaj listu da vidiš pjesme i izabereš koje preuzimaš."; par_tip = "Ili upiši bilo koji broj od 1 do 50"; pl_go_when = "Preuzmi kad se lista učita"; pl_have = "{0} već preuzeto"; pl_tag = "preuzeto"; f_ready = "Spremno"; report = "Prijavi problem"; report_err = "Nešto nije u redu · Prijavi"; report_tip = "Otvara novu prijavu na GitHubu, popunjenu verzijom aplikacije, podešavanjima i zadnjim greškama. Lična imena foldera i naloga su uklonjena, a sve vidiš prije slanja."; report_sent = "Prijava je otvorena u pregledniku. Dopiši par riječi šta se desilo i pošalji."; flt_all = "Sve"; flt_active = "Skida se"; flt_waiting = "Čeka"; flt_done = "Preuzeto"; flt_skipped = "Preskočeno"; flt_failed = "Greška"; flt_deleted = "Obrisano"; flt_sel = "Izabrano"; flt_unsel = "Nije izabrano"; flt_new = "Novo"; flt_have = "Već preuzeto"; flt_audio = "Audio"; flt_video = "Video"; flt_none = "Nijedan fajl ne odgovara ovom filteru."; par_status2 = "{0} se skida · {1} se priprema"; pl_search = "Traži u ovoj listi…"; f_retry = "Pokušaj ponovo"; retry_all = "Ponovo neuspjele ({0})"; e_403 = "YouTube je odbio preuzimanje. Ažuriraj yt-dlp pa pokušaj ponovo"; e_gone = "Ovaj video više nije dostupan"; e_geo = "Nije dostupno u tvojoj zemlji"; e_net = "Problem sa mrežom. Provjeri vezu i pokušaj ponovo"; close_title = "Preuzimanje je još u toku"; close_text = "Ako sada zatvoriš, preuzimanje staje. Započeti fajlovi se nastavljaju kad sljedeći put preuzimaš istu listu."; close_ok = "Zaustavi i zatvori"; close_keep = "Nastavi preuzimanje"; close_run = "{0} se skida · {1} se konvertuje"; pl_autogo = "Kreće čim se lista učita · klik za otkazivanje"; app_new = "Izašla je verzija {0}"; n_folder_name = "Naziv foldera"; fk_playlist = "{playlist} Naziv plejliste"; fk_channel = "{channel} Kanal"; fk_today = "{today} Datum preuzimanja"; n_dup = "Ako neki fajl već ima to ime"; dup_num = "Dodaj broj: Ime (2)"; dup_id = "Dodaj ID: Ime [ID]"; dup_skip = "Preskoči"; n_pv_dup = "Ako je to ime već zauzeto"; dup_skipped = "ne preuzima se, preskače se"; n_folder = "Svaka plejlista u svom folderu"; si_title = "Prijava na YouTube"; si_desc = "Otvara Google prozor za prijavu. Kad se prijaviš, zatvori se sam i preuzimanje koristi taj nalog."; si_btn = "Prijavi se"; si_again = "Prijavi se ponovo"; si_wait = "Prijavi se u prozoru koji se otvorio. Zatvoriće se sam kad završiš."; si_done = "Prijavljen si. Prozor za prijavu je zatvoren."; si_closed = "Prozor za prijavu je zatvoren prije nego što si se prijavio."; si_timeout = "Prijava je trajala predugo pa je prozor zatvoren. Pokušaj ponovo."; si_nobrowser = "Za prozor za prijavu treba Microsoft Edge ili Google Chrome."; si_fail = "Ne mogu pročitati prijavu: {0}"; si_out = "Odjavi se"; si_signed_out = "Odjavljen si. Program sad preuzima kao gost."; app_upd_tip = "Preuzmi i instaliraj novu verziju. Program se sam ponovo pokrene."; app_upd_dl = "Preuzimam ažuriranje… {0}%"; app_upd_inst = "Instaliram ažuriranje…"; app_upd_busy = "Ažuriraće se kad se preuzimanja završe"; app_upd_fail = "Ažuriranje nije uspjelo, otvaram stranicu za preuzimanje"; conv_wait = "Preuzeto, čeka konverziju"; conv_left = "Konvertujem zadnje fajlove… još {0}"; conv_fail = "Konverzija nije uspjela"; lib_all = "Sve"; lib_del_pl = "Obriši plejlistu"; del_pl_title = "Obrisati cijelu plejlistu?"; del_pl_text = "Svi njeni fajlovi idu u korpu za otpatke i brišu se iz istorije preuzimanja, pa se plejlista, ako je ponovo dodaš, skida od početka."; lib_del_busy = "Sačekaj da se preuzimanja završe."; hist_sync = "Istorija preuzimanja: {0} obrisanih fajlova se skida ponovo"
     n_preview = "KAKO ĆE IZGLEDATI"; n_pv_list = "Iz plejliste"; n_pv_single = "Pojedinačni video"; sample_pl = "Moja plejlista"; sample_title = "Izvođač - Naziv pjesme"; sample_artist = "Izvođač"; sample_album = "Najveći hitovi"
     n_auto_d = "Automatski: audio dobija naziv Izvođač - Naslov, video naslov videa."; n_noid = "Dva videa istog naziva: drugi se preskače."; n_applies = "{index} se pojavljuje samo kod plejlista, zajedno sa znakom iza njega. Važi za nova preuzimanja; već preuzeti fajlovi zadržavaju svoje ime."
     tk_title = "{title} Naslov"; tk_artist = "{artist} Izvođač"; tk_channel = "{channel} Kanal"; tk_album = "{album} Album"; tk_date = "{date} Datum"; tk_index = "{index} Broj u plejlisti"; tk_id = "{id} YouTube ID"
@@ -416,6 +416,36 @@ public class ProcRunner {
               </Trigger>
               <Trigger Property="IsChecked" Value="True">
                 <Setter TargetName="b" Property="Background" Value="#085FE5"/>
+                <Setter TargetName="b" Property="BorderBrush" Value="#085FE5"/>
+                <Setter Property="Foreground" Value="White"/>
+                <Setter Property="FontWeight" Value="SemiBold"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <!-- Smaller chip for the filters above lists -->
+    <Style x:Key="FChip" TargetType="RadioButton">
+      <Setter Property="Foreground" Value="#AEB3D4"/>
+      <Setter Property="FontSize" Value="12"/>
+      <Setter Property="Margin" Value="0,0,6,6"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="RadioButton">
+            <Border x:Name="b" Background="#151936" BorderBrush="#262B55" BorderThickness="1" CornerRadius="13" Padding="11,4">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="b" Property="BorderBrush" Value="#3A4180"/>
+                <Setter Property="Foreground" Value="White"/>
+              </Trigger>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter TargetName="b" Property="Background" Value="#16204D"/>
                 <Setter TargetName="b" Property="BorderBrush" Value="#085FE5"/>
                 <Setter Property="Foreground" Value="White"/>
                 <Setter Property="FontWeight" Value="SemiBold"/>
@@ -939,6 +969,7 @@ public class ProcRunner {
               <TextBlock Style="{StaticResource Icon}" Text="&#xE721;" FontSize="12" Foreground="#5C6290" Margin="13,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False"/>
               <TextBlock x:Name="PlSearchHint" Uid="pl_search" Foreground="#5C6290" FontSize="13" Margin="37,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False"/>
             </Grid>
+            <WrapPanel x:Name="PnlPlFilter" Margin="0,0,0,2" Visibility="Collapsed"/>
             <ListBox x:Name="PlList" Height="230" Background="Transparent" BorderThickness="0"
                      ScrollViewer.HorizontalScrollBarVisibility="Disabled" VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling">
               <ListBox.ItemContainerStyle>
@@ -1100,6 +1131,8 @@ public class ProcRunner {
                 <TextBlock Style="{StaticResource Icon}" Text="&#xE721;" FontSize="12" Foreground="#5C6290" Margin="13,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False"/>
                 <TextBlock x:Name="FSearchHint" Uid="search_files" Foreground="#5C6290" FontSize="13" Margin="37,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False"/>
               </Grid>
+              <WrapPanel x:Name="PnlFFilter" DockPanel.Dock="Top" Margin="0,0,0,2" Visibility="Collapsed"/>
+              <TextBlock x:Name="FEmpty" DockPanel.Dock="Top" Uid="flt_none" Style="{StaticResource Sub}" Margin="2,6,0,0" Visibility="Collapsed"/>
               <ListBox x:Name="FList" Background="Transparent" BorderThickness="0"
                        ScrollViewer.HorizontalScrollBarVisibility="Disabled" VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling">
                 <ListBox.ItemContainerStyle>
@@ -1221,6 +1254,7 @@ public class ProcRunner {
             <TextBlock Style="{StaticResource Icon}" Text="&#xE721;" FontSize="12" Foreground="#5C6290" Margin="13,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False"/>
             <TextBlock x:Name="LibSearchHint" Uid="search_lib" Foreground="#5C6290" FontSize="13" Margin="37,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False"/>
           </Grid>
+          <WrapPanel x:Name="PnlLibType" DockPanel.Dock="Top" Margin="0,0,0,4" Visibility="Collapsed"/>
           <!-- One chip per playlist folder: filters the list; a picked folder can be deleted as a whole -->
           <ScrollViewer x:Name="LibFoldersBox" DockPanel.Dock="Top" MaxHeight="92" VerticalScrollBarVisibility="Auto" Margin="0,0,0,6" Visibility="Collapsed">
             <WrapPanel x:Name="PnlLibFolders"/>
@@ -1490,6 +1524,38 @@ $xaml.SelectNodes("//*[@*[local-name()='Name']]") | ForEach-Object {
     $ui[$n] = $win.FindName($n)
 }
 $ChipStyle = $win.FindResource("Chip")
+$FChipStyle = $win.FindResource("FChip")
+
+# ---------- Filter chips above a list: one per group with its count; empty groups hide ----------
+# $defs: list of @(key, label key, count). "all" always shows, the picked group shows even when empty.
+# Returns how many chips show.
+$script:chipQuiet = $false
+$script:fSel = "all"; $script:plSel = "all"; $script:libType = "all"
+function Set-FilterChips($panel, $defs, [string]$sel, $onPick) {
+    if ($panel.Children.Count -ne $defs.Count) {
+        $panel.Children.Clear()
+        foreach ($d in $defs) {
+            $rb = New-Object Windows.Controls.RadioButton
+            $rb.Style = $FChipStyle; $rb.GroupName = $panel.Name; $rb.Tag = $d[0]
+            $rb.Add_Checked($onPick)
+            [void]$panel.Children.Add($rb)
+        }
+    }
+    $shown = 0; $i = 0
+    foreach ($d in $defs) {
+        $rb = $panel.Children[$i]; $i++
+        $text = "{0}  {1}" -f (T $d[1]), $d[2]
+        if ([string]$rb.Content -ne $text) { $rb.Content = $text }
+        $vis = ($d[0] -eq "all" -or $d[2] -gt 0 -or $d[0] -eq $sel)
+        $rb.Visibility = $(if ($vis) { "Visible" } else { "Collapsed" })
+        if ($vis) { $shown++ }
+        if ($d[0] -eq $sel -and -not $rb.IsChecked) { $script:chipQuiet = $true; $rb.IsChecked = $true; $script:chipQuiet = $false }
+    }
+    return $shown
+}
+$onFPick   = { param($s) if (-not $script:chipQuiet) { $script:fSel = [string]$s.Tag; Update-FilesFilter } }
+$onPlPick  = { param($s) if (-not $script:chipQuiet) { $script:plSel = [string]$s.Tag; $script:plView.Refresh() } }
+$onLibPick = { param($s) if (-not $script:chipQuiet) { $script:libType = [string]$s.Tag; Update-LibraryFilter } }
 $win.Icon = $win.FindResource("Logo")
 
 # 16:9 window that always fits inside the work area (taskbar excluded, DPI-aware)
@@ -1555,6 +1621,7 @@ function Apply-Lang {
     $ui.FList.Resources["tipStart"] = T "f_start"; $ui.FList.Resources["tipRetry"] = T "f_retry"; $ui.PlList.Resources["tipHave"] = T "pl_tag"
     $ui.LogToggleText.Text = $(if ($ui.TxtLog.Visibility -eq "Visible") { T "hide_log" } else { T "show_log" })
     if (Get-Command Update-ReportLink -ErrorAction SilentlyContinue) { Update-ReportLink; $ui.BtnReport.ToolTip = T "report_tip" }
+    if (Get-Command Update-FileChips -ErrorAction SilentlyContinue) { Update-FileChips; Update-LibTypeChips }
     Update-Ui; Update-Protection; Update-CookieHint; Render-Account; Update-PlInfo
 }
 
@@ -2084,7 +2151,7 @@ function Test-SearchMatch($item, $query) {
 $script:libItems = New-Object 'System.Collections.ObjectModel.ObservableCollection[QFile]'
 $ui.LibList.ItemsSource = $script:libItems
 $script:libView = [Windows.Data.CollectionViewSource]::GetDefaultView($script:libItems)
-$script:libView.Filter = [Predicate[object]]{ param($o) (Test-SearchMatch $o $ui.LibSearch.Text) -and (-not $script:libSel -or $script:libFolderOf[$o.Path] -eq $script:libSel) }
+$script:libView.Filter = [Predicate[object]]{ param($o) ($script:libType -eq "all" -or $o.Num -eq $script:libType) -and (-not $script:libSel -or $script:libFolderOf[$o.Path] -eq $script:libSel) -and (Test-SearchMatch $o $ui.LibSearch.Text) }
 $MediaExt = @(".mp3", ".m4a", ".opus", ".flac", ".wav", ".ogg", ".aac", ".mp4", ".mkv", ".webm", ".mov")
 $VideoExt = @(".mp4", ".mkv", ".webm", ".mov")
 
@@ -2121,6 +2188,7 @@ function Update-LibraryList {
         $script:libItems.Add($q); $sum += $x.Length
     }
     $ui.LibSum.Text = T "lib_sum" $files.Count (Format-Bytes $sum)
+    Update-LibTypeChips
     Update-LibFolders
     Update-LibraryFilter
 }
@@ -2186,6 +2254,15 @@ function Remove-LibFolder([string]$rel) {
 }
 $ui.BtnLibDelFolder.Add_Click({ Remove-LibFolder $script:libSel })
 
+# Audio / Video chips: only when the folder holds both
+function Update-LibTypeChips {
+    $na = 0; $nv = 0
+    foreach ($q in $script:libItems) { if ($q.Num -eq "video") { $nv++ } else { $na++ } }
+    if (-not ($na -and $nv)) { $script:libType = "all" }
+    [void](Set-FilterChips $ui.PnlLibType @(@("all", "flt_all", ($na + $nv)), @("audio", "flt_audio", $na), @("video", "flt_video", $nv)) $script:libType $onLibPick)
+    $ui.PnlLibType.Visibility = $(if ($na -and $nv) { "Visible" } else { "Collapsed" })
+}
+
 function Update-LibraryFilter {
     $script:libView.Refresh()
     $ui.LibSearchHint.Visibility = $(if ($ui.LibSearch.Text) { "Collapsed" } else { "Visible" })
@@ -2209,7 +2286,27 @@ $ui.LibList.AddHandler([Windows.Controls.Button]::ClickEvent, [Windows.RoutedEve
 function Update-FilesFilter {
     $ui.FSearchHint.Visibility = $(if ($ui.FSearch.Text) { "Collapsed" } else { "Visible" })
     if ($ui.FList.ItemsSource) { [Windows.Data.CollectionViewSource]::GetDefaultView($ui.FList.ItemsSource).Refresh() }
+    Update-FileChips
 }
+
+# Chips by state above the files: All · Downloading · Waiting · Done · Skipped · Failed · Deleted
+function Update-FileChips {
+    $files = $ui.FList.ItemsSource
+    if (-not $files) { $ui.PnlFFilter.Visibility = "Collapsed"; $ui.FEmpty.Visibility = "Collapsed"; return }
+    $n = @{ active = 0; waiting = 0; done = 0; skipped = 0; failed = 0; deleted = 0 }
+    foreach ($f in $files) { $st = $f.State; if ($n.ContainsKey($st)) { $n[$st]++ } }
+    $shown = Set-FilterChips $ui.PnlFFilter @(
+        @("all", "flt_all", $files.Count), @("active", "flt_active", $n.active), @("waiting", "flt_waiting", $n.waiting),
+        @("done", "flt_done", $n.done), @("skipped", "flt_skipped", $n.skipped), @("failed", "flt_failed", $n.failed),
+        @("deleted", "flt_deleted", $n.deleted)) $script:fSel $onFPick
+    $ui.PnlFFilter.Visibility = $(if ($shown -gt 2 -or $script:fSel -ne "all") { "Visible" } else { "Collapsed" })
+    $ui.FEmpty.Visibility = $(if ([Windows.Data.CollectionViewSource]::GetDefaultView($files).IsEmpty) { "Visible" } else { "Collapsed" })
+}
+# counts change as files move on: keep the chips fresh while the list shows
+$chipTimer = New-Object Windows.Threading.DispatcherTimer
+$chipTimer.Interval = [TimeSpan]::FromMilliseconds(700)
+$chipTimer.Add_Tick({ try { if ($ui.FilesBox.IsVisible) { Update-FileChips } } catch { Write-TickError $_ } })
+$chipTimer.Start()
 $ui.FSearch.Add_TextChanged({ Update-FilesFilter })
 $ui.FList.AddHandler([Windows.Controls.Button]::ClickEvent, [Windows.RoutedEventHandler]{
     param($s, $e)
@@ -2339,7 +2436,7 @@ function Update-PlInfo {
         $ui.PlTitle.Text = $(if ($script:plFailed) { T "pl_fail" } else { T "pl_link" })
         $ui.PlInfo.Text = T "pl_read_hint"
         $ui.PlReadText.Text = $(if ($script:plFailed) { T "pl_retry" } else { T "pl_read" })
-        $ui.BtnPlRead.Visibility = "Visible"; $ui.PlList.Visibility = "Collapsed"; $ui.PlSearchBox.Visibility = "Collapsed"
+        $ui.BtnPlRead.Visibility = "Visible"; $ui.PlList.Visibility = "Collapsed"; $ui.PlSearchBox.Visibility = "Collapsed"; $ui.PnlPlFilter.Visibility = "Collapsed"
         $ui.BtnPlAll.Visibility = "Collapsed"; $ui.BtnPlNone.Visibility = "Collapsed"; $ui.BtnPlReload.Visibility = "Collapsed"
     } else {
         if ($script:plLoading) { $ui.PlInfo.Text = (T "pl_loading") + "  ($total)" } else { $ui.PlInfo.Text = T "pl_info" $total $sel }
@@ -2349,6 +2446,12 @@ function Update-PlInfo {
         $ui.PlTitle.Text = $(if ($lists.Count -gt 1) { T "pl_many" $lists.Count } elseif ($lists.Count -eq 1 -and $lists[0]) { $lists[0] } else { T "pl_link" })
         $ui.BtnPlRead.Visibility = "Collapsed"; $ui.PlList.Visibility = "Visible"
         $ui.PlSearchBox.Visibility = $(if ($total -gt 8) { "Visible" } else { "Collapsed" })
+        # Ticked / Not ticked / New / Already have (a group that equals the whole list hides)
+        $shown = Set-FilterChips $ui.PnlPlFilter @(
+            @("all", "flt_all", $total), @("sel", "flt_sel", $(if ($sel -lt $total) { $sel } else { 0 })), @("unsel", "flt_unsel", ($total - $sel)),
+            @("new", "flt_new", $(if ($nh) { $total - $nh } else { 0 })), @("have", "flt_have", $nh)) $script:plSel $onPlPick
+        $pv = $(if ($total -gt 8 -and ($shown -gt 1 -or $script:plSel -ne "all")) { "Visible" } else { "Collapsed" })
+        if ($ui.PnlPlFilter.Visibility -ne $pv) { $ui.PnlPlFilter.Visibility = $pv; Request-PlResize }
         $ui.BtnPlAll.Visibility = "Visible"; $ui.BtnPlNone.Visibility = "Visible"
         $ui.BtnPlReload.Visibility = $(if ($script:plLoading) { "Collapsed" } else { "Visible" })
     }
@@ -2377,6 +2480,7 @@ function Clear-Playlist {
     if ($script:plRunner -and $script:plRunner.Running) { $script:plRunner.Kill() }
     $script:plItems.Clear(); $script:plKey = ""; $script:plLoading = $false; $script:plFailed = $false; $script:plAutoGo = $false; $script:plLast = $null
     if ($ui.PlSearch.Text) { $ui.PlSearch.Text = "" }
+    if ($script:plSel -ne "all") { $script:plSel = "all"; $script:plView.Refresh() }
     $ui.PlCard.Visibility = "Collapsed"; Update-PlInfo
 }
 
@@ -2464,7 +2568,11 @@ $ui.ProgCard.Add_IsVisibleChanged({ $ui.QEmpty.Visibility = $(if ($ui.ProgCard.V
 
 # Search inside the list: All / None then work on the rows found
 $script:plView = [Windows.Data.CollectionViewSource]::GetDefaultView($script:plItems)
-$script:plView.Filter = [Predicate[object]]{ param($o) Test-SearchMatch $o $ui.PlSearch.Text }
+$script:plView.Filter = [Predicate[object]]{
+    param($o)
+    $g = switch ($script:plSel) { "sel" { $o.Selected } "unsel" { -not $o.Selected } "new" { -not $o.Have } "have" { $o.Have } default { $true } }
+    $g -and (Test-SearchMatch $o $ui.PlSearch.Text)
+}
 $ui.PlSearch.Add_TextChanged({
     $ui.PlSearchHint.Visibility = $(if ($ui.PlSearch.Text) { "Collapsed" } else { "Visible" })
     $script:plView.Refresh()
@@ -2839,8 +2947,12 @@ function Close-JobFiles($job) {
 # Show the files of a job in the list (the running one, or one clicked in the queue)
 function Show-JobFiles($job) {
     foreach ($j in $script:queue) { $j.Picked = ($j -eq $job) }
+    if (-not [object]::ReferenceEquals($script:fJob, $job)) { $script:fSel = "all"; $script:fJob = $job }
     $ui.FList.ItemsSource = $job.Files
-    [Windows.Data.CollectionViewSource]::GetDefaultView($job.Files).Filter = [Predicate[object]]{ param($o) Test-SearchMatch $o $ui.FSearch.Text }
+    $fv = [Windows.Data.CollectionViewSource]::GetDefaultView($job.Files)
+    $fv.Filter = [Predicate[object]]{ param($o) ($script:fSel -eq "all" -or $o.State -eq $script:fSel) -and (Test-SearchMatch $o $ui.FSearch.Text) }
+    # a file whose state changes moves in or out of the filtered list by itself
+    if ($fv -is [Windows.Data.ListCollectionView]) { $fv.IsLiveFiltering = $true; if (-not $fv.LiveFilteringProperties.Contains("State")) { $fv.LiveFilteringProperties.Add("State") } }
     Update-FilesFilter
     $ui.FilesBox.Visibility = $(if ($job.Files.Count) { "Visible" } else { "Collapsed" })
     $script:fCount = @{ done = 0; skipped = 0; failed = 0 }
