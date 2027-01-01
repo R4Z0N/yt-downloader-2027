@@ -2,7 +2,8 @@
 #   1. compiles the launcher (YT Downloader 2027.exe, starts the app without a console window)
 #   2. zips the app files (payload.zip)
 #   3. compiles the setup wizard with that zip and the logo embedded
-# The version comes from the VERSION file. yt-dlp and ffmpeg are not bundled: the app downloads them on first start.
+# The version comes from the VERSION file. yt-dlp, FFmpeg and Deno are not bundled: the setup downloads them at the end
+# of the install (get-tools.ps1).
 $ErrorActionPreference = "Stop"
 $Here    = $PSScriptRoot
 $Root    = Split-Path $Here -Parent
@@ -35,7 +36,7 @@ try {
     if ($LASTEXITCODE -ne 0) { throw "Launcher build failed" }
 
     # 2. App files -> payload.zip
-    foreach ($f in "YTDownloader.ps1", "account-check.ps1", "rename-dup.ps1", "logo.ico", "logo.png", "VERSION") { Copy-Item (Join-Path $Root $f) $Stage }
+    foreach ($f in "YTDownloader.ps1", "account-check.ps1", "rename-dup.ps1", "get-tools.ps1", "logo.ico", "logo.png", "VERSION") { Copy-Item (Join-Path $Root $f) $Stage }
     foreach ($f in "install.ps1", "uninstall.ps1") { Copy-Item (Join-Path $Here $f) $Stage }
     Copy-Item (Join-Path $Root "LICENSE") (Join-Path $Stage "LICENSE.txt")
     Copy-Item (Join-Path $Root "THIRD-PARTY-NOTICES.md") (Join-Path $Stage "THIRD-PARTY-NOTICES.txt")

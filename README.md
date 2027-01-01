@@ -13,6 +13,7 @@ Built on <a href="https://github.com/yt-dlp/yt-dlp">yt-dlp</a>. Free and open so
 
 - **Video or audio**: MP4, MKV and WebM video up to 4K, or MP3, M4A, Opus, FLAC and WAV audio, with quality presets.
 - **Playlists, albums, mixes and channels**: paste the link and the songs show up right away while the list is read. While songs download, the next few are already being prepared, so each one starts the moment the previous is done. Tick exactly the ones you want, search inside the list, filter it (ticked, not ticked, new, already have), Shift+click to tick a range, and read the list again at any time. Songs you already have are marked and left unticked; songs whose files you deleted show as new again. Click Download while the list is still loading and it starts as soon as the list is read.
+- **Autoplay**: paste the link of one song and pick 25, 50 or 100 to also get the songs YouTube would play after it, without repeats.
 - **Queue**: keep adding links while something is downloading; the files of a job can be searched and filtered by state (downloading, waiting, done, skipped, failed); progress also shows on the taskbar button, and a Windows notification tells you when everything is done.
 - **Several downloads at once (optional, at your own risk)**: download up to 10 songs or videos of a playlist at the same time, and click the lightning button on any waiting file to start it right away. Type any number up to 50 if 10 is not enough. More downloads at once make it more likely that YouTube slows you down or asks you to sign in.
 - **Download and convert at the same time**: for audio, downloading never waits for converting. The next songs download while finished ones are converted in the background, several at once. A conversion cut short by closing the app finishes on the next start.
@@ -39,7 +40,7 @@ Built on <a href="https://github.com/yt-dlp/yt-dlp">yt-dlp</a>. Free and open so
 1. Download `YTDownloader2027-Setup.exe` from the [latest release](https://github.com/R4Z0N/yt-downloader-2027/releases/latest).
 2. Run it and choose **Everyone on this PC** (installs to `C:\Program Files`, asks for administrator permission) or **Just for me** (installs to your user folder, no administrator needed).
 
-On first start the app downloads yt-dlp and FFmpeg from their official GitHub releases.
+At the end of the install, Setup downloads the programs the app works with (yt-dlp, FFmpeg and Deno, up to 270 MB) from their official GitHub releases, so there is nothing else to install. If you skip that or have no internet at the time, the app downloads them on its first start.
 
 The installer is not code-signed, so Windows SmartScreen may warn you the first time: click **More info**, then **Run anyway**.
 
@@ -61,7 +62,7 @@ YTDownloader2027-Setup.exe /quiet
 | What | Where |
 | --- | --- |
 | Program | `C:\Program Files\YT Downloader 2027` or `%LOCALAPPDATA%\Programs\YT Downloader 2027` |
-| Settings, download history, error log (`errors.log`), yt-dlp and FFmpeg | `%LOCALAPPDATA%\YT Downloader 2027` |
+| Settings, download history, error log (`errors.log`), yt-dlp, FFmpeg and Deno | `%LOCALAPPDATA%\YT Downloader 2027` |
 | Your downloads | `Downloads\YT Downloader 2027` by default (change it in Settings) |
 
 **Portable mode**: put an empty file named `portable` next to `YTDownloader.ps1` and everything is kept in that folder instead.
@@ -91,6 +92,7 @@ This compiles `dist\YTDownloader2027-Setup.exe` with the C# compiler that ships 
 | `YTDownloader.ps1` | The app (PowerShell + WPF) |
 | `account-check.ps1` | Checks which YouTube account yt-dlp will use |
 | `rename-dup.ps1` | Gives a file a free name such as `Name (2)` after a download |
+| `get-tools.ps1` | Downloads yt-dlp, FFmpeg and Deno, checks them and puts them in place |
 | `installer\Setup.cs` | The setup and uninstall wizard |
 | `installer\Launcher.cs` | `YT Downloader 2027.exe`, starts the app without a console window |
 | `installer\install.ps1`, `uninstall.ps1` | The install and uninstall steps the wizard runs |
@@ -100,7 +102,7 @@ This compiles `dist\YTDownloader2027-Setup.exe` with the C# compiler that ships 
 YT Downloader 2027 has no accounts, ads, analytics or telemetry. It only connects to:
 
 - YouTube, through yt-dlp, to download what you ask for;
-- GitHub, to download and update yt-dlp and FFmpeg and to check for a new version of this app;
+- GitHub, to download yt-dlp, FFmpeg and Deno, to update yt-dlp and to check for a new version of this app;
 - sponsor.ajay.app, only when SponsorBlock is turned on.
 
 Errors are written only to `errors.log` on your computer. **Report a problem** opens a pre-filled GitHub issue in your browser; you see the whole text and decide whether to submit it.

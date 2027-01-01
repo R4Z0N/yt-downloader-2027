@@ -24,6 +24,8 @@ if ($DataDir -ne $Root) {
 }
 $YtDlp     = Join-Path $Tools "yt-dlp.exe"
 $FFmpeg    = Join-Path $Tools "ffmpeg.exe"
+$Deno      = Join-Path $Tools "deno.exe"
+$GetTools  = Join-Path $Root "get-tools.ps1"
 $AccScript = Join-Path $Root "account-check.ps1"
 $Archive   = Join-Path $DataDir "downloaded-archive.txt"
 $FileMap   = Join-Path $DataDir "downloaded-files.tsv"
@@ -84,7 +86,7 @@ en = @{
     pl_loading = "Loading list…"; pl_info = "{0} videos · {1} selected"; pl_all = "All"; pl_none = "None"
     pl_many = "{0} playlists"; pl_fail = "Couldn't load this list"; pl_wait = "The list is still loading. Wait a moment, then choose what to download."; pl_none_sel = "Tick at least one video in the list."
     h_name = "FILE NAME"; n_pattern = "Name"; n_auto = "Automatic"; n_at = "Artist - Title"; n_t = "Title"; n_ta = "Title - Artist"; n_ct = "Channel - Title"; n_custom = "Custom"
-    n_fields = "Add a field where the cursor is"; n_presets = "Ready-made patterns"; n_dat = "Date Title"; n_ti = "No. - Title"; o_sb = "SponsorBlock"; o_sb_d = "Cuts parts that viewers marked on sponsor.ajay.app. Ads: sponsors and self-promotion. Music only: also intros, outros and talking in music videos."; sb_off = "Off"; sb_ads = "Ads"; sb_music = "Music only"; notice_done = "Downloads finished"; notice_body = "{0} file(s) saved to {1}"; notice_fail = "{0} failed"; o_par = "At once"; o_par_d = "How many songs or videos download at the same time. Works for a playlist opened in the preview; other links go one at a time."; par_warn = "At your own risk: several downloads at once make it more likely that YouTube slows you down, asks you to sign in or blocks you for a while."; par_status = "{0} downloading at once"; par_log = "Parallel downloads: up to {0} at once"; par_cant = "Only files of a playlist opened in the preview can start on their own"; f_start = "Start now"; f_gone = "Not found in the list"; pl_read = "Read list"; pl_reread = "Read again"; pl_retry = "Try again"; pl_link = "Playlist link"; pl_read_hint = "Read the list to see its songs and pick which ones to download."; par_tip = "Or type any number from 1 to 50"; pl_go_when = "Download when the list is read"; pl_have = "{0} already downloaded"; pl_tag = "downloaded"; f_ready = "Ready"; report = "Report a problem"; report_err = "Something went wrong · Report it"; report_tip = "Opens a new issue on GitHub, filled in with the app version, settings and the last errors. Personal folder and account names are taken out, and you see everything before you send it."; report_sent = "Report opened in your browser. Add a few words about what happened and submit it."; flt_all = "All"; flt_active = "Downloading"; flt_waiting = "Waiting"; flt_done = "Done"; flt_skipped = "Skipped"; flt_failed = "Failed"; flt_deleted = "Deleted"; flt_sel = "Ticked"; flt_unsel = "Not ticked"; flt_new = "New"; flt_have = "Already have"; flt_audio = "Audio"; flt_video = "Video"; flt_none = "No files match this filter."; par_status2 = "{0} downloading · {1} getting ready"; pl_search = "Search this list…"; f_retry = "Try again"; retry_all = "Try failed again ({0})"; e_403 = "YouTube refused the download. Update yt-dlp, then try again"; e_gone = "This video is no longer available"; e_geo = "Not available in your country"; e_net = "Network problem. Check the connection and try again"; close_title = "Downloads are still running"; close_text = "Closing now stops them. Files that were half-way continue next time you download the same list."; close_ok = "Stop and close"; close_keep = "Keep downloading"; close_run = "{0} downloading · {1} converting"; pl_autogo = "Starts as soon as the list is read · click to cancel"; app_new = "Version {0} is out"; n_folder_name = "Folder name"; fk_playlist = "{playlist} Playlist name"; fk_channel = "{channel} Channel"; fk_today = "{today} Download date"; n_dup = "If another file already has this name"; dup_num = "Add a number: Name (2)"; dup_id = "Add the ID: Name [ID]"; dup_skip = "Skip it"; n_pv_dup = "If that name is already taken"; dup_skipped = "not downloaded, skipped"; n_folder = "Each playlist in its own folder"; si_title = "Sign in to YouTube"; si_desc = "Opens a Google sign-in window. Once you're signed in it closes by itself and downloads use that account."; si_btn = "Sign in"; si_again = "Sign in again"; si_wait = "Sign in in the window that opened. It closes by itself when you're done."; si_done = "Signed in. The sign-in window has been closed."; si_closed = "The sign-in window was closed before you signed in."; si_timeout = "Sign-in took too long, so the window was closed. Try again."; si_nobrowser = "The sign-in window needs Microsoft Edge or Google Chrome."; si_fail = "Couldn't read the sign-in: {0}"; si_out = "Sign out"; si_signed_out = "Signed out. The app now downloads as a guest."; app_upd_tip = "Download and install the new version. The app restarts by itself."; app_upd_dl = "Downloading update… {0}%"; app_upd_inst = "Installing update…"; app_upd_busy = "Will update when the downloads finish"; app_upd_fail = "Update failed, opening the download page"; conv_wait = "Downloaded, waiting to convert"; conv_left = "Converting the last files… {0} left"; conv_fail = "Conversion failed"; lib_all = "All"; lib_del_pl = "Delete playlist"; del_pl_title = "Delete the whole playlist?"; del_pl_text = "All its files go to the Recycle Bin and are taken out of the download history, so if you add the playlist again it downloads from the start."; lib_del_busy = "Wait until the downloads finish."; hist_sync = "Download history: {0} deleted file(s) will download again"
+    n_fields = "Add a field where the cursor is"; n_presets = "Ready-made patterns"; n_dat = "Date Title"; n_ti = "No. - Title"; o_sb = "SponsorBlock"; o_sb_d = "Cuts parts that viewers marked on sponsor.ajay.app. Ads: sponsors and self-promotion. Music only: also intros, outros and talking in music videos."; sb_off = "Off"; sb_ads = "Ads"; sb_music = "Music only"; notice_done = "Downloads finished"; notice_body = "{0} file(s) saved to {1}"; notice_fail = "{0} failed"; o_par = "At once"; o_par_d = "How many songs or videos download at the same time. Works for a playlist opened in the preview; other links go one at a time."; par_warn = "At your own risk: several downloads at once make it more likely that YouTube slows you down, asks you to sign in or blocks you for a while."; par_status = "{0} downloading at once"; par_log = "Parallel downloads: up to {0} at once"; par_cant = "Only files of a playlist opened in the preview can start on their own"; f_start = "Start now"; f_gone = "Not found in the list"; radio = "Autoplay"; radio_off = "Off"; radio_d = "Also get the songs YouTube would play after this one. It makes a new list each time."; pl_read = "Read list"; pl_reread = "Read again"; pl_retry = "Try again"; pl_link = "Playlist link"; pl_read_hint = "Read the list to see its songs and pick which ones to download."; par_tip = "Or type any number from 1 to 50"; pl_go_when = "Download when the list is read"; pl_have = "{0} already downloaded"; pl_tag = "downloaded"; f_ready = "Ready"; report = "Report a problem"; report_err = "Something went wrong · Report it"; report_tip = "Opens a new issue on GitHub, filled in with the app version, settings and the last errors. Personal folder and account names are taken out, and you see everything before you send it."; report_sent = "Report opened in your browser. Add a few words about what happened and submit it."; flt_all = "All"; flt_active = "Downloading"; flt_waiting = "Waiting"; flt_done = "Done"; flt_skipped = "Skipped"; flt_failed = "Failed"; flt_deleted = "Deleted"; flt_sel = "Ticked"; flt_unsel = "Not ticked"; flt_new = "New"; flt_have = "Already have"; flt_audio = "Audio"; flt_video = "Video"; flt_none = "No files match this filter."; par_status2 = "{0} downloading · {1} getting ready"; pl_search = "Search this list…"; f_retry = "Try again"; retry_all = "Try failed again ({0})"; e_403 = "YouTube refused the download. Update yt-dlp, then try again"; e_gone = "This video is no longer available"; e_geo = "Not available in your country"; e_net = "Network problem. Check the connection and try again"; close_title = "Downloads are still running"; close_text = "Closing now stops them. Files that were half-way continue next time you download the same list."; close_ok = "Stop and close"; close_keep = "Keep downloading"; close_run = "{0} downloading · {1} converting"; pl_autogo = "Starts as soon as the list is read · click to cancel"; app_new = "Version {0} is out"; n_folder_name = "Folder name"; fk_playlist = "{playlist} Playlist name"; fk_channel = "{channel} Channel"; fk_today = "{today} Download date"; n_dup = "If another file already has this name"; dup_num = "Add a number: Name (2)"; dup_id = "Add the ID: Name [ID]"; dup_skip = "Skip it"; n_pv_dup = "If that name is already taken"; dup_skipped = "not downloaded, skipped"; n_folder = "Each playlist in its own folder"; si_title = "Sign in to YouTube"; si_desc = "Opens a Google sign-in window. Once you're signed in it closes by itself and downloads use that account."; si_btn = "Sign in"; si_again = "Sign in again"; si_wait = "Sign in in the window that opened. It closes by itself when you're done."; si_done = "Signed in. The sign-in window has been closed."; si_closed = "The sign-in window was closed before you signed in."; si_timeout = "Sign-in took too long, so the window was closed. Try again."; si_nobrowser = "The sign-in window needs Microsoft Edge or Google Chrome."; si_fail = "Couldn't read the sign-in: {0}"; si_out = "Sign out"; si_signed_out = "Signed out. The app now downloads as a guest."; app_upd_tip = "Download and install the new version. The app restarts by itself."; app_upd_dl = "Downloading update… {0}%"; app_upd_inst = "Installing update…"; app_upd_busy = "Will update when the downloads finish"; app_upd_fail = "Update failed, opening the download page"; conv_wait = "Downloaded, waiting to convert"; conv_left = "Converting the last files… {0} left"; conv_fail = "Conversion failed"; lib_all = "All"; lib_del_pl = "Delete playlist"; del_pl_title = "Delete the whole playlist?"; del_pl_text = "All its files go to the Recycle Bin and are taken out of the download history, so if you add the playlist again it downloads from the start."; lib_del_busy = "Wait until the downloads finish."; hist_sync = "Download history: {0} deleted file(s) will download again"
     n_preview = "HOW IT WILL LOOK"; n_pv_list = "From a playlist"; n_pv_single = "Single video"; sample_pl = "My playlist"; sample_title = "Artist - Song Title"; sample_artist = "Artist"; sample_album = "Greatest Hits"
     n_auto_d = "Automatic: audio is named Artist - Title, video by its title."; n_noid = "Two videos with the same name: the second one is skipped."; n_applies = "{index} appears only for playlists, together with the separator after it. Applies to new downloads; downloaded files keep their names."
     tk_title = "{title} Title"; tk_artist = "{artist} Artist"; tk_channel = "{channel} Channel"; tk_album = "{album} Album"; tk_date = "{date} Date"; tk_index = "{index} Playlist no."; tk_id = "{id} YouTube ID"
@@ -111,7 +113,7 @@ en = @{
     download = "Download"; stop = "Stop"
     show_log = "Show details  ▾"; hide_log = "Hide details  ▴"
     starting = "Starting…"; connecting = "Connecting to YouTube…"; queued = "{0} links queued"
-    prep = "Getting tools ready…"; prep_sub = "First run only: yt-dlp and ffmpeg (about 120 MB)."
+    prep = "Getting tools ready…"; prep_sub = "Only what is missing: yt-dlp, FFmpeg and Deno (270 MB at most)."; prep_get = "Downloading {0}: {1} of {2} MB"; prep_unpack = "Unpacking {0}…"; prep_check = "Checking the tools…"
     ready = "Ready ✓"; ready_sub = "Tools downloaded."; prep_fail = "Couldn't download the tools"; prep_fail_sub = "Check your internet connection and try again."
     remaining = "{0} left"; skip = "Already downloaded — skipping"; pause = "Short pause {0:0} s — staying under the radar"
     merging = "Merging video and audio…"; extracting = "Converting to audio…"; embedding = "Writing cover and info…"; reading = "Reading video info…"
@@ -124,7 +126,7 @@ en = @{
     f_url = "This link isn't supported — check that it's correct."
     f_sig = "YouTube changed something — click Update (top right) and try again."
     upd_ok = "yt-dlp is up to date ✓"; upd_fail = "Update failed"; upd_run = "Updating yt-dlp…"; upd_sub = "Checking for a new version"
-    nonode = "Node.js 22+ not found — YouTube downloads may fail. Install it from nodejs.org."
+    nojs = "Deno, which yt-dlp needs for YouTube, could not be downloaded, so downloads may fail. Check your internet connection: the app tries again at the next download."
     h_fmt = @{ mp4 = "Plays everywhere — phone, TV, Windows. H.264 video (YouTube offers it up to 1080p)."
                mkv = "Best possible quality (incl. 4K), any codec. Great for VLC and PCs."
                webm = "VP9/AV1 + Opus. Excellent quality, smaller file; some devices can't play it."
@@ -174,7 +176,7 @@ sr = @{
     pl_loading = "Učitavam listu…"; pl_info = "{0} videa · {1} izabrano"; pl_all = "Sve"; pl_none = "Ništa"
     pl_many = "{0} plejliste"; pl_fail = "Ne mogu učitati ovu listu"; pl_wait = "Lista se još učitava. Sačekaj trenutak, pa izaberi šta preuzimaš."; pl_none_sel = "Označi bar jedan video sa liste."
     h_name = "NAZIV FAJLA"; n_pattern = "Naziv"; n_auto = "Automatski"; n_at = "Izvođač - Naslov"; n_t = "Naslov"; n_ta = "Naslov - Izvođač"; n_ct = "Kanal - Naslov"; n_custom = "Vlastiti"
-    n_fields = "Dodaj polje tamo gdje je kursor"; n_presets = "Gotovi šabloni"; n_dat = "Datum Naslov"; n_ti = "Broj - Naslov"; o_sb = "SponsorBlock"; o_sb_d = "Izbacuje dijelove koje su gledaoci označili na sponsor.ajay.app. Reklame: sponzori i samopromocija. Samo muzika: i uvodi, odjave i pričanje u muzičkim spotovima."; sb_off = "Isključeno"; sb_ads = "Reklame"; sb_music = "Samo muzika"; notice_done = "Preuzimanje završeno"; notice_body = "{0} fajl(ova) sačuvano u {1}"; notice_fail = "{0} nije uspjelo"; o_par = "Istovremeno"; o_par_d = "Koliko pjesama ili videa se skida u isto vrijeme. Radi za plejlistu otvorenu u pregledu; ostali linkovi idu jedan po jedan."; par_warn = "Na tvoju odgovornost: više preuzimanja odjednom povećava šansu da te YouTube uspori, traži prijavu ili privremeno blokira."; par_status = "{0} se skida istovremeno"; par_log = "Paralelno preuzimanje: do {0} odjednom"; par_cant = "Posebno mogu krenuti samo fajlovi plejliste otvorene u pregledu"; f_start = "Pokreni odmah"; f_gone = "Nije pronađen u listi"; pl_read = "Očitaj listu"; pl_reread = "Očitaj ponovo"; pl_retry = "Pokušaj ponovo"; pl_link = "Link liste"; pl_read_hint = "Očitaj listu da vidiš pjesme i izabereš koje preuzimaš."; par_tip = "Ili upiši bilo koji broj od 1 do 50"; pl_go_when = "Preuzmi kad se lista učita"; pl_have = "{0} već preuzeto"; pl_tag = "preuzeto"; f_ready = "Spremno"; report = "Prijavi problem"; report_err = "Nešto nije u redu · Prijavi"; report_tip = "Otvara novu prijavu na GitHubu, popunjenu verzijom aplikacije, podešavanjima i zadnjim greškama. Lična imena foldera i naloga su uklonjena, a sve vidiš prije slanja."; report_sent = "Prijava je otvorena u pregledniku. Dopiši par riječi šta se desilo i pošalji."; flt_all = "Sve"; flt_active = "Skida se"; flt_waiting = "Čeka"; flt_done = "Preuzeto"; flt_skipped = "Preskočeno"; flt_failed = "Greška"; flt_deleted = "Obrisano"; flt_sel = "Izabrano"; flt_unsel = "Nije izabrano"; flt_new = "Novo"; flt_have = "Već preuzeto"; flt_audio = "Audio"; flt_video = "Video"; flt_none = "Nijedan fajl ne odgovara ovom filteru."; par_status2 = "{0} se skida · {1} se priprema"; pl_search = "Traži u ovoj listi…"; f_retry = "Pokušaj ponovo"; retry_all = "Ponovo neuspjele ({0})"; e_403 = "YouTube je odbio preuzimanje. Ažuriraj yt-dlp pa pokušaj ponovo"; e_gone = "Ovaj video više nije dostupan"; e_geo = "Nije dostupno u tvojoj zemlji"; e_net = "Problem sa mrežom. Provjeri vezu i pokušaj ponovo"; close_title = "Preuzimanje je još u toku"; close_text = "Ako sada zatvoriš, preuzimanje staje. Započeti fajlovi se nastavljaju kad sljedeći put preuzimaš istu listu."; close_ok = "Zaustavi i zatvori"; close_keep = "Nastavi preuzimanje"; close_run = "{0} se skida · {1} se konvertuje"; pl_autogo = "Kreće čim se lista učita · klik za otkazivanje"; app_new = "Izašla je verzija {0}"; n_folder_name = "Naziv foldera"; fk_playlist = "{playlist} Naziv plejliste"; fk_channel = "{channel} Kanal"; fk_today = "{today} Datum preuzimanja"; n_dup = "Ako neki fajl već ima to ime"; dup_num = "Dodaj broj: Ime (2)"; dup_id = "Dodaj ID: Ime [ID]"; dup_skip = "Preskoči"; n_pv_dup = "Ako je to ime već zauzeto"; dup_skipped = "ne preuzima se, preskače se"; n_folder = "Svaka plejlista u svom folderu"; si_title = "Prijava na YouTube"; si_desc = "Otvara Google prozor za prijavu. Kad se prijaviš, zatvori se sam i preuzimanje koristi taj nalog."; si_btn = "Prijavi se"; si_again = "Prijavi se ponovo"; si_wait = "Prijavi se u prozoru koji se otvorio. Zatvoriće se sam kad završiš."; si_done = "Prijavljen si. Prozor za prijavu je zatvoren."; si_closed = "Prozor za prijavu je zatvoren prije nego što si se prijavio."; si_timeout = "Prijava je trajala predugo pa je prozor zatvoren. Pokušaj ponovo."; si_nobrowser = "Za prozor za prijavu treba Microsoft Edge ili Google Chrome."; si_fail = "Ne mogu pročitati prijavu: {0}"; si_out = "Odjavi se"; si_signed_out = "Odjavljen si. Program sad preuzima kao gost."; app_upd_tip = "Preuzmi i instaliraj novu verziju. Program se sam ponovo pokrene."; app_upd_dl = "Preuzimam ažuriranje… {0}%"; app_upd_inst = "Instaliram ažuriranje…"; app_upd_busy = "Ažuriraće se kad se preuzimanja završe"; app_upd_fail = "Ažuriranje nije uspjelo, otvaram stranicu za preuzimanje"; conv_wait = "Preuzeto, čeka konverziju"; conv_left = "Konvertujem zadnje fajlove… još {0}"; conv_fail = "Konverzija nije uspjela"; lib_all = "Sve"; lib_del_pl = "Obriši plejlistu"; del_pl_title = "Obrisati cijelu plejlistu?"; del_pl_text = "Svi njeni fajlovi idu u korpu za otpatke i brišu se iz istorije preuzimanja, pa se plejlista, ako je ponovo dodaš, skida od početka."; lib_del_busy = "Sačekaj da se preuzimanja završe."; hist_sync = "Istorija preuzimanja: {0} obrisanih fajlova se skida ponovo"
+    n_fields = "Dodaj polje tamo gdje je kursor"; n_presets = "Gotovi šabloni"; n_dat = "Datum Naslov"; n_ti = "Broj - Naslov"; o_sb = "SponsorBlock"; o_sb_d = "Izbacuje dijelove koje su gledaoci označili na sponsor.ajay.app. Reklame: sponzori i samopromocija. Samo muzika: i uvodi, odjave i pričanje u muzičkim spotovima."; sb_off = "Isključeno"; sb_ads = "Reklame"; sb_music = "Samo muzika"; notice_done = "Preuzimanje završeno"; notice_body = "{0} fajl(ova) sačuvano u {1}"; notice_fail = "{0} nije uspjelo"; o_par = "Istovremeno"; o_par_d = "Koliko pjesama ili videa se skida u isto vrijeme. Radi za plejlistu otvorenu u pregledu; ostali linkovi idu jedan po jedan."; par_warn = "Na tvoju odgovornost: više preuzimanja odjednom povećava šansu da te YouTube uspori, traži prijavu ili privremeno blokira."; par_status = "{0} se skida istovremeno"; par_log = "Paralelno preuzimanje: do {0} odjednom"; par_cant = "Posebno mogu krenuti samo fajlovi plejliste otvorene u pregledu"; f_start = "Pokreni odmah"; f_gone = "Nije pronađen u listi"; radio = "Autoplay"; radio_off = "Isključeno"; radio_d = "Skini i pjesme koje bi YouTube pustio poslije ove. Svaki put pravi novu listu."; pl_read = "Očitaj listu"; pl_reread = "Očitaj ponovo"; pl_retry = "Pokušaj ponovo"; pl_link = "Link liste"; pl_read_hint = "Očitaj listu da vidiš pjesme i izabereš koje preuzimaš."; par_tip = "Ili upiši bilo koji broj od 1 do 50"; pl_go_when = "Preuzmi kad se lista učita"; pl_have = "{0} već preuzeto"; pl_tag = "preuzeto"; f_ready = "Spremno"; report = "Prijavi problem"; report_err = "Nešto nije u redu · Prijavi"; report_tip = "Otvara novu prijavu na GitHubu, popunjenu verzijom aplikacije, podešavanjima i zadnjim greškama. Lična imena foldera i naloga su uklonjena, a sve vidiš prije slanja."; report_sent = "Prijava je otvorena u pregledniku. Dopiši par riječi šta se desilo i pošalji."; flt_all = "Sve"; flt_active = "Skida se"; flt_waiting = "Čeka"; flt_done = "Preuzeto"; flt_skipped = "Preskočeno"; flt_failed = "Greška"; flt_deleted = "Obrisano"; flt_sel = "Izabrano"; flt_unsel = "Nije izabrano"; flt_new = "Novo"; flt_have = "Već preuzeto"; flt_audio = "Audio"; flt_video = "Video"; flt_none = "Nijedan fajl ne odgovara ovom filteru."; par_status2 = "{0} se skida · {1} se priprema"; pl_search = "Traži u ovoj listi…"; f_retry = "Pokušaj ponovo"; retry_all = "Ponovo neuspjele ({0})"; e_403 = "YouTube je odbio preuzimanje. Ažuriraj yt-dlp pa pokušaj ponovo"; e_gone = "Ovaj video više nije dostupan"; e_geo = "Nije dostupno u tvojoj zemlji"; e_net = "Problem sa mrežom. Provjeri vezu i pokušaj ponovo"; close_title = "Preuzimanje je još u toku"; close_text = "Ako sada zatvoriš, preuzimanje staje. Započeti fajlovi se nastavljaju kad sljedeći put preuzimaš istu listu."; close_ok = "Zaustavi i zatvori"; close_keep = "Nastavi preuzimanje"; close_run = "{0} se skida · {1} se konvertuje"; pl_autogo = "Kreće čim se lista učita · klik za otkazivanje"; app_new = "Izašla je verzija {0}"; n_folder_name = "Naziv foldera"; fk_playlist = "{playlist} Naziv plejliste"; fk_channel = "{channel} Kanal"; fk_today = "{today} Datum preuzimanja"; n_dup = "Ako neki fajl već ima to ime"; dup_num = "Dodaj broj: Ime (2)"; dup_id = "Dodaj ID: Ime [ID]"; dup_skip = "Preskoči"; n_pv_dup = "Ako je to ime već zauzeto"; dup_skipped = "ne preuzima se, preskače se"; n_folder = "Svaka plejlista u svom folderu"; si_title = "Prijava na YouTube"; si_desc = "Otvara Google prozor za prijavu. Kad se prijaviš, zatvori se sam i preuzimanje koristi taj nalog."; si_btn = "Prijavi se"; si_again = "Prijavi se ponovo"; si_wait = "Prijavi se u prozoru koji se otvorio. Zatvoriće se sam kad završiš."; si_done = "Prijavljen si. Prozor za prijavu je zatvoren."; si_closed = "Prozor za prijavu je zatvoren prije nego što si se prijavio."; si_timeout = "Prijava je trajala predugo pa je prozor zatvoren. Pokušaj ponovo."; si_nobrowser = "Za prozor za prijavu treba Microsoft Edge ili Google Chrome."; si_fail = "Ne mogu pročitati prijavu: {0}"; si_out = "Odjavi se"; si_signed_out = "Odjavljen si. Program sad preuzima kao gost."; app_upd_tip = "Preuzmi i instaliraj novu verziju. Program se sam ponovo pokrene."; app_upd_dl = "Preuzimam ažuriranje… {0}%"; app_upd_inst = "Instaliram ažuriranje…"; app_upd_busy = "Ažuriraće se kad se preuzimanja završe"; app_upd_fail = "Ažuriranje nije uspjelo, otvaram stranicu za preuzimanje"; conv_wait = "Preuzeto, čeka konverziju"; conv_left = "Konvertujem zadnje fajlove… još {0}"; conv_fail = "Konverzija nije uspjela"; lib_all = "Sve"; lib_del_pl = "Obriši plejlistu"; del_pl_title = "Obrisati cijelu plejlistu?"; del_pl_text = "Svi njeni fajlovi idu u korpu za otpatke i brišu se iz istorije preuzimanja, pa se plejlista, ako je ponovo dodaš, skida od početka."; lib_del_busy = "Sačekaj da se preuzimanja završe."; hist_sync = "Istorija preuzimanja: {0} obrisanih fajlova se skida ponovo"
     n_preview = "KAKO ĆE IZGLEDATI"; n_pv_list = "Iz plejliste"; n_pv_single = "Pojedinačni video"; sample_pl = "Moja plejlista"; sample_title = "Izvođač - Naziv pjesme"; sample_artist = "Izvođač"; sample_album = "Najveći hitovi"
     n_auto_d = "Automatski: audio dobija naziv Izvođač - Naslov, video naslov videa."; n_noid = "Dva videa istog naziva: drugi se preskače."; n_applies = "{index} se pojavljuje samo kod plejlista, zajedno sa znakom iza njega. Važi za nova preuzimanja; već preuzeti fajlovi zadržavaju svoje ime."
     tk_title = "{title} Naslov"; tk_artist = "{artist} Izvođač"; tk_channel = "{channel} Kanal"; tk_album = "{album} Album"; tk_date = "{date} Datum"; tk_index = "{index} Broj u plejlisti"; tk_id = "{id} YouTube ID"
@@ -201,7 +203,7 @@ sr = @{
     download = "Preuzmi"; stop = "Zaustavi"
     show_log = "Prikaži detalje  ▾"; hide_log = "Sakrij detalje  ▴"
     starting = "Pokrećem…"; connecting = "Povezujem se sa YouTube-om…"; queued = "{0} linkova u redu"
-    prep = "Pripremam alate…"; prep_sub = "Samo prvi put: yt-dlp i ffmpeg (oko 120 MB)."
+    prep = "Pripremam alate…"; prep_sub = "Samo ono što nedostaje: yt-dlp, FFmpeg i Deno (najviše 270 MB)."; prep_get = "Preuzimam {0}: {1} od {2} MB"; prep_unpack = "Raspakujem {0}…"; prep_check = "Provjeravam alate…"
     ready = "Spremno ✓"; ready_sub = "Alati su preuzeti."; prep_fail = "Preuzimanje alata nije uspjelo"; prep_fail_sub = "Provjeri internet vezu pa probaj ponovo."
     remaining = "još {0}"; skip = "Već preuzeto — preskačem"; pause = "Kratka pauza {0:0} s — ostajem ispod radara"
     merging = "Spajam video i zvuk…"; extracting = "Pretvaram u audio…"; embedding = "Upisujem omot i podatke…"; reading = "Čitam podatke o videu…"
@@ -214,7 +216,7 @@ sr = @{
     f_url = "Link nije podržan — provjeri da je ispravan."
     f_sig = "YouTube je nešto promijenio — klikni Ažuriraj (gore desno) pa probaj ponovo."
     upd_ok = "yt-dlp je ažuran ✓"; upd_fail = "Ažuriranje nije uspjelo"; upd_run = "Ažuriram yt-dlp…"; upd_sub = "Provjeravam novu verziju"
-    nonode = "Node.js 22+ nije pronađen — YouTube preuzimanja mogu pasti. Instaliraj ga sa nodejs.org."
+    nojs = "Deno, koji yt-dlp-u treba za YouTube, nije preuzet, pa preuzimanja mogu pasti. Provjeri internet: aplikacija pokušava ponovo pri sljedećem preuzimanju."
     h_fmt = @{ mp4 = "Radi svuda — telefon, TV, Windows. H.264 video (YouTube ga nudi do 1080p)."
                mkv = "Najbolji mogući kvalitet (i 4K), svi kodeci. Za VLC i računar."
                webm = "VP9/AV1 + Opus. Odličan kvalitet, manji fajl; neki uređaji ga ne čitaju."
@@ -860,8 +862,8 @@ public class ProcRunner {
       <Grid Margin="16,4,20,16">
         <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
         <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
-        <Border x:Name="NodeWarn" Grid.ColumnSpan="3" Background="#2A1E12" BorderBrush="#5C3B14" BorderThickness="1" CornerRadius="10" Padding="14,10" Margin="0,0,0,14" Visibility="Collapsed">
-          <TextBlock Uid="nonode" Foreground="#F5B971" TextWrapping="Wrap"/>
+        <Border x:Name="JsWarn" Grid.ColumnSpan="3" Background="#2A1E12" BorderBrush="#5C3B14" BorderThickness="1" CornerRadius="10" Padding="14,10" Margin="0,0,0,14" Visibility="Collapsed">
+          <TextBlock Uid="nojs" Foreground="#F5B971" TextWrapping="Wrap"/>
         </Border>
         <StackPanel x:Name="Col1" Grid.Row="1" Grid.Column="0">
         <!-- Link -->
@@ -882,6 +884,14 @@ public class ProcRunner {
                 <TextBlock Uid="clear"/>
               </Button>
               <TextBlock Uid="multi" Foreground="#5C6290" FontSize="12" VerticalAlignment="Center" HorizontalAlignment="Right"/>
+            </DockPanel>
+            <!-- One song in the box: also take the songs YouTube would play after it -->
+            <DockPanel x:Name="RadioBox" Margin="0,14,0,0" Visibility="Collapsed">
+              <TextBlock Uid="radio" Foreground="#C8CCE4" Margin="0,7,18,0" VerticalAlignment="Top"/>
+              <StackPanel>
+                <WrapPanel x:Name="PnlRadio"/>
+                <TextBlock Uid="radio_d" Style="{StaticResource Sub}" TextWrapping="Wrap" Margin="2,0,0,0"/>
+              </StackPanel>
             </DockPanel>
           </StackPanel>
         </Border>
@@ -2389,11 +2399,15 @@ $ui.RbVideo.Add_Checked({ Update-Ui }); $ui.RbAudio.Add_Checked({ Update-Ui })
 $ui.RbEn.Add_Checked({ $script:lang = "en"; Apply-Lang; Save-Cfg })
 $ui.RbSr.Add_Checked({ $script:lang = "sr"; Apply-Lang; Save-Cfg })
 
-# JS runtime: yt-dlp needs Node.js 22+ (or Deno) to unlock YouTube formats
+# JS runtime: yt-dlp needs one to unlock YouTube formats. The app brings its own (Deno, among the tools), so nothing
+# has to be installed on the PC; until that is there, a Node.js 22+ found on the PC does.
 $script:hasNode = $false
-try { $nv = (& node --version) -replace '^v', ''; if ([version]$nv -ge [version]"22.0.0") { $script:hasNode = $true } } catch {}
-$script:hasDeno = [bool](Get-Command deno -ErrorAction SilentlyContinue)
-if (-not $script:hasNode -and -not $script:hasDeno) { $ui.NodeWarn.Visibility = "Visible" }
+if (-not (Test-Path -LiteralPath $Deno)) {
+    try { $nv = (& node --version) -replace '^v', ''; if ([version]$nv -ge [version]"22.0.0") { $script:hasNode = $true } } catch {}
+}
+function Test-JsRuntime { $script:hasNode -or (Test-Path -LiteralPath $Deno) }
+function Get-JsArgs { if (Test-Path -LiteralPath $Deno) { "--js-runtimes " + (Q "deno:$Deno") } elseif ($script:hasNode) { "--js-runtimes node" } else { "" } }
+function Test-ToolsReady { (Test-Path -LiteralPath $YtDlp) -and (Test-Path -LiteralPath $FFmpeg) -and (Test-JsRuntime) }
 
 # ---------- Playlist preview ----------
 $script:plItems = New-Object 'System.Collections.ObjectModel.ObservableCollection[PlItem]'
@@ -2401,6 +2415,8 @@ $ui.PlList.ItemsSource = $script:plItems
 $script:plKey = ""          # which links the current list belongs to
 $script:plRunner = $null
 $script:plLoading = $false
+$script:plMax = 0           # autoplay: stop reading at this many songs (0 = read the whole list)
+$script:plSeen = New-Object 'System.Collections.Generic.HashSet[string]'   # autoplay: songs it already gave
 $script:plFocus = @{}; $script:plBulk = $false
 $script:plFailed = $false   # the last read of this link found nothing
 $script:plUnticked = @{}    # ids left unticked before "Read again", kept unticked after it
@@ -2423,7 +2439,54 @@ function Get-Urls { @($ui.TxtUrls.Text -split "`r?`n" | ForEach-Object { $_.Trim
 # The list links in the box, and whether they are all songs opened inside a list (watch?v=X&list=Y): those
 # download just that song without reading the list first
 function Get-ListLinks { @(Get-Urls | Where-Object { Test-ListUrl $_ }) }
-function Test-AllFocus($lists) { $lists.Count -gt 0 -and -not @($lists | Where-Object { $_ -notmatch '[?&]v=[\w-]{11}' }).Count }
+function Test-AllFocus($lists) { -not (Test-Radio) -and $lists.Count -gt 0 -and -not @($lists | Where-Object { $_ -notmatch '[?&]v=[\w-]{11}' }).Count }
+
+# Autoplay: YouTube's endless mix of one song (list=RD…), read until it gave $radioMax different songs.
+# It belongs to the one link in the box; adding another link turns it off.
+$script:radioUrl = ""; $script:radioMax = 0; $script:radioFrom = ""; $script:radioQuiet = $false
+function Test-Radio { $u = @(Get-Urls); $script:radioMax -gt 0 -and $u.Count -eq 1 -and $u[0] -eq $script:radioUrl }
+# The mix link for a link to one song (or to a song opened in its mix); "" for anything else. RDCLAK… lists are
+# ordinary playlists made by YouTube Music.
+function Get-RadioUrl {
+    $u = @(Get-Urls)
+    if ($u.Count -ne 1 -or $u[0] -notmatch '^https?://(?:(?:www\.|m\.|music\.)?youtube\.com/watch\?(?:[^#]*&)?v=|youtu\.be/)([\w-]{11})(?![\w-])') { return "" }
+    $id = $Matches[1]
+    if ($u[0] -match '[?&]list=([\w-]+)') { return $(if ($Matches[1] -cmatch '^RD(?!CLAK)') { $u[0] } else { "" }) }
+    if ($u[0] -match '^https?://music\.') { return "https://music.youtube.com/watch?v=$id&list=RDAMVM$id" }
+    return "https://www.youtube.com/watch?v=$id&list=RD$id"
+}
+function Update-RadioUi {
+    if ($script:radioMax -and -not (Test-Radio)) {
+        $url = $script:radioUrl; $from = $script:radioFrom; $box = $ui.TxtUrls
+        $script:radioUrl = ""; $script:radioMax = 0; $script:radioFrom = ""
+        # another link was added: the first one goes back to being just that song
+        if ($from -ne $url -and $box.Text.Contains($url)) {
+            $end = $box.Text.Length - $box.CaretIndex
+            $box.Text = $box.Text.Replace($url, $from)
+            $box.CaretIndex = [math]::Max(0, $box.Text.Length - $end)
+        }
+    }
+    $ui.RadioBox.Visibility = $(if (Get-RadioUrl) { "Visible" } else { "Collapsed" })
+    $script:radioQuiet = $true
+    foreach ($c in $ui.PnlRadio.Children) { $c.IsChecked = ([int]$c.Tag -eq $script:radioMax) }
+    $script:radioQuiet = $false
+}
+function Set-Radio([int]$max) {
+    if ($max -eq $script:radioMax) { return }
+    $text = $script:radioFrom
+    if ($max) {
+        $text = Get-RadioUrl
+        if (-not $text) { return }
+        if (-not $script:radioMax) { $script:radioFrom = @(Get-Urls)[0] }
+        $script:radioUrl = $text
+    }
+    $script:radioMax = $max
+    Clear-Playlist
+    $ui.TxtUrls.Text = $text
+    Update-RadioUi
+    $plDebounce.Stop(); $plDebounce.Start()   # the text may be the same as before: read the list again anyway
+}
+
 function Test-PlUnread { $l = Get-ListLinks; $l.Count -gt 0 -and -not $script:plLoading -and ($script:plItems.Count -eq 0 -or $script:plKey -ne ($l -join "|")) }
 
 function Update-PlInfo {
@@ -2506,12 +2569,14 @@ function Start-PlaylistLoad([switch]$Again, [switch]$Auto) {
     }
     # A song opened from inside a playlist/mix (watch?v=X&list=Y): show the list, but tick only that song
     $script:plFocus = @{}
-    if (-not $Again) { foreach ($u in $lists) { if ($u -match '[?&]v=([\w-]{11})') { $script:plFocus[$Matches[1]] = $true } } }
+    if (-not $Again -and -not (Test-Radio)) { foreach ($u in $lists) { if ($u -match '[?&]v=([\w-]{11})') { $script:plFocus[$Matches[1]] = $true } } }
     $ui.PlCard.Visibility = "Visible"; $ui.ChkPl.IsChecked = $true
     Update-PlInfo
     $a = "--ignore-config --flat-playlist --yes-playlist --lazy-playlist --no-warnings --encoding utf-8 "
-    if ($script:hasNode -and -not $script:hasDeno) { $a += "--js-runtimes node " }
-    $a += (Get-CookieArgs) + " "
+    # a mix repeats songs, so more is asked for; the timer stops yt-dlp once there are enough different ones
+    $script:plSeen.Clear(); $script:plMax = $(if (Test-Radio) { $script:radioMax } else { 0 })
+    if ($script:plMax) { $a += "--playlist-end $($script:plMax * 6) " }
+    $a += (Get-JsArgs) + " " + (Get-CookieArgs) + " "
     $a += "--print " + (Q "%(playlist_title|)s`t%(playlist_index|)s`t%(id)s`t%(title)s`t%(duration_string|)s`t%(channel,uploader|)s`t%(playlist_uploader,playlist_channel|)s") + " -- "
     $a += ($lists | ForEach-Object { Q $_ }) -join " "
     $script:plRunner = New-Object ProcRunner
@@ -2520,10 +2585,15 @@ function Start-PlaylistLoad([switch]$Again, [switch]$Auto) {
 }
 
 $plTimer.Add_Tick({ try {
-    $line = $null
-    while ($script:plRunner.Lines.TryDequeue([ref]$line)) {
+    $line = $null; $full = $false
+    while (-not $full -and $script:plRunner.Lines.TryDequeue([ref]$line)) {
         $p = $line -split "`t"
         if ($p.Count -lt 6 -or $p[2] -notmatch '^[\w-]{11}$') { continue }
+        if ($script:plMax) {
+            if (-not $script:plSeen.Add($p[2])) { continue }
+            $p[1] = [string]$script:plSeen.Count   # numbered without the gaps the repeated songs leave
+            $full = $script:plSeen.Count -ge $script:plMax
+        }
         $it = New-Object PlItem
         $it.Playlist = $p[0]; $it.Id = $p[2]; $it.Title = $p[3]; $it.Duration = $p[4]; $it.Channel = $p[5]
         if ($p.Count -ge 7 -and $p[6] -ne "NA") { $it.PlUploader = $p[6] }
@@ -2535,7 +2605,8 @@ $plTimer.Add_Tick({ try {
         $it.add_PropertyChanged({ if (-not $script:plBulk) { Update-PlInfo } })
         $script:plItems.Add($it)
     }
-    if ($script:plRunner.Running) { Update-PlInfo; return }
+    if ($full) { $script:plRunner.Kill() }
+    elseif ($script:plRunner.Running) { Update-PlInfo; return }
     $plTimer.Stop(); $script:plLoading = $false
     # Listing failed while a sign-in was used? Retry once as a guest
     if ($script:plItems.Count -eq 0 -and -not $script:plRetried -and (Get-Chip $ui.PnlCook)) {
@@ -2610,6 +2681,7 @@ $ui.BtnPlNone.Add_Click({ Set-AllPlItems $false })
 $plDebounce = New-Object Windows.Threading.DispatcherTimer
 $plDebounce.Interval = [TimeSpan]::FromMilliseconds(350)
 $plDebounce.Add_Tick({ try { $plDebounce.Stop(); $script:plRetried = $false; Update-PlPending; Start-PlaylistLoad -Auto  } catch { Write-TickError $_ } })
+Add-Chips $ui.PnlRadio @("0|@radio_off", "25|25", "50|50", "100|100") "0" { param($s) if (-not $script:radioQuiet) { Set-Radio ([int]$s.Tag) } }
 $ui.BtnPlRead.Add_Click({ $script:plRetried = $false; Start-PlaylistLoad })
 $ui.BtnPlReload.Add_Click({ $script:plRetried = $false; Start-PlaylistLoad -Again })
 
@@ -2640,7 +2712,7 @@ function Build-Args($urls, $filterIds) {
     $base.Add("--continue --no-overwrites --windows-filenames --trim-filenames 160 --ignore-errors")
 
     $a = New-Object System.Collections.Generic.List[string]      # the download run
-    if ($script:hasNode -and -not $script:hasDeno) { $a.Add("--js-runtimes node") }
+    $js = Get-JsArgs; if ($js) { $a.Add($js) }
     $a.Add("--retries 10 --fragment-retries 10 --extractor-retries 5")
     $a.Add("--retry-sleep exp=2:60 --retry-sleep fragment:exp=1:30")   # back off harder after each failure
     $a.Add("--concurrent-fragments 1")                                  # one connection, like a normal browser
@@ -3196,6 +3268,12 @@ function Update-Overall($pct) {
 function Handle-Line($line) {
     if ($line -match 'yt-dlp|stable|nightly|Updat|version' -and $line -match '(\d{4}\.\d{2}\.\d{2}(\.\d+)?)') { $ui.LblVer.Text = "yt-dlp " + $Matches[1] }
     if ($script:kind -eq "silent") { return }
+    if ($script:kind -eq "setup" -and $line -match '^##STEP (\d+) (.*)$') {
+        $ui.Prog.Value = [int]$Matches[1]; $what = $Matches[2]
+        $ui.LblStatus.Text = $(if ($what -match '^Downloading (\S+) \((\d+) of (\d+) MB\)') { T "prep_get" $Matches[1] $Matches[2] $Matches[3] }
+                               elseif ($what -match '^Unpacking (\S+)') { T "prep_unpack" $Matches[1] } else { T "prep_check" })
+        return   # not worth a log line
+    }
 
     if ($line -match '^\[download\]\s+([\d\.]+)% of\s+~?\s*(\S+)(?:\s+at\s+(\S+))?(?:\s+ETA\s+(\S+))?') {
         $pct = [double]::Parse($Matches[1], [Globalization.CultureInfo]::InvariantCulture)
@@ -3302,12 +3380,15 @@ $timer.Add_Tick({ try {
             if ($code -eq 0) { $ui.Prog.Foreground = $Green }
         }
         "setup" {
-            if ($code -eq 0 -and (Test-Path $YtDlp) -and (Test-Path $FFmpeg)) {
-                $ui.LblTitle.Text = T "ready"; $ui.LblStatus.Text = T "ready_sub"; $ui.Prog.Value = 100; $ui.Prog.Foreground = $Green
+            $ok = $code -eq 0 -and (Test-ToolsReady)
+            $ui.JsWarn.Visibility = $(if (-not (Test-JsRuntime)) { "Visible" } else { "Collapsed" })
+            if ($ok) { $ui.LblTitle.Text = T "ready"; $ui.LblStatus.Text = T "ready_sub"; $ui.Prog.Value = 100; $ui.Prog.Foreground = $Green }
+            else { $ui.LblTitle.Text = T "prep_fail"; $ui.LblStatus.Text = T "prep_fail_sub"; $ui.TxtLog.Visibility = "Visible" }
+            # without Deno some downloads still work, so only yt-dlp and FFmpeg have to be there to go on
+            if ($ok -or ((Test-Path -LiteralPath $YtDlp) -and (Test-Path -LiteralPath $FFmpeg))) {
+                if (-not $script:updRunner) { Start-SilentUpdate }   # skipped at start; also resumes leftover conversions
                 if (Get-Chip $ui.PnlCook) { Start-AccountCheck }
                 if ($script:onDone) { $cb = $script:onDone; $script:onDone = $null; & $cb }
-            } else {
-                $ui.LblTitle.Text = T "prep_fail"; $ui.LblStatus.Text = T "prep_fail_sub"; $ui.TxtLog.Visibility = "Visible"
             }
         }
     }
@@ -3774,26 +3855,15 @@ $updTimer.Add_Tick({ try {
     if (-not $script:updRunner.Running) { $updTimer.Stop(); Resume-Conversions }
  } catch { Write-TickError $_ } })
 
-# Download yt-dlp + ffmpeg in a child process so the window stays responsive
+# Get the missing tools (yt-dlp, FFmpeg, Deno) in a child process so the window stays responsive
 function Start-Setup($then) {
-    Show-Progress (T "prep") (T "prep_sub"); $ui.Prog.Value = 30
-    $ps = @"
-`$ErrorActionPreference='Stop'; `$ProgressPreference='SilentlyContinue'
-[Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12
-`$T='$Tools'
-if (-not (Test-Path "`$T\yt-dlp.exe")) { 'Downloading yt-dlp...'; Invoke-WebRequest 'https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp.exe' -OutFile "`$T\yt-dlp.exe" -UseBasicParsing }
-if (-not (Test-Path "`$T\ffmpeg.exe")) {
-  'Downloading ffmpeg...'; `$z="`$env:TEMP\lc-ffmpeg.zip"; `$e="`$env:TEMP\lc-ffmpeg"
-  Invoke-WebRequest 'https://github.com/yt-dlp/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-win64-gpl.zip' -OutFile `$z -UseBasicParsing
-  if (Test-Path `$e) { Remove-Item `$e -Recurse -Force }
-  Expand-Archive `$z -DestinationPath `$e -Force
-  Get-ChildItem `$e -Recurse -Include ffmpeg.exe,ffprobe.exe | Copy-Item -Destination `$T -Force
-  Remove-Item `$z,`$e -Recurse -Force
-}
-'Done.'
-"@
-    $enc = [Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($ps))
-    Start-Runner "powershell.exe" "-NoProfile -ExecutionPolicy Bypass -EncodedCommand $enc" "setup" $then
+    if ($script:busy) {
+        # already at it: go on with the latest wish when it's done. Downloads running: they must not be disturbed.
+        if ($script:kind -eq "setup") { if ($then) { $script:onDone = $then } } elseif ($then) { & $then }
+        return
+    }
+    Show-Progress (T "prep") (T "prep_sub")
+    Start-Runner "powershell.exe" ("-NoProfile -ExecutionPolicy Bypass -File " + (Q $GetTools) + " -Tools " + (Q $Tools)) "setup" $then
 }
 
 function Start-Download {
@@ -3805,7 +3875,7 @@ function Start-Download {
         return
     }
     # Playlist preview: download only the ticked videos
-    $filterIds = $null; $total = 0; $title = ""; $sel = @()
+    $filterIds = $null; $total = 0; $title = ""; $sel = @(); $radio = Test-Radio
     $lists = Get-ListLinks
     $loaded = $script:plItems.Count -gt 0 -and -not $script:plLoading -and $script:plKey -eq ($lists -join "|")
     $unread = $lists.Count -gt 0 -and -not $loaded -and -not $script:plLoading
@@ -3815,6 +3885,10 @@ function Start-Download {
     if ($loaded) {
         $sel = @($script:plItems | Where-Object { $_.Selected })
         if ($sel.Count -eq 0) { $ui.PlInfo.Text = T "pl_none_sel"; $ui.PlInfo.Foreground = $Red; return }
+        # Autoplay has to run file by file, because reading the mix again gives other songs. --max-downloads would
+        # prevent that, so its limit is applied here.
+        $max = Get-Chip $ui.PnlMax
+        if ($radio -and $max) { $sel = @($sel | Select-Object -First ([int]$max)) }
     }
     # Only the pasted song(s) of a list link wanted (or the list is still loading)?
     # Then drop list= from the link: yt-dlp fetches just that video instead of paging the whole list.
@@ -3830,7 +3904,7 @@ function Start-Download {
     elseif ($loaded) {
         $ui.ChkPl.IsChecked = $true
         $total = $sel.Count
-        if ($sel.Count -lt $script:plItems.Count) {
+        if ($radio -or $sel.Count -lt $script:plItems.Count) {
             $single = @($urls | Where-Object { -not (Test-ListUrl $_) } | ForEach-Object { if ($_ -match '(?:v=|youtu\.be/|shorts/)([\w-]{11})') { $Matches[1] } })
             $filterIds = @($sel | ForEach-Object { $_.Id }) + $single
         }
@@ -3840,6 +3914,7 @@ function Start-Download {
     # Snapshot everything into a job — later setting changes don't affect it
     $job = New-Object QJob
     $job.Args = Build-Args $urls
+    if ($radio) { $job.Args = $job.Args -replace '--max-downloads \d+ ?', '' }
     $job.PostArgs = $script:lastPostArgs
     $job.Keep = $filterIds
     $job.ListUrl = $(if ($loaded -and -not $focusOnly -and $urls.Count -eq 1 -and (Test-ListUrl $urls[0])) { $urls[0] } else { $null })
@@ -3872,6 +3947,7 @@ $ui.TxtUrls.Add_TextChanged({
         $ui.RbAudio.IsChecked = $true; $script:musicSwitched = $true
     }
     if ($ui.TxtUrls.Text -notmatch 'music\.youtube\.com') { $script:musicSwitched = $false }
+    Update-RadioUi
     $plDebounce.Stop(); $plDebounce.Start()   # a list link is read as soon as typing settles
 })
 $ui.BtnPaste.Add_Click({
@@ -4152,7 +4228,7 @@ $ui.TglLog.Add_Click({
     $ui.TxtLog.Visibility = $(if ($open) { "Visible" } else { "Collapsed" })
     $ui.LogToggleText.Text = $(if ($open) { T "hide_log" } else { T "show_log" })
 })
-$ui.BtnGo.Add_Click({ if (-not (Test-Path $YtDlp) -or -not (Test-Path $FFmpeg)) { Start-Setup { Start-Download } } else { Start-Download } })
+$ui.BtnGo.Add_Click({ if (Test-ToolsReady) { Start-Download } else { Start-Setup { Start-Download } } })
 $ui.BtnStop.Add_Click({
     if ($script:runner -and $script:runner.Running) { $script:stopped = $true; $script:runner.Kill() }
     if ($script:workers.Count -or $script:readers.Count) { $script:stopped = $true; foreach ($w in @($script:workers) + @($script:readers)) { $w.Runner.Kill() } }
@@ -4261,7 +4337,7 @@ $win.Add_ContentRendered({
     Apply-Lang
     # If a YouTube link is on the clipboard, drop it in right away
     try { $c = [Windows.Clipboard]::GetText().Trim(); if ($c -match '^https?://(www\.|m\.|music\.)?(youtube\.com|youtu\.be)/') { $ui.TxtUrls.Text = $c } } catch {}
-    if (-not (Test-Path $YtDlp) -or -not (Test-Path $FFmpeg)) { Start-Setup $null }
+    if (-not (Test-ToolsReady)) { Start-Setup $null }
     else {
         Start-SilentUpdate   # quiet self-update on every start (own process, never blocks downloads)
         Start-AccountCheck   # (leftover conversions resume when the quiet yt-dlp update is done)

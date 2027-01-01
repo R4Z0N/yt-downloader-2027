@@ -11,11 +11,12 @@ non-music segments.
 > Uses SponsorBlock data from https://sponsor.ajay.app/, licensed under
 > CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/).
 
-## Downloaded on first start (not included)
+## Downloaded during setup or on first start (not included)
 
-The app downloads these programs from their official release pages the first time it needs
-them, into `%LOCALAPPDATA%\YT Downloader 2027\tools`. They are not part of this project and
-come under their own licenses:
+The setup, or the app when something is missing, downloads these programs from their official
+release pages into `%LOCALAPPDATA%\YT Downloader 2027\tools`. They are not part of this project
+and come under their own licenses:
 
 - **yt-dlp**: https://github.com/yt-dlp/yt-dlp (The Unlicense)
 - **FFmpeg** build by the yt-dlp project: https://github.com/yt-dlp/FFmpeg-Builds (GPL)
+- **Deno**: https://github.com/denoland/deno (MIT)

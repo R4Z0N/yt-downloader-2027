@@ -88,7 +88,7 @@ try {
     Start-Sleep -Milliseconds 400
 
     Write-Step 40 "Copying program files"
-    foreach ($f in "YTDownloader.ps1", "account-check.ps1", "rename-dup.ps1", "uninstall.ps1", "logo.ico", "logo.png", "VERSION", "LICENSE.txt", "THIRD-PARTY-NOTICES.txt") {
+    foreach ($f in "YTDownloader.ps1", "account-check.ps1", "rename-dup.ps1", "get-tools.ps1", "uninstall.ps1", "logo.ico", "logo.png", "VERSION", "LICENSE.txt", "THIRD-PARTY-NOTICES.txt") {
         $from = Join-Path $Src $f
         if (Test-Path -LiteralPath $from) { Copy-Item -LiteralPath $from -Destination $Dst -Force }
     }

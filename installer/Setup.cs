@@ -214,7 +214,22 @@ static class Runner {
         else if (line.StartsWith("##ERROR ")) error = line.Substring(8).Trim();
     }
 
-    // Unpacks the payload and runs one of its scripts (install.ps1 / uninstall.ps1)
+    // Gets the programs the app works with (yt-dlp, FFmpeg, Deno) into this user's data folder, so the app is ready
+    // right after the install. Never elevated: they belong to the person who uses the app. When it fails or is
+    // skipped the app gets them on its first start.
+    public static int GetTools(Action<int, string> onStep, out string error) {
+        return RunScript("get-tools.ps1", "-Tools \"" + Path.Combine(DataDir(), "tools") + "\"", onStep, out error);
+    }
+
+    // Stops the script that is running, or the next one if it hasn't started yet
+    static volatile bool stopping;
+    static volatile Process current;
+    public static void Stop() {
+        stopping = true;
+        try { var p = current; if (p != null) p.Kill(); } catch { }
+    }
+
+    // Unpacks the payload and runs one of its scripts (install.ps1 / get-tools.ps1 / uninstall.ps1)
     public static int RunScript(string script, string args, Action<int, string> onStep, out string error) {
         error = null;
         string tmp = Path.Combine(Path.GetTempPath(), "YTDownloaderSetup_" + Guid.NewGuid().ToString("N").Substring(0, 8));
@@ -229,10 +244,15 @@ static class Runner {
                 UseShellExecute = false, CreateNoWindow = true, RedirectStandardOutput = true, StandardOutputEncoding = Encoding.UTF8, WorkingDirectory = tmp
             };
             using (var p = Process.Start(psi)) {
-                string line;
-                while ((line = p.StandardOutput.ReadLine()) != null) Parse(line, onStep, ref error);
-                p.WaitForExit();
-                return p.ExitCode;
+                current = p;
+                if (stopping) Stop();
+                try {
+                    string line;
+                    while ((line = p.StandardOutput.ReadLine()) != null) Parse(line, onStep, ref error);
+                    p.WaitForExit();
+                    return p.ExitCode;
+                }
+                finally { current = null; }
             }
         }
         finally { try { Directory.Delete(tmp, true); } catch { } }
@@ -331,7 +351,7 @@ class Wizard : Form {
     readonly Bar bar = new Bar();
     readonly Badge badge = new Badge();
     readonly Btn primary = new Btn("Install", true), secondary = new Btn("Cancel", false), close = new Btn("\u2715", false);
-    bool busyConfirmed, working, finished, failed;
+    bool busyConfirmed, working, finished, failed, gettingTools, skipped;
     string exePath;
     float k = 1f;
 
@@ -358,7 +378,10 @@ class Wizard : Form {
         BuildWork(); BuildDone();
         secondary.Location = new Point(390, 422); secondary.Size = new Size(110, 38);
         primary.Location = new Point(510, 422); primary.Size = new Size(110, 38);
-        secondary.Click += delegate { if (!working) Close(); };
+        secondary.Click += delegate {
+            if (gettingTools) { skipped = true; secondary.Enabled = false; Runner.Stop(); }
+            else if (!working) Close();
+        };
         primary.Click += OnPrimary;
         Controls.AddRange(new Control[] { logo, title, sub, close, pageOptions, pageWork, pageDone, secondary, primary });
         ShowPage(pageOptions);
@@ -524,18 +547,32 @@ class Wizard : Form {
         workPath.Text = target;
         elevate = elevate && !Runner.IsAdmin();
         var t = new Thread(() => {
-            string error = null; int code = 1;
+            string error = null; int code = 1; bool tools = false;
             Action<int, string> step = (pct, text) => BeginInvoke((Action)(() => { bar.Value = pct; workText.Text = text + "\u2026"; }));
-            try { code = elevate ? Runner.RunElevated(script, args, step, out error) : Runner.RunScript(script, args, step, out error); }
+            // installing the app itself takes seconds, the download after it most of the time
+            Action<int, string> first = uninstall ? step : (pct, text) => { if (pct < 100) step(pct / 10, text); };
+            try { code = elevate ? Runner.RunElevated(script, args, first, out error) : Runner.RunScript(script, args, first, out error); }
             catch (Win32Exception ex) { if (ex.NativeErrorCode == 1223) code = -2; else error = ex.Message; }
             catch (Exception ex) { error = ex.Message; }
-            BeginInvoke((Action)(() => Done(code, error, desktop)));
+            if (code == 0 && !uninstall) {
+                BeginInvoke((Action)ShowSkip);
+                string why;
+                try { tools = Runner.GetTools((pct, text) => step(10 + pct * 9 / 10, text), out why) == 0; } catch { }
+            }
+            BeginInvoke((Action)(() => Done(code, error, desktop, tools)));
         });
         t.IsBackground = true; t.Start();
     }
 
-    void Done(int code, string error, bool desktop) {
-        working = false; close.Enabled = true;
+    // The app is installed; the programs it works with are on their way. That can take a while on a slow connection.
+    void ShowSkip() {
+        gettingTools = true;
+        workPath.Text = "The app works with yt-dlp, FFmpeg and Deno (270 MB at most). If you skip this, the app downloads them when you first start it.";
+        secondary.Text = "Skip"; secondary.Enabled = true; secondary.Invalidate();
+    }
+
+    void Done(int code, string error, bool desktop, bool tools) {
+        working = false; gettingTools = false; close.Enabled = true;
         if (code == 3 || code == -2) {   // a download started in the meantime, or the administrator prompt was declined
             ShowPage(pageOptions); primary.Enabled = secondary.Enabled = true;
             if (code == 3) busyConfirmed = true;
@@ -554,8 +591,10 @@ class Wizard : Form {
             doneTitle.Text = App + " has been removed";
             doneText.Text = "Thanks for using it. Your downloaded music and videos are still in their folders.";
         } else {
-            doneTitle.Text = App + " is ready";
-            doneText.Text = "You'll find it in the Start menu" + (desktop ? " and on the desktop" : "") + ". Paste a YouTube link and press Download.";
+            string find = "You'll find it in the Start menu" + (desktop ? " and on the desktop" : "") + ". ";
+            doneTitle.Text = App + (tools ? " is ready" : " is installed");
+            doneText.Text = find + (tools ? "Paste a YouTube link and press Download."
+                : (skipped ? "" : "yt-dlp, FFmpeg and Deno could not be downloaded now. ") + "On its first start it downloads the programs it works with, so it needs the internet then.");
             chkLaunchNow.Checked = chkLaunch.Checked;
         }
         primary.Danger = false; primary.Text = failed ? "Close" : "Finish"; primary.Enabled = true;
@@ -620,6 +659,11 @@ static class Setup {
             int rc;
             try { rc = allUsers && !Runner.IsAdmin() ? Runner.RunElevated("install.ps1", a, null, out error) : Runner.RunScript("install.ps1", a, null, out error); }
             catch { rc = 1; }   // includes a declined administrator prompt
+            // The app's own update skips this: the app comes back at once and gets what is missing itself, in its window.
+            // The same goes for an install run by Windows itself (SYSTEM), which has no person to get them for.
+            if (rc == 0 && !Has(args, "/launch") && !WindowsIdentity.GetCurrent().IsSystem) {
+                try { Runner.GetTools(null, out error); } catch { }
+            }
             // /launch (used by the app's own update): start the app again, the new version or, if that failed, the old one.
             // This process is not elevated, so neither is the app.
             if (Has(args, "/launch")) {
